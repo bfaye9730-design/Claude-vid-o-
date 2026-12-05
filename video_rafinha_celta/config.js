@@ -23,7 +23,7 @@ BLOCKS: [
    stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, x: 615, y: 759, r: 36, th: 5, until: { seg: 1 } },
               { type: 'down', at: { seg: 1, off: 0.3 }, x: 615, tip: 713, until: { seg: 1 } }] },
  { text: 'Adeyemi bleibt ruhig: der Torwart grätscht, aber Adeyemi legt sich den Ball vorbei und lässt ihn liegen.',
-   segs: [{ k: 'freeze', t: 10.3, cx: 800, g: 'E' }, { k: 'clip', a: 17.9, b: 21.0, speed: 0.7, cx: 490, g: 'E', interp: true }],
+   segs: [{ k: 'freeze', t: 10.3, cx: 800, g: 'E' }, { k: 'clip', a: 18.12, b: 21.0, speed: 0.7, cx: 490, g: 'E', interp: true }],
    stickers: [{ type: 'tri', at: { word: 0 }, x: 438, tip: 681, w: 34, h: 28, until: { seg: 0 } }] },
  { text: 'Das Tor ist leer, aber die Verteidiger laufen zurück, und der Winkel wird immer spitzer.',
    segs: [{ k: 'clip', a: 10.6, b: 13.5, cx: 700, cx1: 550, g: 'E', interp: true }] },
@@ -38,7 +38,7 @@ BLOCKS: [
    stickers: [{ type: 'tri', at: { word: 7 }, x: 368, tip: 1120, w: 34, h: 28, until: { seg: 1 } }] },
  { text: '…und grätscht den Ball hinein. Tor für Barcelona!',
    segs: [{ k: 'clip', a: 16.06, speed: 0.55, flex: 'trim', cx: 350, cx1: 650, g: 'E', interp: true }] },
- { text: 'Ein perfekter Angriff: langer Ball, Tempo, Übersicht und Abschluss. Was für ein Tor von Raphinha!', tail: 0.4,
+ { text: 'Ein perfekter Angriff: langer Ball, Tempo, Übersicht und Abschluss. Was für ein Tor von Raphinha!', tail: 0.1,
    segs: [{ k: 'clip', a: 9.5, b: 13.5, cx: 750, cx1: 550, g: 'E' }, { k: 'clip', a: 15.1, b: 17.4, speed: 1, cx: 150, cx1: 700, g: 'E' }] },
 ],
 };
