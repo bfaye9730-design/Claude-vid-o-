@@ -1,6 +1,6 @@
 # Raphinha vs Celta — livrables (español de México)
 
-**Vidéo :** `raphinha_celta_final.mp4` (57,2 s, 1080×1920, 30 i/s), voix « Narrador Deportivo Dinámico »
+**Vidéo :** `raphinha_celta_final.mp4` (57,3 s, 1080×1920, 30 i/s), voix mexicaine « Esqueleto » (5e95c590cfcb46ab927a9ec7b35a88c7)
 
 **Título :** El contragolpe perfecto de Raphinha ⚡ (análisis táctico)
 
