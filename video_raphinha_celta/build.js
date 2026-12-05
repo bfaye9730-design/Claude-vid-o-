@@ -24,43 +24,43 @@ const BLOCKS = [
   { text: 'Este gol de Raphinha merece ser considerado uno de los mejores contragolpes de la temporada.',
     segs: [{ k: 'clip', src: 0, a: 3.0, b: 5.2, cx: 980, cx1: 900, g: 'E', interp: true }] },
   // 1 Contexte
-  { text: 'Minuto ochenta. El Barça gana tres a cero al Celta, y mueve el balón en el centro de la cancha.',
+  { text: 'Minuto ochenta. El Barcelona le gana tres a cero al Celta, y mueve la pelota en media cancha.',
     segs: [{ k: 'clip', src: 0, a: 0.0, b: 1.0, speed: 0.35, cx: 980, g: 'E', interp: true },
            { k: 'freeze', src: 0, t: 1.0, cx: 980, g: 'E' }] },
   // 2 Les deux joueurs
-  { text: 'Fíjense en dos jugadores: arriba, el compañero que se prepara para atacar el espacio. Y en el círculo central, el número once, Raphinha.',
+  { text: 'Fíjense bien en dos jugadores: arriba, el compañero que se prepara para atacar el espacio. Y en el círculo central, el número once, Raphinha, que todavía está lejos de la jugada.',
     segs: [{ k: 'freeze', src: 0, t: 1.0, cx: 980, g: 'E' }],
-    stickers: [{ type: 'tri', at: { word: 4 }, x: 588, tip: 637, w: 34, h: 28 },
-               { type: 'tri', at: { word: 19 }, x: 757, tip: 1024, w: 34, h: 28 }] },
+    stickers: [{ type: 'tri', at: { word: 5 }, x: 588, tip: 642, w: 34, h: 28 },
+               { type: 'tri', at: { word: 20 }, x: 757, tip: 1028, w: 34, h: 28 }] },
   // 3 Passe longue + course
-  { text: 'Llega el pase largo, y el compañero de Raphinha arranca a toda velocidad, con un defensor pegado a su espalda.',
+  { text: 'Llega el pase largo, y el compañero de Raphinha arranca a todo lo que da, con un defensor pegadito a su espalda.',
     segs: [{ k: 'clip', src: 0, a: 1.0, b: 5.6, cx: 980, cx1: 880, g: 'E' }] },
   // 4 Le gardien sort
-  { text: 'Y ojo con el portero del Celta: sale disparado, muy lejos de su área, para intentar cortar la jugada, dejando su portería completamente vacía.',
+  { text: 'Y aguas con el portero del Celta: sale como bala, muy lejos de su área, para intentar cortar la jugada, y deja el arco completamente solo.',
     segs: [{ k: 'freeze', src: 0, t: 5.8, cx: 900, g: 'E' }],
     stickers: [{ type: 'tri', at: { seg: 0, off: 0.1 }, x: 339, tip: 688, w: 34, h: 28 },
                { type: 'circle', at: { word: 4 }, x: 586, y: 754, r: 48, th: 5 },
                { type: 'down', at: { word: 7 }, x: 586, tip: 696 }] },
   // 5 Gardien battu
-  { text: 'Pero llega tarde: el compañero de Raphinha lo supera, y el portero se queda en el suelo.',
+  { text: 'Pero llega tarde: el compañero de Raphinha se lo quita de encima, y el portero se queda tirado en el pasto.',
     segs: [{ k: 'clip', src: 1, a: 0.0, b: 1.0, speed: 0.35, cx: 500, cx1: 0, g: 'E', interp: true },
            { k: 'freeze', src: 1, t: 1.0, cx: 0, g: 'E' }],
     stickers: [{ type: 'circle', at: { seg: 1, off: 0.1 }, x: 190, y: 782, r: 75 }] },
   // 6 Deux options
-  { text: 'Ahora tiene dos opciones: seguir solo hacia la portería, o buscar a Raphinha, que llega con dos defensores persiguiéndolo.',
+  { text: 'Ahora tiene dos opciones: irse solito hacia el arco, aunque el defensor le cierra el paso, o buscar a Raphinha, que llega con dos defensores persiguiéndolo.',
     segs: [{ k: 'clip', src: 1, a: 1.0, b: 3.6, speed: 1.0, cx: 0, cx1: 100, g: 'E' },
            { k: 'freeze', src: 1, t: 3.6, cx: 100, g: 'E' }],
-    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 500, tip: 602, w: 34, h: 28, until: { word: 10 } },
-               { type: 'dash', at: { word: 10 }, p0: [585, 762], c: [720, 1000], p2: [632, 1255] },
-               { type: 'tri', at: { word: 12 }, x: 554, tip: 1100, w: 34, h: 28 }] },
+    stickers: [{ type: 'tri', at: { seg: 1, off: 0.1 }, x: 500, tip: 602, w: 34, h: 28, until: { word: 17 } },
+               { type: 'dash', at: { word: 17 }, p0: [585, 762], c: [720, 1000], p2: [632, 1255] },
+               { type: 'tri', at: { word: 19 }, x: 554, tip: 1100, w: 34, h: 28 }] },
   // 7 La passe + glissade (ralenti)
-  { text: 'Y elige la más inteligente: el pase raso al área. Raphinha se lanza al suelo con todo, y los dos defensores corren detrás de él...',
+  { text: 'Y escoge la más inteligente: el pase raso al área. Raphinha se barre con todo, y los dos defensores corren detrás de él...',
     segs: [{ k: 'clip', src: 1, a: 3.6, b: 5.5, cx: 100, cx1: 350, g: 'E', interp: true }] },
   // 8 Révélation — le ballon franchit la ligne (c1 ≈ 9.82 s) sur « gol »
-  { text: '...pero no llegan. ¡Gol del Barça!',
+  { text: '...pero no llegan. ¡Gol del Barcelona!',
     segs: [{ k: 'clip', src: 0, a: 9.0, speed: 1.0, flex: 'trim', cx: 900, g: 'E', goalAt: 9.82, goalWord: 3 }] },
   // 9 Conclusion — action en temps réel
-  { text: 'Un contragolpe perfecto: velocidad, desmarque y definición. ¡Qué golazo de Raphinha!', tail: 0.4,
+  { text: 'Un contragolpe perfecto: de media cancha a la red en apenas diez segundos. ¡Qué golazo de Raphinha, señores!', tail: 0.4,
     segs: [{ k: 'clip', src: 0, a: 5.0, b: 11.9, cx: 850, g: 'E' }] },
 ];
 // ====================================================================
