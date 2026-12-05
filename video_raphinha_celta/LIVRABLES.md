@@ -1,11 +1,11 @@
 # Raphinha vs Celta — livrables (español de México)
 
-**Vidéo :** `raphinha_celta_final.mp4` (54,8 s, 1080×1920, 30 i/s)
+**Vidéo :** `raphinha_celta_final.mp4` (57,2 s, 1080×1920, 30 i/s), voix « Narrador Deportivo Dinámico »
 
 **Título :** El contragolpe perfecto de Raphinha ⚡ (análisis táctico)
 
-**Descripción :** El portero del Celta sale lejísimos de su área, el compañero de Raphinha lo supera y le pone el pase raso al área. Raphinha se lanza al suelo y la empuja a la portería vacía. Velocidad, desmarque y definición en un solo contragolpe. ¿Es el mejor contragolpe de la temporada?
+**Descripción :** El portero del Celta sale como bala y deja el arco solito. El compañero de Raphinha se lo quita de encima y le pone el pase raso al área: Raphinha se barre y la manda a guardar. De media cancha a la red en apenas diez segundos. ¿Es el mejor contragolpe de la temporada?
 
-**Hashtags :** #Raphinha #Barça #FCBarcelona #Barcelona #Celta #BarçaCelta #LaLiga #FutbolEspañol #Golazo #Contragolpe #AnalisisTactico #Futbol #FutbolTikTok #PlanetaFootball
+**Hashtags :** #Raphinha #Barcelona #FCBarcelona #Barça #Celta #BarçaCelta #LaLiga #FutbolEspañol #Golazo #Contragolpe #AnalisisTactico #Futbol #FutbolTikTok #PlanetaFootball
 
-**Tags :** Raphinha, Barça, FC Barcelona, Barcelona, Celta, Celta de Vigo, Barça vs Celta, LaLiga, gol de Raphinha, golazo, contragolpe, análisis táctico, táctica de futbol, futbol español, portero, pase raso, Spotify Camp Nou, goles de la temporada, futbol, Planeta Football
+**Tags :** Raphinha, Barcelona, FC Barcelona, Barça, Celta, Celta de Vigo, Barcelona vs Celta, LaLiga, gol de Raphinha, golazo, contragolpe, análisis táctico, táctica de futbol, futbol español, portero, pase raso, Spotify Camp Nou, goles de la temporada, futbol, Planeta Football
