@@ -4,10 +4,10 @@ const fs = require('fs');
 const { BLOCKS } = require('./config.js');
 const segs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).segments;
 // À ADAPTER à chaque vidéo : nombres écrits en chiffres par la transcription -> mots du script
-const SPLIT = { '80': ['achtzig'], '3:0': ['drei', 'zu', 'null'], '3': ['drei'], '0': ['null'], '14': ['vierzehn'], '11': ['elf'] };
+const SPLIT = { '80': ['achtzig'], '3:0': ['drei', 'zu', 'null'], '3': ['drei'], '0': ['zu', 'null'], '14': ['vierzehn'], '11': ['elf'] };
 // Mots ajoutés par la transcription à supprimer : [mot, mot précédent, mot suivant]
 const DROP = [];
-const norm = (w) => (w || '').toLowerCase().replace(/[¡!¿?.,;:…"«»\-–]/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = (w) => (w || '').toLowerCase().replace('raphinha', 'rafinha').replace(/[¡!¿?.,;:…"«»\-–]/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '');
 const out = [];
 for (let i = 0; i < segs.length; i++) {
   const s = segs[i];
