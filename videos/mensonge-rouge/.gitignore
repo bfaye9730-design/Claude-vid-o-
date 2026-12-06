@@ -5,3 +5,4 @@ __pycache__/
 assets/audio/piano.wav
 renders/work-*/
 renders/.*
+.hyperframes/
