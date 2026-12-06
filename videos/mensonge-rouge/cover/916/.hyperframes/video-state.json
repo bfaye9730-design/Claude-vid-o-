@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "historyId": "9e4e9dee-b668-4725-b952-073ee283e863",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879",
+      "content": "/root/.cache/hyperframes/history/9e4e9dee-b668-4725-b952-073ee283e863/blobs/06/06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+    },
+    "assets/bg.png": {
+      "hash": "a03bd0da899b72e3b12d91a4123da2a958f5f53f1e72761f8c6c39ea1ba7115e",
+      "content": "/root/.cache/hyperframes/history/9e4e9dee-b668-4725-b952-073ee283e863/blobs/a0/a03bd0da899b72e3b12d91a4123da2a958f5f53f1e72761f8c6c39ea1ba7115e"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/9e4e9dee-b668-4725-b952-073ee283e863/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "hyperframes.json": {
+      "hash": "ad5dadeef78a520800a9e5cdd27a92ff5ac37f11b6a07f611b6b52b9f8c79a17",
+      "content": "/root/.cache/hyperframes/history/9e4e9dee-b668-4725-b952-073ee283e863/blobs/ad/ad5dadeef78a520800a9e5cdd27a92ff5ac37f11b6a07f611b6b52b9f8c79a17"
+    },
+    "index.html": {
+      "hash": "cce5ccdace18ff23a97d3544ce3e1df0a1e33eabf80d4774dc7eb1b6924161f2",
+      "content": "/root/.cache/hyperframes/history/9e4e9dee-b668-4725-b952-073ee283e863/blobs/cc/cce5ccdace18ff23a97d3544ce3e1df0a1e33eabf80d4774dc7eb1b6924161f2"
+    },
+    "meta.json": {
+      "hash": "639cabdacab63486966ea29d48f206cb8b92b374ba0c73793ff4f91ec4ece1af",
+      "content": "/root/.cache/hyperframes/history/9e4e9dee-b668-4725-b952-073ee283e863/blobs/63/639cabdacab63486966ea29d48f206cb8b92b374ba0c73793ff4f91ec4ece1af"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "02536517-eea4-4764-a77d-c3b4d0eeeb22-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "02536517-eea4-4764-a77d-c3b4d0eeeb22-0",
+        "image": "/home/user/Claude-vid-o-/videos/mensonge-rouge/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796555890343,
+        "contentHash": "ce07fd879e725d7b4f773c09bb96b84661315fb1786ea029b9c77845947d9175",
+        "revision": null,
+        "inputFingerprint": "65b392bc43b6266d7f51434c95070ed8598d6f2388746e9f8d6e924442ef75ae",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
