@@ -1,0 +1,8 @@
+snaps/
+cover/frame/
+cover/*/snap/
+__pycache__/
+assets/audio/piano.wav
+renders/work-*/
+renders/.*
+.hyperframes/
