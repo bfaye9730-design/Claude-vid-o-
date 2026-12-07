@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>LES PREMIERS MÉTIERS</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 500px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.07" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="30.07" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="30.07" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="30.07" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="30.07" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="30.07" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+        const W = [{"w": "Cette", "s": 0.285, "e": 0.495}, {"w": "nuit,", "s": 0.57, "e": 0.83}, {"w": "quelqu'un", "s": 1.2, "e": 1.609}, {"w": "a", "s": 1.609, "e": 1.706}, {"w": "rallumé", "s": 1.706, "e": 2.037}, {"w": "la", "s": 2.037, "e": 2.173}, {"w": "boulangerie.", "s": 2.173, "e": 2.66}, {"w": "La", "s": 3.03, "e": 3.19}, {"w": "pancarte", "s": 3.19, "e": 3.626}, {"w": "disait", "s": 3.626, "e": 3.97}, {"w": "« fermé »", "s": 4.19, "e": 4.5}, {"w": "depuis", "s": 4.5, "e": 4.857}, {"w": "toujours.", "s": 4.857, "e": 5.31}, {"w": "Ce", "s": 5.81, "e": 6.013}, {"w": "matin,", "s": 6.013, "e": 6.39}, {"w": "elle", "s": 6.63, "e": 6.834}, {"w": "dit", "s": 6.834, "e": 7.0}, {"w": "« ouvert » !", "s": 7.12, "e": 7.66}, {"w": "C'est", "s": 7.95, "e": 8.381}, {"w": "M.J.", "s": 8.381, "e": 8.68}, {"w": "Il", "s": 8.93, "e": 9.104}, {"w": "a", "s": 9.104, "e": 9.228}, {"w": "écrit :", "s": 9.228, "e": 9.55}, {"w": "je", "s": 9.77, "e": 9.947}, {"w": "veux", "s": 9.947, "e": 10.225}, {"w": "être", "s": 10.225, "e": 10.503}, {"w": "le", "s": 10.503, "e": 10.679}, {"w": "boulanger.", "s": 10.679, "e": 11.21}, {"w": "Alors", "s": 11.57, "e": 11.901}, {"w": "c'est", "s": 11.901, "e": 12.231}, {"w": "lui,", "s": 12.231, "e": 12.46}, {"w": "le", "s": 12.62, "e": 12.773}, {"w": "boulanger.", "s": 12.773, "e": 13.23}, {"w": "Lola", "s": 13.61, "e": 13.856}, {"w": "voulait", "s": 13.856, "e": 14.236}, {"w": "être", "s": 14.236, "e": 14.482}, {"w": "esthéticienne.", "s": 14.482, "e": 15.13}, {"w": "Elle", "s": 15.26, "e": 15.491}, {"w": "a", "s": 15.491, "e": 15.597}, {"w": "son", "s": 15.597, "e": 15.786}, {"w": "salon,", "s": 15.786, "e": 16.06}, {"w": "juste", "s": 16.06, "e": 16.333}, {"w": "à", "s": 16.333, "e": 16.439}, {"w": "côté.", "s": 16.439, "e": 16.67}, {"w": "Et", "s": 16.78, "e": 16.913}, {"w": "Nana", "s": 16.913, "e": 17.122}, {"w": "m'a", "s": 17.122, "e": 17.292}, {"w": "demandé", "s": 17.292, "e": 17.615}, {"w": "d'être", "s": 17.615, "e": 17.9}, {"w": "sa", "s": 17.9, "e": 18.033}, {"w": "meilleure", "s": 18.033, "e": 18.431}, {"w": "amie.", "s": 18.431, "e": 18.64}, {"w": "J'ai", "s": 18.76, "e": 18.934}, {"w": "dit", "s": 18.934, "e": 19.077}, {"w": "oui.", "s": 19.077, "e": 19.22}, {"w": "Ce", "s": 19.36, "e": 19.566}, {"w": "soir,", "s": 19.566, "e": 19.89}, {"w": "pour", "s": 19.97, "e": 20.172}, {"w": "la", "s": 20.172, "e": 20.3}, {"w": "première", "s": 20.3, "e": 20.648}, {"w": "fois…", "s": 20.648, "e": 20.85}, {"w": "il", "s": 20.95, "e": 21.067}, {"w": "y", "s": 21.067, "e": 21.151}, {"w": "a", "s": 21.151, "e": 21.234}, {"w": "quelqu'un", "s": 21.234, "e": 21.585}, {"w": "sur", "s": 21.585, "e": 21.736}, {"w": "mon", "s": 21.736, "e": 21.886}, {"w": "banc.", "s": 21.886, "e": 22.07}, {"w": "Il", "s": 22.37, "e": 22.501}, {"w": "reste", "s": 22.501, "e": 22.744}, {"w": "des", "s": 22.744, "e": 22.912}, {"w": "métiers", "s": 22.912, "e": 23.23}, {"w": "libres :", "s": 23.23, "e": 23.51}, {"w": "policier,", "s": 23.62, "e": 24.12}, {"w": "docteur,", "s": 24.21, "e": 24.77}, {"w": "maître", "s": 24.85, "e": 25.211}, {"w": "d'école.", "s": 25.211, "e": 25.62}, {"w": "Écris", "s": 26.01, "e": 26.23}, {"w": "en", "s": 26.23, "e": 26.348}, {"w": "commentaire", "s": 26.348, "e": 26.771}, {"w": "le", "s": 26.771, "e": 26.89}, {"w": "métier", "s": 26.89, "e": 27.143}, {"w": "que", "s": 27.143, "e": 27.296}, {"w": "tu", "s": 27.296, "e": 27.414}, {"w": "veux…", "s": 27.414, "e": 27.6}, {"w": "et", "s": 27.73, "e": 27.865}, {"w": "abonne-toi", "s": 27.865, "e": 28.31}, {"w": "pour", "s": 28.31, "e": 28.523}, {"w": "avoir", "s": 28.523, "e": 28.774}, {"w": "ta", "s": 28.774, "e": 28.91}, {"w": "maison.", "s": 28.91, "e": 29.2}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 30.07 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>
