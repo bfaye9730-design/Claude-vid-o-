@@ -1,0 +1,9 @@
+videos/*/src/
+videos/*/shots/
+videos/*/vo/*.wav
+videos/*/sheets/
+videos/*/cat.mp4
+videos/*/cover/hero.png
+videos/*/*.mp4
+*.part
+cookies.txt
