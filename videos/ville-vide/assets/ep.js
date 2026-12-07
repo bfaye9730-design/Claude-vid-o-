@@ -593,7 +593,6 @@ const G = (p0, l0, p1, l1, ease) => (u) => { const k = ease ? ease(u) : u; retur
 const jump = (lt) => { hero.root.position.y += Math.abs(Math.sin(lt * 7)) * 0.7; hero.arms[0].rotation.set(-2.6, 0, -0.7); hero.arms[1].rotation.set(-2.6, 0, 0.7); };
 const stand = (ch, x, z, ry, lt, face, s = 0.8) => { put(ch, "street", x, 0, z, ry, s); idle(ch, lt); if (face) ch.face(face); };
 const tag = (who, text, at = 0.05, size = 40) => ({ who, text, at, size });
-const G = (p0, l0, p1, l1, ease) => (u) => { const k = ease ? ease(u) : u; return { pos: V(p0[0] + 600, p0[1], p0[2]).lerp(V(p1[0] + 600, p1[1], p1[2]), k), look: V(l0[0] + 600, l0[1], l0[2]).lerp(V(l1[0] + 600, l1[1], l1[2]), k) }; };
 // 0 HOOK: alone in the dark street, the camera flies up: 10 000 dark houses, nobody
 S(0, "mega", "night", 46, G([1.4, 4.4, 8.5], [0, 3.2, 0], [0, 95, 95], [0, 0, -70], (u) => 1 - Math.pow(1 - Math.min(1, u * 1.15), 2.4)), (lt) => {
   put(hero, "mega", 0, 0, 0, 0, 0.8); idle(hero, lt); hero.face({ eyes: "open", mouth: "flat", brows: "sad" }); hero.neck.rotation.x = -0.25;
@@ -650,7 +649,7 @@ S(c("policier", 2) - 0.25, "street", "day", 44, C("street", [33, 5.6, 20.5], [33
   const t = c("policier", 2) - 0.25 + lt; let k = 0; JOBQ.forEach(([w, n], i) => { if (t >= c(w, n) - 0.05) k = i; }); REF.setBoard(k);
 });
 // 15 "Propose aussi le nom de la ville": the entrance sign
-S(c("propose") - 0.1, "street", "day", 40, C("street", [-16, 4.3, 15.2], [-16, 4.3, 2.2], [-16, 4.3, 13.9], [-16, 4.25, 2.2]), () => { REF.setSign(0, "UN NOM ? ÉCRIS-LE EN COMMENTAIRE !", "#d7262e"); });
+S(c("propose") - 0.1, "street", "day", 40, C("street", [-16, 4.3, 17.5], [-16, 4.3, 2.2], [-16, 4.3, 16.2], [-16, 4.25, 2.2]), () => { REF.setSign(0, "PROPOSE UN NOM !", "#d7262e"); });
 // 16 "et décris son drapeau": the blank flag
 S(c("decris") - 0.1, "street", "morning", 38, C("street", [86.5, 17.5, 6.0], [91.5, 19.8, -11], [86.0, 18.0, 4.2], [91.5, 19.9, -11]), () => {});
 // 17 "Le plus aimé flottera sur la mairie": the flag rises
@@ -695,7 +694,7 @@ function renderAt(t) {
   for (const ch of CH) { ch.reset(); ch.root.visible = false; ch.arms[0].visible = ch.arms[1].visible = true; }
   plates.a = 0; plates.b = 0;
   lightPreset(sh.set, sh.light);
-  REF.litOn = 0; REF.sign.visible = true; REF.litH = []; REF.plate.rotation.y = 0; REF.setBoard(-1); REF.litAll = 0; REF.flagY = 19.9; REF.megaN = 0; REF.setSign(47, "OBJECTIF : 10 000"); for (const sw of REF.swings) sw.rotation.x = Math.sin(t * 1.1) * 0.03; REF.ball.position.set(-3.5, 0.75, 1.6); REF.ball.rotation.set(0, 0, 0);
+  REF.litOn = 0; REF.sign.visible = true; REF.litH = []; REF.plate.rotation.y = 0; REF.setBoard(-1); REF.litAll = 0; REF.flagY = 19.9; REF.megaN = 0; REF.setSign(0, "JOUR 1"); for (const sw of REF.swings) sw.rotation.x = Math.sin(t * 1.1) * 0.03; REF.ball.position.set(-3.5, 0.75, 1.6); REF.ball.rotation.set(0, 0, 0);
   const res = sh.fn(lt, d) || [];
   for (const gq of REF.glass) { const lit = Math.max(gq.i === 4 ? REF.litOn : 0, REF.litH.includes(gq.i) ? 1 : 0, clamp(REF.litAll * REF.glass.length - REF.glass.indexOf(gq), 0, 1)); gq.m.material.color.set(lit > 0.01 ? "#ffc85a" : "#1b2130"); gq.m.material.emissive.set("#ff9d1a"); gq.m.material.emissiveIntensity = 2.2 * lit; gq.m.material.metalness = 0.1; }
   for (const L of REF.shopLamps) L.l.intensity = REF.litH.includes(L.i) && sh.light === "night" ? 45 : 0;
