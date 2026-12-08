@@ -5,3 +5,4 @@ episodes/*/preview_*.png
 episodes/*/track_debug_*.jpg
 episodes/*/*.log
 __pycache__/
+episodes/*/src/source.mp4
