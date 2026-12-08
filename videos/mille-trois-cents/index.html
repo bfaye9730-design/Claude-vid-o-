@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>1 300 HABITANTS</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 500px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.63" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="42.63" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="42.63" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="42.63" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="42.63" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="42.63" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+        const W = [{"w": "1 300", "s": 0.262, "e": 1.277}, {"w": "habitants…", "s": 1.277, "e": 1.964}, {"w": "en", "s": 1.964, "e": 2.139}, {"w": "une", "s": 2.139, "e": 2.368}, {"w": "seule", "s": 2.368, "e": 2.707}, {"w": "nuit !", "s": 2.707, "e": 3.056}, {"w": "Hier,", "s": 3.056, "e": 3.34}, {"w": "j'étais", "s": 3.34, "e": 3.733}, {"w": "seul.", "s": 3.733, "e": 4.017}, {"w": "Ce", "s": 4.017, "e": 4.272}, {"w": "soir,", "s": 4.272, "e": 4.556}, {"w": "1 300", "s": 4.556, "e": 4.905}, {"w": "maisons", "s": 4.905, "e": 5.353}, {"w": "sont", "s": 5.353, "e": 5.637}, {"w": "allumées.", "s": 5.637, "e": 6.139}, {"w": "Et", "s": 6.139, "e": 6.314}, {"w": "vous", "s": 6.314, "e": 6.598}, {"w": "avez", "s": 6.598, "e": 6.882}, {"w": "tous", "s": 6.882, "e": 7.294}, {"w": "choisi", "s": 7.294, "e": 7.687}, {"w": "un", "s": 7.687, "e": 7.862}, {"w": "métier.", "s": 7.862, "e": 8.255}, {"w": "Steevens", "s": 8.618, "e": 9.096}, {"w": "est", "s": 9.096, "e": 9.314}, {"w": "docteur.", "s": 9.314, "e": 9.74}, {"w": "Seence", "s": 9.74, "e": 10.224}, {"w": "est", "s": 10.224, "e": 10.442}, {"w": "policier.", "s": 10.442, "e": 10.92}, {"w": "Agnide", "s": 10.92, "e": 11.389}, {"w": "est", "s": 11.389, "e": 11.607}, {"w": "gendarme.", "s": 11.607, "e": 12.085}, {"w": "Sébastien", "s": 12.085, "e": 12.709}, {"w": "est", "s": 12.709, "e": 12.927}, {"w": "pompier.", "s": 12.927, "e": 13.452}, {"w": "Zohra", "s": 13.452, "e": 13.862}, {"w": "tient", "s": 13.862, "e": 14.184}, {"w": "la", "s": 14.184, "e": 14.35}, {"w": "boulangerie.", "s": 14.35, "e": 14.983}, {"w": "Vénérée", "s": 14.983, "e": 15.49}, {"w": "ouvre", "s": 15.49, "e": 15.885}, {"w": "son", "s": 15.885, "e": 16.104}, {"w": "institut,", "s": 16.104, "e": 16.581}, {"w": "Queen", "s": 16.581, "e": 16.994}, {"w": "Beauty.", "s": 16.994, "e": 17.368}, {"w": "Et", "s": 17.368, "e": 17.609}, {"w": "Krÿswënd", "s": 17.609, "e": 18.087}, {"w": "lance", "s": 18.087, "e": 18.409}, {"w": "sa", "s": 18.409, "e": 18.575}, {"w": "marque", "s": 18.575, "e": 18.949}, {"w": "de", "s": 18.949, "e": 19.115}, {"w": "vêtements.", "s": 19.115, "e": 19.736}, {"w": "Il", "s": 19.736, "e": 19.902}, {"w": "y", "s": 19.902, "e": 20.016}, {"w": "a", "s": 20.016, "e": 20.131}, {"w": "même", "s": 20.131, "e": 20.401}, {"w": "un", "s": 20.401, "e": 20.567}, {"w": "vétérinaire,", "s": 20.567, "e": 21.302}, {"w": "une", "s": 21.302, "e": 21.52}, {"w": "banquière,", "s": 21.52, "e": 22.15}, {"w": "un", "s": 22.15, "e": 22.702}, {"w": "rappeur…", "s": 22.702, "e": 23.128}, {"w": "et", "s": 23.128, "e": 23.364}, {"w": "beaucoup", "s": 23.364, "e": 23.842}, {"w": "trop", "s": 23.842, "e": 24.112}, {"w": "de", "s": 24.112, "e": 24.278}, {"w": "présidents !", "s": 24.278, "e": 24.922}, {"w": "Alors", "s": 25.29, "e": 25.589}, {"w": "à", "s": 25.589, "e": 25.695}, {"w": "2 000", "s": 25.695, "e": 26.003}, {"w": "habitants,", "s": 26.003, "e": 26.494}, {"w": "on", "s": 26.494, "e": 26.649}, {"w": "fait", "s": 26.649, "e": 26.899}, {"w": "une", "s": 26.899, "e": 27.101}, {"w": "élection.", "s": 27.101, "e": 27.657}, {"w": "Pour", "s": 27.657, "e": 27.907}, {"w": "le", "s": 27.907, "e": 28.061}, {"w": "nom", "s": 28.061, "e": 28.264}, {"w": "de", "s": 28.264, "e": 28.503}, {"w": "la", "s": 28.503, "e": 28.657}, {"w": "ville,", "s": 28.657, "e": 28.956}, {"w": "vous", "s": 28.956, "e": 29.207}, {"w": "avez", "s": 29.207, "e": 29.457}, {"w": "proposé", "s": 29.457, "e": 29.852}, {"w": "Zakiza", "s": 29.852, "e": 30.29}, {"w": "Land,", "s": 30.29, "e": 30.541}, {"w": "Badriwane,", "s": 30.541, "e": 31.113}, {"w": "Kamituga…", "s": 31.113, "e": 31.556}, {"w": "Votez", "s": 31.556, "e": 31.94}, {"w": "en", "s": 31.94, "e": 32.094}, {"w": "commentaire !", "s": 32.094, "e": 32.87}, {"w": "Mais", "s": 32.87, "e": 33.291}, {"w": "quelqu'un", "s": 33.291, "e": 33.734}, {"w": "m'a", "s": 33.734, "e": 33.889}, {"w": "écrit :", "s": 33.889, "e": 34.298}, {"w": "« Et", "s": 34.298, "e": 34.571}, {"w": "si", "s": 34.571, "e": 34.81}, {"w": "c'est", "s": 34.81, "e": 35.061}, {"w": "toi", "s": 35.061, "e": 35.263}, {"w": "qui", "s": 35.263, "e": 35.465}, {"w": "as", "s": 35.465, "e": 35.62}, {"w": "disparu ? »…", "s": 35.62, "e": 36.46}, {"w": "Depuis,", "s": 36.46, "e": 36.807}, {"w": "je", "s": 36.807, "e": 37.054}, {"w": "n'arrive", "s": 37.054, "e": 37.45}, {"w": "plus", "s": 37.45, "e": 38.213}, {"w": "à", "s": 38.213, "e": 38.319}, {"w": "dormir.", "s": 38.319, "e": 38.666}, {"w": "Il", "s": 38.666, "e": 38.82}, {"w": "reste", "s": 38.82, "e": 39.119}, {"w": "8 700", "s": 39.119, "e": 39.427}, {"w": "maisons.", "s": 39.427, "e": 39.822}, {"w": "Abonne-toi…", "s": 39.822, "e": 40.42}, {"w": "et", "s": 40.42, "e": 40.716}, {"w": "allume", "s": 40.716, "e": 41.155}, {"w": "la", "s": 41.155, "e": 41.309}, {"w": "tienne.", "s": 41.309, "e": 41.656}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 42.63 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>
