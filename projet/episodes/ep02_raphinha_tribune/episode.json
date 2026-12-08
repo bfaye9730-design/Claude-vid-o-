@@ -1,0 +1,500 @@
+{
+ "source": "src/source.mp4",
+ "interp": [
+  {
+   "file": "i_T0.mkv",
+   "start": 0.0
+  },
+  {
+   "file": "i_T1.mkv",
+   "start": 2.0
+  },
+  {
+   "file": "i_T2.mkv",
+   "start": 4.0
+  },
+  {
+   "file": "i_T3.mkv",
+   "start": 6.0
+  },
+  {
+   "file": "i_T4.mkv",
+   "start": 8.0
+  },
+  {
+   "file": "i_T5.mkv",
+   "start": 10.0
+  },
+  {
+   "file": "i_T6.mkv",
+   "start": 12.0
+  }
+ ],
+ "tracks": "tracks.json",
+ "handle": "@FUSSBALLPLANET",
+ "voice": "voice.wav",
+ "words_file": "words.json",
+ "final_name": "FUSSBALLPLANET_ep02_raphinha_man_city_tribuene.mp4",
+ "tag_max": 1.3,
+ "edl": [
+  {
+   "from": 10.9,
+   "to": 11.5,
+   "speed": 0.3
+  },
+  {
+   "freeze": 2.0
+  },
+  {
+   "from": 11.5,
+   "to": 11.75,
+   "speed": 0.4
+  },
+  {
+   "from": 0.0,
+   "to": 0.9,
+   "speed": 0.35
+  },
+  {
+   "freeze": 0.8
+  },
+  {
+   "from": 0.9,
+   "to": 2.3,
+   "speed": 1.0
+  },
+  {
+   "from": 2.3,
+   "to": 2.6,
+   "speed": 0.5
+  },
+  {
+   "freeze": 0.829
+  },
+  {
+   "from": 5.0,
+   "to": 5.6,
+   "speed": 0.5
+  },
+  {
+   "from": 5.6,
+   "to": 6.8,
+   "speed": 0.4
+  },
+  {
+   "from": 6.8,
+   "to": 7.9,
+   "speed": 0.53
+  },
+  {
+   "from": 7.9,
+   "to": 8.5,
+   "speed": 0.3
+  },
+  {
+   "from": 8.5,
+   "to": 10.2,
+   "speed": 0.6
+  },
+  {
+   "from": 10.2,
+   "to": 10.4,
+   "speed": 0.4
+  },
+  {
+   "freeze": 1.5
+  },
+  {
+   "from": 10.4,
+   "to": 10.75,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.6
+  },
+  {
+   "from": 10.75,
+   "to": 11.0,
+   "speed": 0.3
+  },
+  {
+   "freeze": 1.0
+  },
+  {
+   "from": 11.0,
+   "to": 11.3,
+   "speed": 0.25
+  },
+  {
+   "freeze": 1.2
+  },
+  {
+   "from": 11.3,
+   "to": 11.45,
+   "speed": 0.2
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 11.45,
+   "to": 11.52,
+   "speed": 0.2
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 11.52,
+   "to": 11.535,
+   "speed": 0.15
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 11.535,
+   "to": 11.8,
+   "speed": 0.2
+  },
+  {
+   "freeze": 1.6
+  },
+  {
+   "from": 11.8,
+   "to": 12.3,
+   "speed": 0.4
+  },
+  {
+   "from": 12.3,
+   "to": 12.65,
+   "speed": 0.2
+  },
+  {
+   "freeze": 2.709
+  }
+ ],
+ "camera": [
+  {
+   "t": 0.0,
+   "follow": "raphinha_r",
+   "w": 420,
+   "band": 1300,
+   "body": 0.6
+  },
+  {
+   "t": 4.6,
+   "follow": "raphinha_r",
+   "w": 440,
+   "band": 1300,
+   "body": 0.6
+  },
+  {
+   "t": 4.63,
+   "x": 288,
+   "y": 384,
+   "w": 576,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 7.0,
+   "x": 288,
+   "y": 400,
+   "w": 576,
+   "band": 1300
+  },
+  {
+   "t": 7.6,
+   "follow": "cubarsi",
+   "w": 576,
+   "band": 1300,
+   "dx": 60,
+   "body": 0.6
+  },
+  {
+   "t": 10.8,
+   "follow": "cubarsi",
+   "w": 576,
+   "band": 1300,
+   "dx": 60,
+   "body": 0.6
+  },
+  {
+   "t": 10.83,
+   "follow": "raphinha",
+   "w": 420,
+   "band": 1300,
+   "body": 0.8,
+   "cut": true
+  },
+  {
+   "t": 18.4,
+   "follow": "raphinha",
+   "w": 460,
+   "band": 1300,
+   "body": 0.8
+  },
+  {
+   "t": 19.6,
+   "x": 300,
+   "y": 300,
+   "w": 576,
+   "band": 1300
+  },
+  {
+   "t": 21.6,
+   "x": 300,
+   "y": 320,
+   "w": 576,
+   "band": 1300
+  },
+  {
+   "t": 22.3,
+   "follow": "olmo",
+   "w": 440,
+   "band": 1300,
+   "dx": 60,
+   "body": 0.6
+  },
+  {
+   "t": 24.6,
+   "follow": "olmo",
+   "w": 440,
+   "band": 1300,
+   "dx": 60,
+   "body": 0.6
+  },
+  {
+   "t": 25.4,
+   "x": 390,
+   "y": 290,
+   "w": 500,
+   "band": 1300
+  },
+  {
+   "t": 26.8,
+   "follow": "raphinha_r",
+   "w": 420,
+   "band": 1300,
+   "body": 0.9
+  },
+  {
+   "t": 33.9,
+   "follow": "raphinha_r",
+   "w": 420,
+   "band": 1300,
+   "body": 0.9
+  },
+  {
+   "t": 35.2,
+   "x": 390,
+   "y": 400,
+   "w": 520,
+   "band": 1300
+  },
+  {
+   "t": 36.4,
+   "x": 390,
+   "y": 400,
+   "w": 520,
+   "band": 1300
+  },
+  {
+   "t": 37.8,
+   "follow": "raphinha_r",
+   "w": 420,
+   "band": 1300,
+   "body": 0.9
+  },
+  {
+   "t": 40.5,
+   "follow": "raphinha_r",
+   "w": 440,
+   "band": 1300,
+   "body": 0.9
+  },
+  {
+   "t": 42.1,
+   "x": 300,
+   "y": 540,
+   "w": 576,
+   "band": 1300
+  },
+  {
+   "t": 47.8,
+   "x": 300,
+   "y": 540,
+   "w": 576,
+   "band": 1300
+  }
+ ],
+ "fx": [
+  {
+   "type": "spotlight",
+   "id": "raphinha_r",
+   "from": 0.2,
+   "to": 4.0
+  },
+  {
+   "type": "flash",
+   "at": 3.95,
+   "dur": 0.9
+  },
+  {
+   "type": "tag",
+   "id": "raphinha_r",
+   "name": "RAPHINHA",
+   "pos": "LW",
+   "photo": "raphinha",
+   "club": "barca",
+   "color": "red",
+   "from": 3.38,
+   "to": 4.55
+  },
+  {
+   "type": "tag",
+   "id": "cubarsi",
+   "name": "CUBARSÍ",
+   "pos": "CB",
+   "photo": "cubarsi",
+   "club": "barca",
+   "color": "red",
+   "from": 7.56,
+   "to": 8.75,
+   "scale": 0.7
+  },
+  {
+   "type": "spotlight",
+   "id": "cubarsi",
+   "from": 7.2,
+   "to": 10.8
+  },
+  {
+   "type": "tag",
+   "id": "raphinha",
+   "name": "RAPHINHA",
+   "pos": "LW",
+   "photo": "raphinha",
+   "club": "barca",
+   "color": "red",
+   "from": 11.64,
+   "to": 14.8
+  },
+  {
+   "type": "spotlight",
+   "id": "raphinha",
+   "from": 10.9,
+   "to": 17.1
+  },
+  {
+   "type": "marker",
+   "id": "raphinha",
+   "color": "red",
+   "from": 14.9,
+   "to": 18.3
+  },
+  {
+   "type": "tag",
+   "id": "olmo",
+   "name": "OLMO",
+   "pos": "CAM",
+   "photo": "olmo",
+   "club": "barca",
+   "color": "red",
+   "from": 22.44,
+   "to": 25.3
+  },
+  {
+   "type": "spotlight",
+   "id": "olmo",
+   "from": 23.2,
+   "to": 25.3
+  },
+  {
+   "type": "marker",
+   "id": "raphinha_r",
+   "color": "red",
+   "from": 24.2,
+   "to": 27.8
+  },
+  {
+   "type": "flash",
+   "at": 24.7,
+   "dur": 1.0
+  },
+  {
+   "type": "chevrons",
+   "id": "raphinha_r",
+   "angle": 118,
+   "from": 25.4,
+   "to": 27.7
+  },
+  {
+   "type": "tag",
+   "id": "raphinha_r",
+   "name": "RAPHINHA",
+   "pos": "LW",
+   "photo": "raphinha",
+   "club": "barca",
+   "color": "red",
+   "from": 27.9,
+   "to": 30.2
+  },
+  {
+   "type": "spotlight",
+   "id": "raphinha_r",
+   "from": 27.8,
+   "to": 33.5
+  },
+  {
+   "type": "marker",
+   "id": "raphinha_r",
+   "color": "red",
+   "from": 30.3,
+   "to": 39.0
+  },
+  {
+   "type": "zone",
+   "x": 430,
+   "y": 305,
+   "rx": 65,
+   "ry": 25,
+   "from": 30.3,
+   "to": 33.5
+  },
+  {
+   "type": "tag",
+   "id": "raphinha_r",
+   "name": "RAPHINHA",
+   "pos": "LW",
+   "photo": "raphinha",
+   "club": "barca",
+   "color": "red",
+   "from": 39.18,
+   "to": 40.45
+  },
+  {
+   "type": "flash",
+   "at": 39.2,
+   "dur": 1.1
+  },
+  {
+   "type": "flash",
+   "at": 44.8,
+   "dur": 1.3
+  },
+  {
+   "type": "subscribe",
+   "at": 45.2,
+   "dur": 2.6
+  },
+  {
+   "type": "marker",
+   "id": "cubarsi",
+   "color": "red",
+   "from": 8.8,
+   "to": 10.8
+  }
+ ]
+}

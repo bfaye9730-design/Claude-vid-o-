@@ -1,0 +1,13 @@
+episodes/*/i_*.mkv
+episodes/*/render_video.mp4
+episodes/*/render.mp4
+episodes/*/preview_*.png
+episodes/*/g*.jpg
+episodes/*/sheet*.jpg
+episodes/*/zoom.jpg
+episodes/*/dbg.jpg
+episodes/*/cub.jpg
+episodes/*/spec_*.png
+episodes/*/render.log
+engine/__pycache__/
+episodes/*/FUSSBALLPLANET_*.mp4
