@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "historyId": "09d97582-c68e-4f93-96ad-521fd3b7a860",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/09d97582-c68e-4f93-96ad-521fd3b7a860/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "90abcfd1ee04651c3bb64a834b9e213d3f1cbd06ac997e066ac035e53cf63e93",
+      "content": "/root/.cache/hyperframes/history/09d97582-c68e-4f93-96ad-521fd3b7a860/blobs/90/90abcfd1ee04651c3bb64a834b9e213d3f1cbd06ac997e066ac035e53cf63e93"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/09d97582-c68e-4f93-96ad-521fd3b7a860/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "hyperframes.json": {
+      "hash": "9f6911a7483720a2d3f3b9953e10cce6347895b2d8693cdc70a66988b33fa22d",
+      "content": "/root/.cache/hyperframes/history/09d97582-c68e-4f93-96ad-521fd3b7a860/blobs/9f/9f6911a7483720a2d3f3b9953e10cce6347895b2d8693cdc70a66988b33fa22d"
+    },
+    "index.html": {
+      "hash": "9f29224b2953b271f1ce3400a224ad779ec8bcb1c2d07b01fb7a5f04267197cd",
+      "content": "/root/.cache/hyperframes/history/09d97582-c68e-4f93-96ad-521fd3b7a860/blobs/9f/9f29224b2953b271f1ce3400a224ad779ec8bcb1c2d07b01fb7a5f04267197cd"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "175cba82-d1db-4b37-b823-e319319cc896-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "175cba82-d1db-4b37-b823-e319319cc896-0",
+        "image": "/home/user/Claude-vid-o-/videos/dernier-message/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796689852885,
+        "contentHash": "559bb37a755295f962fa187fc3e8ee4f558f1b26ad5c5205da4261cd1159a28f",
+        "revision": null,
+        "inputFingerprint": "514189e7b79aad144ca655dc71f99459c0a09cba23c5ff201b5670c5a321339b",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
