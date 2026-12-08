@@ -1,3 +1,6 @@
 snaps/
 cover/frame/
 cover/*/snap/
+renders/work-*/
+renders/.*
+.hyperframes/
