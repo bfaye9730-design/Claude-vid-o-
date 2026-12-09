@@ -1,0 +1,107 @@
+[
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 1.01
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 3.58
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 4.4
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 6.19
+ },
+ {
+  "what": "tag KONSA",
+  "sfx": "pop",
+  "at": 8.81
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 12.6
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 17.6
+ },
+ {
+  "what": "tag KONSA",
+  "sfx": "pop",
+  "at": 17.69
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 19.8
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 20.05
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 21.6
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 25.89
+ },
+ {
+  "what": "tag KONSA",
+  "sfx": "pop",
+  "at": 29.47
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 32.33
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 40.82
+ },
+ {
+  "what": "tag RAYA",
+  "sfx": "pop",
+  "at": 41.07
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 43.204
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 44.0
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 45.55
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 46.2
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 46.24
+ }
+]
