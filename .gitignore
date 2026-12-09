@@ -1,0 +1,5 @@
+videos/*/renders/
+videos/*/snaps/
+videos/*/cover/frame/
+videos/*/vo/vo.wav
+__pycache__/
