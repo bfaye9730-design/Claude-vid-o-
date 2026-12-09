@@ -3,3 +3,5 @@ episodes/*/src/source.mp4
 episodes/*/i_*.mkv
 episodes/*/preview_*.png
 __pycache__/
+episodes/*/track_debug_*.jpg
+episodes/*/voice_raw.mp3

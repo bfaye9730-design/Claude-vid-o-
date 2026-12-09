@@ -1,0 +1,498 @@
+{
+ "source": "src/source.mp4",
+ "interp": [
+  {
+   "file": "i_A0.mkv",
+   "start": 0.0
+  },
+  {
+   "file": "i_A1.mkv",
+   "start": 2.0
+  },
+  {
+   "file": "i_A2.mkv",
+   "start": 4.0
+  },
+  {
+   "file": "i_A3.mkv",
+   "start": 6.0
+  },
+  {
+   "file": "i_A4.mkv",
+   "start": 8.0
+  }
+ ],
+ "tracks": "tracks.json",
+ "handle": "@PLANETFOOTBALL",
+ "voice": "voice.wav",
+ "words_file": "words.json",
+ "final_name": "PLANETFOOTBALL_ep01_diomande_arsenal.mp4",
+ "mask_rects": [
+  [
+   0,
+   48,
+   505,
+   110
+  ],
+  [
+   1580,
+   55,
+   1728,
+   165
+  ]
+ ],
+ "tag_max": 1.3,
+ "edl": [
+  {
+   "from": 7.0,
+   "to": 8.45,
+   "speed": 0.5
+  },
+  {
+   "from": 0.0,
+   "to": 1.6,
+   "speed": 0.4
+  },
+  {
+   "from": 1.6,
+   "to": 2.3,
+   "speed": 0.4
+  },
+  {
+   "freeze": 1.35
+  },
+  {
+   "from": 2.3,
+   "to": 3.1,
+   "speed": 0.4
+  },
+  {
+   "freeze": 0.8
+  },
+  {
+   "from": 3.1,
+   "to": 5.2,
+   "speed": 0.45
+  },
+  {
+   "from": 5.2,
+   "to": 5.8,
+   "speed": 0.3
+  },
+  {
+   "freeze": 1.3
+  },
+  {
+   "from": 5.8,
+   "to": 6.2,
+   "speed": 0.3
+  },
+  {
+   "freeze": 4.8
+  },
+  {
+   "from": 6.2,
+   "to": 6.6,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 6.25,
+   "to": 6.7,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.9
+  },
+  {
+   "from": 6.7,
+   "to": 7.1,
+   "speed": 0.25
+  },
+  {
+   "freeze": 3.0
+  },
+  {
+   "from": 7.1,
+   "to": 7.3,
+   "speed": 0.3
+  },
+  {
+   "freeze": 5.2
+  },
+  {
+   "from": 7.3,
+   "to": 7.5,
+   "speed": 0.25
+  },
+  {
+   "from": 7.5,
+   "to": 7.7,
+   "speed": 0.3
+  },
+  {
+   "freeze": 2.867
+  },
+  {
+   "from": 7.7,
+   "to": 8.0,
+   "speed": 0.3
+  },
+  {
+   "from": 8.0,
+   "to": 8.5,
+   "speed": 0.3
+  },
+  {
+   "from": 8.5,
+   "to": 9.0,
+   "speed": 0.4
+  },
+  {
+   "freeze": 2.017
+  }
+ ],
+ "camera": [
+  {
+   "t": 0.0,
+   "follow": "dio",
+   "w": 800,
+   "band": 1250,
+   "body": 0.6
+  },
+  {
+   "t": 2.85,
+   "follow": "dio",
+   "w": 800,
+   "band": 1250,
+   "body": 0.6
+  },
+  {
+   "t": 2.9,
+   "follow": "cama",
+   "w": 820,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 80,
+   "cut": true
+  },
+  {
+   "t": 9.9,
+   "follow": "cama",
+   "w": 820,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 80
+  },
+  {
+   "t": 11.0,
+   "follow": "dio",
+   "w": 860,
+   "band": 1250,
+   "body": 0.3
+  },
+  {
+   "t": 17.2,
+   "follow": "dio",
+   "w": 820,
+   "band": 1250,
+   "body": 0.6
+  },
+  {
+   "t": 18.4,
+   "follow": "timber",
+   "w": 820,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 120
+  },
+  {
+   "t": 31.05,
+   "follow": "timber",
+   "w": 820,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 120
+  },
+  {
+   "t": 31.1,
+   "follow": "timber",
+   "w": 700,
+   "band": 1300,
+   "body": 0.6,
+   "dx": 90,
+   "dy": -70,
+   "cut": true
+  },
+  {
+   "t": 33.2,
+   "follow": "timber",
+   "w": 700,
+   "band": 1300,
+   "body": 0.6,
+   "dx": 90,
+   "dy": -70
+  },
+  {
+   "t": 34.6,
+   "follow": "dio",
+   "w": 760,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 40
+  },
+  {
+   "t": 44.3,
+   "follow": "dio",
+   "w": 760,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 40
+  },
+  {
+   "t": 45.6,
+   "x": 740,
+   "y": 560,
+   "w": 920,
+   "band": 1250
+  },
+  {
+   "t": 49.6,
+   "x": 640,
+   "y": 560,
+   "w": 920,
+   "band": 1250
+  },
+  {
+   "t": 60.0,
+   "x": 640,
+   "y": 560,
+   "w": 920,
+   "band": 1250
+  }
+ ],
+ "fx": [
+  {
+   "type": "tag",
+   "id": "dio",
+   "name": "DIOMANDÉ",
+   "pos": "LW",
+   "photo": "diomande",
+   "club": "real",
+   "color": "red",
+   "from": 0.1,
+   "to": 2.8
+  },
+  {
+   "type": "spotlight",
+   "id": "dio",
+   "from": 0.0,
+   "to": 2.9
+  },
+  {
+   "type": "flash",
+   "at": 0.55,
+   "dur": 1.0
+  },
+  {
+   "type": "tag",
+   "id": "cama",
+   "name": "CAMAVINGA",
+   "pos": "CM",
+   "photo": "camavinga",
+   "club": "real",
+   "color": "red",
+   "from": 6.1,
+   "to": 9.9
+  },
+  {
+   "type": "spotlight",
+   "id": "cama",
+   "from": 6.0,
+   "to": 10.0
+  },
+  {
+   "type": "chevrons",
+   "id": "cama",
+   "angle": 345,
+   "from": 3.4,
+   "to": 8.6
+  },
+  {
+   "type": "tag",
+   "id": "dio",
+   "name": "DIOMANDÉ",
+   "pos": "LW",
+   "photo": "diomande",
+   "club": "real",
+   "color": "red",
+   "from": 11.1,
+   "to": 14.6
+  },
+  {
+   "type": "spotlight",
+   "id": "dio",
+   "from": 11.0,
+   "to": 17.4
+  },
+  {
+   "type": "chevrons",
+   "id": "dio",
+   "angle": 315,
+   "from": 13.0,
+   "to": 17.3
+  },
+  {
+   "type": "tag",
+   "id": "timber",
+   "name": "TIMBER",
+   "pos": "RB",
+   "photo": "timber",
+   "club": "arsenal",
+   "color": "red",
+   "from": 19.4,
+   "to": 23.0
+  },
+  {
+   "type": "spotlight",
+   "id": "timber",
+   "from": 19.3,
+   "to": 28.4
+  },
+  {
+   "type": "tag",
+   "id": "cama",
+   "name": "CAMAVINGA",
+   "pos": "CM",
+   "photo": "camavinga",
+   "club": "real",
+   "color": "red",
+   "from": 20.5,
+   "to": 23.0
+  },
+  {
+   "type": "marker",
+   "id": "timber",
+   "color": "blue",
+   "from": 23.1,
+   "to": 26.9
+  },
+  {
+   "type": "marker",
+   "id": "cama",
+   "color": "red",
+   "from": 23.1,
+   "to": 28.4
+  },
+  {
+   "type": "tag",
+   "id": "timber",
+   "name": "TIMBER",
+   "pos": "RB",
+   "photo": "timber",
+   "club": "arsenal",
+   "color": "red",
+   "from": 26.95,
+   "to": 28.4
+  },
+  {
+   "type": "flash",
+   "at": 27.5,
+   "dur": 1.0
+  },
+  {
+   "type": "tag",
+   "id": "cama",
+   "name": "CAMAVINGA",
+   "pos": "CM",
+   "photo": "camavinga",
+   "club": "real",
+   "color": "red",
+   "from": 31.8,
+   "to": 32.9
+  },
+  {
+   "type": "marker",
+   "id": "timber",
+   "color": "blue",
+   "from": 31.2,
+   "to": 32.9
+  },
+  {
+   "type": "flash",
+   "at": 31.6,
+   "dur": 1.0
+  },
+  {
+   "type": "spotlight",
+   "id": "dio",
+   "from": 34.0,
+   "to": 44.3
+  },
+  {
+   "type": "tag",
+   "id": "dio",
+   "name": "DIOMANDÉ",
+   "pos": "LW",
+   "photo": "diomande",
+   "club": "real",
+   "color": "red",
+   "from": 38.1,
+   "to": 41.2
+  },
+  {
+   "type": "zone",
+   "x": 1035,
+   "y": 690,
+   "rx": 170,
+   "ry": 75,
+   "from": 38.9,
+   "to": 44.3
+  },
+  {
+   "type": "marker",
+   "id": "d1",
+   "color": "blue",
+   "from": 38.9,
+   "to": 45.0
+  },
+  {
+   "type": "marker",
+   "id": "d2",
+   "color": "blue",
+   "from": 38.9,
+   "to": 45.0
+  },
+  {
+   "type": "marker",
+   "id": "dio",
+   "color": "red",
+   "from": 41.3,
+   "to": 45.6
+  },
+  {
+   "type": "flash",
+   "at": 44.5,
+   "dur": 1.1
+  },
+  {
+   "type": "marker",
+   "id": "gk",
+   "color": "blue",
+   "from": 45.2,
+   "to": 49.6
+  },
+  {
+   "type": "flash",
+   "at": 51.3,
+   "dur": 1.3
+  },
+  {
+   "type": "subscribe",
+   "at": 51.93,
+   "dur": 2.6
+  }
+ ]
+}
