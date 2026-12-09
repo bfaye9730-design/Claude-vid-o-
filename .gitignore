@@ -1,0 +1,5 @@
+# Generated from original.mp4 (crop of the TV band + x3 upscale), see episodes/ep01/README.txt
+episodes/*/src/source.mp4
+episodes/*/i_*.mkv
+episodes/*/preview_*.png
+__pycache__/
