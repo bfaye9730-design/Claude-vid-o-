@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "51b6edec-8605-4460-af0a-f6101f570c4c",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/51b6edec-8605-4460-af0a-f6101f570c4c/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "93fde19e072c18ddfb4a7fdb89831c5f95dc784df83d2fd33257221c8bb37485",
+      "content": "/root/.cache/hyperframes/history/51b6edec-8605-4460-af0a-f6101f570c4c/blobs/93/93fde19e072c18ddfb4a7fdb89831c5f95dc784df83d2fd33257221c8bb37485"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/51b6edec-8605-4460-af0a-f6101f570c4c/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "dc5e62934f172a408b9b79ab0d2a7294d5a4832cece31d8f259b86c8ce5c282a",
+      "content": "/root/.cache/hyperframes/history/51b6edec-8605-4460-af0a-f6101f570c4c/blobs/dc/dc5e62934f172a408b9b79ab0d2a7294d5a4832cece31d8f259b86c8ce5c282a"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "45c13353-2b91-47d9-ae60-89daf0fa2e57-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "45c13353-2b91-47d9-ae60-89daf0fa2e57-0",
+        "image": "/tmp/claude-0/s/236021973828/scratchpad/cs916/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796791285912,
+        "contentHash": "7b08d3c386e3a10032e095a5a5133f89003dc724deabc4dad4324d8daafd0e81",
+        "revision": null,
+        "inputFingerprint": "656df84d95bc436bbc1873102926eb8565960aa1b8c0db4282e5e3cf33d24812",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}
