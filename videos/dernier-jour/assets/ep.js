@@ -152,13 +152,13 @@ async function buildSets() {
       const hd = rbm(0.9, 0.5, 0.9, sm("#2f3438"), 0.1); hd.position.y = 7.1; lp.add(hd);
       const gl = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 8), sm("#fff7d6", { emissive: "#fff0b0", emissiveIntensity: 0.6 })); gl.position.y = 6.75; lp.add(gl); lamp(S, tx + 7, 6.3, 3.6, "#ffcf8a", 90, 30, ["night"]);
     }
-    const car = new THREE.Group(); car.position.set(14, 0, 8); S.add(car);
+    const car = new THREE.Group(); car.position.set(48, 0, 8); S.add(car);
     const cb = rbm(8, 1.8, 3.6, sm("#e8473a", { roughness: 0.3, metalness: 0.2 }), 0.5); cb.position.y = 1.5; car.add(cb);
     const ct = rbm(4.6, 1.5, 3.3, sm("#e8473a", { roughness: 0.3 }), 0.5); ct.position.set(-0.4, 2.9, 0); car.add(ct);
     const cw = rbm(4.3, 1.1, 3.36, sm("#2a3a4a", { roughness: 0.1, metalness: 0.5 }), 0.4); cw.position.set(-0.4, 3.0, 0); car.add(cw);
     for (const [x, z] of [[-2.6, 1.7], [2.6, 1.7], [-2.6, -1.7], [2.6, -1.7]]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.6, 20), sm("#1d1d1f")); wh.rotation.x = Math.PI / 2; wh.position.set(x, 0.75, z); wh.castShadow = true; car.add(wh); }
     { // yellow school bus
-      const bus = new THREE.Group(); bus.position.set(-17, 0, 7.6); S.add(bus); REF.bus = bus;
+      const bus = new THREE.Group(); bus.position.set(5.1, 0, 7.6); S.add(bus); REF.bus = bus;
       const yel = sm("#f6b81c", { roughness: 0.35 }), blk = sm("#1d1d1f", { roughness: 0.5 });
       const body = rbm(20, 6.2, 6.4, yel, 0.6); body.position.y = 4.1; bus.add(body);
       const hood = rbm(3.4, 3.2, 6.0, yel, 0.5); hood.position.set(11.2, 2.6, 0); bus.add(hood);
@@ -297,9 +297,9 @@ async function buildSets() {
     const nl = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 0.1), sm("#fff", { emissive: "#9fd8ff", emissiveIntensity: 1.5 })); nl.position.set(-10, 1.2, 10.55); S.add(nl);
     lamp(S, -10, 1.6, 9.8, "#9fd8ff", 20, 10, ["night"]);
     { // sheet used to cover the mirror + step bench in front of the vanity
-      const sheetT = cvTex(256, 256, (g, w, h) => { g.fillStyle = "#eef3fb"; g.fillRect(0, 0, w, h); for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.35)"; g.fillRect(i * 26, 0, 14, h); } g.fillStyle = "rgba(150,170,210,0.35)"; for (let i = 0; i < 5; i++) g.fillRect(0, 30 + i * 50, w, 4); });
+      const sheetT = cvTex(256, 256, (g, w, h) => { g.fillStyle = "#b9c8e6"; g.fillRect(0, 0, w, h); for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.25)"; g.fillRect(i * 26, 0, 14, h); } g.fillStyle = "rgba(150,170,210,0.35)"; for (let i = 0; i < 5; i++) g.fillRect(0, 30 + i * 50, w, 4); });
       REF.mirrorCloth = rbm(REF.mirrorW + 0.9, REF.mirrorH + 1.4, 0.14, sm("#fff", { map: sheetT, roughness: 1 }), 0.06); REF.mirrorCloth.position.set(0, REF.mirrorY, -10 + 0.42); VG.add(REF.mirrorCloth);
-      REF.bench = rbm(5.6, 1.0, 1.5, sm("#e9d2a6", { map: planks("#e9d2a6", "#d8bd8c", [1, 1]), roughness: 0.6 }), 0.1); REF.bench.position.set(0, 0.5, -6.55); VG.add(REF.bench);
+      REF.bench = rbm(6.2, 2.2, 1.5, sm("#e9d2a6", { map: planks("#e9d2a6", "#d8bd8c", [1, 1]), roughness: 0.6 }), 0.1); REF.bench.position.set(0, 1.1, -6.55); VG.add(REF.bench);
     }
   }
   // ================= FROZEN LAKE (shore at z = 0, ice towards -z) =================
@@ -342,11 +342,11 @@ async function buildSets() {
       const hat = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), sm("#2f6fe0", { roughness: 0.95 })); hat.scale.y = 0.6; hat.position.set(0.6, 0.06, 0.3); hole.add(hat); REF.hatFloat = hat;
       const pom = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), sm("#fff", { roughness: 1 })); pom.position.set(0.6, 0.32, 0.3); hole.add(pom); REF.pomFloat = pom; }
     // little footprints in the snow: ONE trail only (the sister's), ending where she let go of his hand
-    { const fpT = cvTex(64, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "rgba(120,140,185,0.55)"; g.beginPath(); g.ellipse(32, 74, 20, 42, 0, 0, 7); g.fill(); });
+    { const fpT = cvTex(64, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = "rgba(70,90,150,0.85)"; g.beginPath(); g.ellipse(32, 74, 20, 42, 0, 0, 7); g.fill(); });
       const fpM = new THREE.MeshBasicMaterial({ map: fpT, transparent: true, depthWrite: false }); REF.prints = new THREE.Group(); S.add(REF.prints);
       for (let i = 0; i < 26; i++) { const z = 30 - i * 1.05; const p = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.85), fpM); p.rotation.x = -Math.PI / 2; p.position.set(-1.0 + (i % 2 ? 0.28 : -0.28), 0.04, z); REF.prints.add(p); } }
     // light from above (end) — additive cone
-    { const bt = cvTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(255,250,225,0)"); gr.addColorStop(0.6, "rgba(255,248,220,0.55)"); gr.addColorStop(1, "rgba(255,250,235,0.9)"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    { const bt = cvTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(255,250,225,0)"); gr.addColorStop(0.6, "rgba(255,248,220,0.22)"); gr.addColorStop(1, "rgba(255,250,235,0.45)"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
       const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 3.2, 40, 40, 1, true), new THREE.MeshBasicMaterial({ map: bt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false, fog: false }));
       beam.position.set(0, 20, -12); S.add(beam); REF.beam = beam;
       REF.beamLight = new THREE.PointLight("#fff4d6", 0, 30, 1.2); REF.beamLight.position.set(0, 9, -12); S.add(REF.beamLight); }
@@ -379,10 +379,10 @@ async function buildSets() {
     const pillow = rbm(1.5, 0.35, 0.9, sm("#fff", { map: satin, roughness: 0.4 }), 0.15); pillow.position.set(0, 0.85, -2.7); cof.add(pillow);
     REF.seatY = CY + 0.7; // body rests on the lining
     // lid hinged on the +x side
-    const lid = new THREE.Group(); lid.position.set(Wd / 2, Hh, 0); cof.add(lid); REF.lid = lid;
-    const lb = rbm(Wd + 0.2, 0.3, L + 0.2, wood, 0.12); lb.position.set(-Wd / 2, 0.15, 0); lid.add(lb);
-    const lt = rbm(Wd - 0.5, 0.18, L - 0.6, sm("#6a3c1e", { roughness: 0.3 }), 0.08); lt.position.set(-Wd / 2, 0.36, 0); lid.add(lt);
-    const cross = rbm(0.2, 0.08, 1.6, brass, 0.03); cross.position.set(-Wd / 2, 0.48, -1.6); lid.add(cross); const cb = rbm(0.9, 0.08, 0.2, brass, 0.03); cb.position.set(-Wd / 2, 0.48, -2.0); lid.add(cb);
+    const lid = new THREE.Group(); lid.position.set(-Wd / 2, Hh, 0); cof.add(lid); REF.lid = lid;
+    const lb = rbm(Wd + 0.2, 0.3, L + 0.2, wood, 0.12); lb.position.set(Wd / 2, 0.15, 0); lid.add(lb);
+    const lt = rbm(Wd - 0.5, 0.18, L - 0.6, sm("#6a3c1e", { roughness: 0.3 }), 0.08); lt.position.set(Wd / 2, 0.36, 0); lid.add(lt);
+    const cross = rbm(0.2, 0.08, 1.6, brass, 0.03); cross.position.set(Wd / 2, 0.48, -1.6); lid.add(cross); const cb = rbm(0.9, 0.08, 0.2, brass, 0.03); cb.position.set(Wd / 2, 0.48, -2.0); lid.add(cb);
     REF.coffinGlow = new THREE.PointLight("#bcd8ff", 0, 10, 1.4); REF.coffinGlow.position.set(0, CY + 2.2, -1); S.add(REF.coffinGlow);
     // flowers + candles
     const fl = (x, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); S.add(g); const st = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.2, 8), sm("#3a2a20")); st.position.y = 1.6; g.add(st);
@@ -524,26 +524,26 @@ const SH = [];
 function S(t, set, light, fov, cam, fn) { SH.push({ t, set, light, fov, cam, fn }); }
 const c = cue;
 // 1 HOOK — the coffin opens
-S(0, "funeral", "night", 44, C("funeral", [6.2, 7.6, 8.5], [0, 3.0, -1.4], [5.0, 7.0, 6.6], [0, 3.0, -1.4]), (lt) => {
-  const u = eio(seg(lt, 0.15, 0.85)); REF.lid.rotation.z = -1.9 * u; REF.coffinGlow.intensity = 40 * u;
+S(0, "funeral", "night", 44, C("funeral", [5.6, 9.4, 8.6], [0, 2.4, -1.4], [4.8, 8.8, 7.4], [0, 2.6, -1.4]), (lt) => {
+  const u = eio(seg(lt, 0.15, 0.85)); REF.lid.rotation.z = 1.9 * u; REF.coffinGlow.intensity = 40 * u;
   riseUp(papi, "funeral", 0, REF.seatY + 0.55, -0.6, 0); papi.face({ eyes: "closed", mouth: "flat" });
   papi.arms[0].rotation.set(0, 0, 0.12); papi.arms[1].rotation.set(0, 0, -0.12);
 });
 // 2 grandpa sits up, alive again
-S(c("il") - 0.1, "funeral", "night", 42, C("funeral", [4.2, 6.0, 5.4], [0, 4.2, -1.2], [3.4, 5.7, 4.2], [0, 4.8, -1.0]), (lt) => {
-  REF.lid.rotation.z = -1.9; REF.coffinGlow.intensity = 40;
+S(c("il") - 0.1, "funeral", "night", 42, C("funeral", [5.4, 6.6, 8.6], [0, 4.0, -1.2], [4.4, 6.2, 7.2], [0, 4.6, -1.0]), (lt) => {
+  REF.lid.rotation.z = 1.9; REF.coffinGlow.intensity = 40;
   const u = eio(seg(lt, 0, 0.75)); riseUp(papi, "funeral", 0, REF.seatY + 0.55, -0.6, u);
   papi.face(u < 0.6 ? { eyes: "closed", mouth: "flat" } : lt < 1.1 ? { eyes: "wide", mouth: "o", brows: "up" } : { eyes: "happy", mouth: "grin" });
   papi.arms[0].rotation.set(-0.5 * u, 0, 0.1); papi.arms[1].rotation.set(lerp(0, -2.4, seg(lt, 0.9, 0.3)), 0, -0.3 + Math.sin(lt * 9) * 0.15 * seg(lt, 1.1, 0.2));
 });
 // 3 one last day with his family
-S(c("une", 2) - 0.1, "house", "day", 48, C("house", [-8, 5.8, -0.6], [-8, 3.2, 8], [-8, 5.6, 0.6], [-8, 3.2, 8]), (lt) => {
+S(c("une", 2) - 0.1, "house", "day", 48, C("house", [-5.0, 6.4, 2.6], [-8.2, 3.8, 9.4], [-5.6, 6.2, 3.4], [-8.2, 3.8, 9.4]), (lt) => {
   put(papi, "house", -8, 0, 9.6, PI); papi.face({ eyes: "happy", mouth: "grin", blush: true }); papi.neck.rotation.x = 0.3;
   papi.arms[0].rotation.set(-1.3, 0, 0.5); papi.arms[1].rotation.set(-1.3, 0, -0.5);
   put(boy, "house", -8.8, 0, 8.3, 0.15, 0.8); boy.arms[0].rotation.set(-1.4, 0, -0.3); boy.arms[1].rotation.set(-1.4, 0, 0.3); boy.neck.rotation.x = -0.3;
   put(sis, "house", -7.2, 0, 8.3, -0.15, 0.78); sis.arms[0].rotation.set(-1.4, 0, -0.3); sis.arms[1].rotation.set(-1.4, 0, 0.3); sis.neck.rotation.x = -0.3;
   put(mom, "house", -11.2, 0, 6.4, 0.9); idle(mom, lt); mom.face({ eyes: "happy", mouth: "smile", tears: 0.3 });
-  put(dad, "house", -4.8, 0, 6.6, -0.9); idle(dad, lt); dad.face(W1);
+  put(dad, "house", -11.0, 0, 10.6, 0.5); idle(dad, lt); dad.face(W1);
 });
 // 4 old cap, terrible jokes
 S(c("mon") - 0.1, "house", "day", 40, F(papi, { d: 3.3, d1: 2.9, yaw: 0.25, dy: 0.15 }), (lt) => {
@@ -557,18 +557,18 @@ S(c("mais") - 0.1, "house", "day", 40, F(mom, { d: 3.4, d1: 3.0, yaw: 0.2, dy: 0
   return [{ who: mom, text: "N'oubliez pas les règles.", at: 0.1, size: 42 }];
 });
 // 6 we hide the mirrors
-S(c("on", 1) - 0.1, "bath", "day", 46, C("bath", [2.4, 7.0, 1.6], [-1.5, 6.0, -9.5], [2.0, 6.9, 0.6], [-1.5, 6.0, -9.5]), (lt) => {
+S(c("on", 1) - 0.1, "bath", "day", 46, C("bath", [0.8, 7.6, -0.4], [-1.5, 5.8, -9.9], [0.6, 7.4, -1.0], [-1.5, 5.8, -9.9]), (lt) => {
   const u = eio(seg(lt, 0.1, 0.8)); REF.mirrorCloth.visible = true; REF.mirrorCloth.position.y = lerp(REF.mirrorY + 4.2, REF.mirrorY + 1.6, u);
-  put(mom, "bath", -1.5, 0, -4.9, PI); mom.face({ eyes: "open", mouth: "flat" }); mom.arms[0].rotation.set(-2.6, 0, 0.2); mom.arms[1].rotation.set(-2.6, 0, -0.2);
+  put(mom, "bath", -2.0, 0, -5.2, PI); mom.face({ eyes: "open", mouth: "flat" }); mom.arms[0].rotation.set(-2.6, 0, 0.2); mom.arms[1].rotation.set(-2.6, 0, -0.2);
 });
 // 7 the dead have no reflection
-S(c("car") - 0.1, "bath", "day", 42, C("bath", [1.6, 6.8, 0.4], [-1.5, 6.0, -9.8], [1.1, 6.6, -0.6], [-1.5, 6.0, -9.8]), (lt) => {
-  put(papi, "bath", -1.5, 0, -5.0, PI); idle(papi, lt); papi.face({ eyes: "open", mouth: "smile" });
+S(c("car") - 0.1, "bath", "day", 42, C("bath", [-0.5, 7.2, 3.0], [-1.5, 5.6, -9.9], [-0.6, 7.0, 1.8], [-1.5, 5.6, -9.9]), (lt) => {
+  put(papi, "bath", -2.1, 0, -5.4, PI); idle(papi, lt); papi.face({ eyes: "open", mouth: "smile" });
 });
 // 8 TV on a white screen, never black
-S(c("on", 2) - 0.1, "house", "day", 44, C("house", [3.0, 6.2, 9.0], [13.6, 4.6, 4], [3.8, 6.0, 8.6], [13.6, 4.7, 4]), (lt) => {
+S(c("on", 2) - 0.1, "house", "day", 44, C("house", [1.5, 6.6, 9.5], [12.5, 4.0, 4.5], [2.5, 6.4, 9.0], [12.5, 4.0, 4.5]), (lt) => {
   TV.mode = "white";
-  put(boy, "house", 10.2, 0, 7.6, PI / 2 + 0.5, 0.8); idle(boy, lt); boy.face({ eyes: "open", mouth: "flat" }); boy.extras.remote.visible = true; boy.arms[1].rotation.set(-1.4, 0, 0);
+  put(boy, "house", 9.0, 0, 7.2, PI / 2 + 0.3, 0.8); idle(boy, lt); boy.face({ eyes: "open", mouth: "flat" }); boy.extras.remote.visible = true; boy.arms[1].rotation.set(-1.4, 0, 0);
 });
 // 9 and above all, no crying
 S(c("surtout") - 0.1, "house", "day", 38, F(mom, { d: 3.0, d1: 2.7, yaw: 0.15 }), (lt) => {
@@ -582,7 +582,7 @@ S(c("si", 1) - 0.1, "house", "night", 46, C("house", [-4.4, 5.6, 3.0], [-12.4, 3
   put(sis, "house", -9.4, 0, 5.2, -PI / 2 + 0.2, 0.78); sis.face({ eyes: "sad", mouth: "smile" }); sis.arms[0].rotation.set(-2.5, 0, 0.3);
 });
 // 11 last winter, on the frozen lake
-S(c("lhiver") - 0.1, "lake", "day", 46, C("lake", [-7, 5.2, 9], [3, 1.8, -7], [-5.5, 4.8, 7], [3, 1.8, -7.5]), (lt) => {
+S(c("l'hiver") - 0.1, "lake", "day", 46, C("lake", [-7, 5.2, 9], [3, 1.8, -7], [-5.5, 4.8, 7], [3, 1.8, -7.5]), (lt) => {
   put(sis, "lake", 4.2 - lt * 0.8, 0.05, -6.0, -PI / 2, 0.78); sis.extras.hat.visible = true; sis.face({ eyes: "happy", mouth: "laugh" }); sis.arms[0].rotation.set(0, 0, -1.2); sis.arms[1].rotation.set(0, 0, 1.2);
   put(boy, "lake", 1.0 - lt * 0.6, 0.05, -4.6, -PI / 2 + 0.3, 0.8); boy.extras.hat.visible = true; walk(boy, lt, 0.7); boy.face({ eyes: "happy", mouth: "grin" });
 });
@@ -593,7 +593,7 @@ S(c("glace", 1) - 0.15, "lake", "day", 44, C("lake", [8.2, 5.4, -2.4], [5, 1.4, 
   sis.arms[0].rotation.set(-2.8, 0, -0.4 + Math.sin(lt * 9) * 0.2); sis.arms[1].rotation.set(-2.8, 0, 0.4 - Math.sin(lt * 9) * 0.2);
 });
 // 13 I tried to save her
-S(c("jai", 1) - 0.15, "lake", "day", 44, C("lake", [10.5, 4.6, -4.8], [5, 1.6, -8.2], [9.8, 4.4, -5.4], [5, 1.6, -8.4]), (lt) => {
+S(c("j'ai", 1) - 0.15, "lake", "day", 44, C("lake", [13.5, 6.0, -3.0], [5, 1.2, -8.4], [12.6, 5.6, -3.6], [5, 1.2, -8.6]), (lt) => {
   REF.hole.visible = true;
   put(sis, "lake", 5, -2.3, -9.2, 0.2, 0.78); sis.extras.hat.visible = true; sis.face({ eyes: "wide", mouth: "o", brows: "up", tears: 0.5 }); sis.arms[0].rotation.set(-2.9, 0, -0.2); sis.arms[1].rotation.set(-2.9, 0, 0.2);
   put(boy, "lake", 5.2, -0.3, -6.3, PI, 0.8); boy.extras.hat.visible = true; boy.hips.rotation.x = 0.75; boy.face({ eyes: "wide", mouth: "open", brows: "up" });
@@ -604,25 +604,25 @@ S(c("vous") - 0.2, "house", "morning", 40, F(boy, { d: 3.0, d1: 2.7, yaw: 0.35, 
   put(boy, "house", -6, 0, 10.4, PI, 0.8); idle(boy, lt, 0.5); boy.face({ eyes: "sad", mouth: "wobble", brows: "sad", tears: 0.45 }); boy.neck.rotation.x = 0.15;
 });
 // 15 today, she comes back — the school bus arrives
-S(c("aujourdhui") - 0.1, "street", "day", 46, C("street", [-0.5, 4.6, -5.5], [-6, 3.0, 5.5], [-1.0, 4.5, -4.8], [-7, 3.0, 5.5]), (lt) => {
-  REF.bus.position.x = lerp(-48, -13, eout(seg(lt, 0, 1.3)));
-  put(mom, "street", -6.6, 0.3, 0.9, 0.3); idle(mom, lt); mom.face({ eyes: "wide", mouth: "smile", tears: 0.3 }); mom.arms[0].rotation.set(-0.6, 0, 0.3); mom.arms[1].rotation.set(-0.6, 0, -0.3);
-  put(dad, "street", -9.0, 0.3, 0.6, 0.2); idle(dad, lt); dad.face(W1);
-  put(boy, "street", -3.4, 0.3, 1.1, 0.0, 0.8); boy.extras.hat.visible = true; idle(boy, lt); boy.face({ eyes: "open", mouth: "smile" });
+S(c("aujourd'hui") - 0.1, "street", "day", 50, C("street", [2.0, 10.0, -6.8], [13.5, 2.4, 4.0], [2.8, 9.6, -6.4], [13.0, 2.4, 4.0]), (lt) => {
+  REF.bus.position.x = lerp(-40, 5.1, eout(seg(lt, 0, 1.3)));
+  put(mom, "street", 11.6, 0.3, 1.4, 0.3); idle(mom, lt); mom.face({ eyes: "wide", mouth: "smile", tears: 0.3 }); mom.arms[0].rotation.set(-0.6, 0, 0.3); mom.arms[1].rotation.set(-0.6, 0, -0.3);
+  put(dad, "street", 16.8, 0.3, 0.9, -0.2); idle(dad, lt); dad.face(W1);
+  put(boy, "street", 14.6, 0.3, 1.6, 0.0, 0.8); boy.extras.hat.visible = true; idle(boy, lt); boy.face({ eyes: "open", mouth: "smile" });
 });
 // 16 she steps off the bus, schoolbag on her back
-S(c("descend") - 0.15, "street", "day", 42, C("street", [-0.2, 4.1, -1.4], [-4.6, 2.8, 3.6], [-0.8, 3.9, -0.6], [-4.6, 2.6, 3.0]), (lt) => {
-  const u = seg(lt, 0, 1.2); put(sis, "street", -4.6, lerp(0.9, 0.3, seg(lt, 0.2, 0.35)), lerp(3.9, 2.2, u), PI, 0.78); walk(sis, lt, 0.8);
+S(c("descend") - 0.15, "street", "day", 42, C("street", [24.0, 6.4, -4.0], [13.5, 2.6, 3.2], [23.4, 6.2, -3.6], [13.5, 2.4, 2.8]), (lt) => {
+  const u = seg(lt, 0, 1.2); put(sis, "street", 13.5, lerp(0.9, 0.3, seg(lt, 0.2, 0.35)), lerp(3.9, 2.2, u), PI, 0.78); walk(sis, lt, 0.8);
   sis.extras.bag.visible = true; sis.extras.hat.visible = true; sis.face({ eyes: "happy", mouth: "grin" });
   return [{ who: sis, text: "Je suis rentrée !", at: 0.3, size: 44 }];
 });
 // 17 mom hugs her so tight
-S(c("maman", 1) - 0.1, "street", "day", 42, F(mom, { d: 4.0, d1: 3.6, yaw: 0.8, dy: 0.3, ly: -0.4 }), (lt) => {
-  hugPair(mom, sis, "street", -4.6, 0.3, 0.6, 0, eio(seg(lt, 0, 0.4))); sis.extras.bag.visible = true; sis.extras.hat.visible = true;
+S(c("maman", 1) - 0.1, "street", "day", 42, C("street", [8.4, 5.6, -6.6], [9.5, 3.0, 2.0], [8.6, 5.4, -5.8], [9.5, 3.0, 2.0]), (lt) => {
+  hugPair(mom, sis, "street", 9.5, 0.3, 2.6, PI, eio(seg(lt, 0, 0.4))); sis.extras.bag.visible = true; sis.extras.hat.visible = true;
   mom.face({ eyes: "closed", mouth: "smile", brows: "sad", tears: 0.7 }); sis.face({ eyes: "closed", mouth: "smile" });
 });
 // 18 the mirrors are covered
-S(c("miroirs", 2) - 0.2, "bath", "day", 46, C("bath", [0.8, 6.6, -0.5], [-1.5, 6.2, -9.8], [-0.4, 6.4, -3.2], [-1.5, 6.2, -9.8]), () => {
+S(c("miroirs", 2) - 0.2, "bath", "day", 46, C("bath", [-0.6, 7.0, 3.2], [-1.5, 6.0, -9.9], [-0.9, 6.8, 0.8], [-1.5, 6.0, -9.9]), () => {
   REF.mirrorCloth.visible = true; REF.mirrorCloth.position.y = REF.mirrorY;
 });
 // 19 instead of the white screen, her favourite cartoon
@@ -640,27 +640,27 @@ S(c("parce") - 0.1, "house", "day", 40, F(sis, { d: 3.6, d1: 3.2, yaw: 0.35, dy:
 // 21 pancakes with lots of syrup
 S(c("maman", 2) - 0.1, "house", "day", 36, C("house", [2.6, 5.4, 4.2], [0, 3.5, 1.3], [1.9, 5.0, 3.4], [0, 3.5, 1.3]), () => {});
 // 22 for one day, everything is normal again
-S(c("pendant") - 0.1, "house", "day", 46, C("house", [9.0, 7.6, 9.0], [0, 3.4, 0], [8.0, 7.2, 8.0], [0, 3.4, 0]), (lt) => {
+S(c("pendant") - 0.1, "house", "day", 46, C("house", [-7.6, 8.2, 8.8], [0, 3.4, 0], [-7.0, 7.8, 7.8], [0, 3.4, 0]), (lt) => {
   for (const [ch, chair, ry, s] of [[mom, REF.chairMom, 0, 1], [sis, REF.chairLily, PI, 0.78], [boy, REF.chairW, PI / 2, 0.8], [dad, REF.chairE, -PI / 2, 1]]) { sitOn(ch, chair, ry, s); ch.arms[0].rotation.x = ch.arms[1].rotation.x = -0.95; }
   talk(dad, lt, { eyes: "happy", mouth: "laugh" }, "laugh"); mom.face({ eyes: "happy", mouth: "grin" }); sis.face({ eyes: "happy", mouth: "laugh" }); boy.face({ eyes: "happy", mouth: "grin" });
 });
 // 23 then night falls
-S(c("puis", 1) - 0.1, "street", "night", 46, C("street", [1.5, 5.0, 15], [-8, 5.0, -8], [0.5, 5.2, 12.5], [-8, 5.4, -8]), () => {});
+S(c("puis", 1) - 0.1, "street", "night", 46, C("street", [-3.0, 5.6, 12.0], [-8, 5.0, -8], [-3.6, 5.8, 10.0], [-8, 5.4, -8]), () => {});
 // 24 time to say goodbye
-S(c("lheure") - 0.15, "house", "night", 44, C("house", [-4.6, 5.0, 3.0], [-10.4, 3.4, 6.0], [-5.4, 4.8, 3.6], [-10.4, 3.4, 6.0]), (lt) => {
+S(c("l'heure") - 0.15, "house", "night", 44, C("house", [-3.4, 5.8, 2.0], [-10.4, 3.4, 6.2], [-4.2, 5.6, 2.6], [-10.4, 3.4, 6.2]), (lt) => {
   hugPair(mom, sis, "house", -11.4, 0, 6.0, PI / 2, 1); sis.extras.hat.visible = true; mom.face({ eyes: "closed", mouth: "wobble", brows: "sad" }); sis.face({ eyes: "closed", mouth: "smile" });
   put(dad, "house", -11.0, 0, 8.6, PI / 2 + 0.5); dad.face({ eyes: "sad", mouth: "flat", brows: "sad" });
   put(boy, "house", -7.2, 0, 7.8, -PI / 2 - 0.4, 0.8); boy.extras.hat.visible = true; boy.face({ eyes: "sad", mouth: "flat" });
   return [{ who: mom, text: "Au revoir, ma chérie…", at: 0.2, size: 40 }];
 });
 // 25 we walk in the snow, hand in hand
-S(c("marche") - 0.15, "lake", "night", 46, C("lake", [-0.5, 4.6, 21], [-0.5, 2.4, 6], [-0.5, 4.3, 18.5], [-0.5, 2.2, 4]), (lt) => {
+S(c("marche") - 0.15, "lake", "night", 46, C("lake", [-0.5, 6.0, 27], [-0.5, 2.4, 6], [-0.5, 5.6, 24.5], [-0.5, 2.2, 4]), (lt) => {
   const z = 13.5 - lt * 1.4;
   put(boy, "lake", 0, 0, z, PI, 0.8); walk(boy, lt, 0.7); boy.extras.hat.visible = true; boy.arms[1].rotation.set(-0.2, 0, 0.45);
   put(sis, "lake", -1.0, 0, z, PI, 0.78); walk(sis, lt + 0.3, 0.7); sis.extras.hat.visible = true; sis.arms[0].rotation.set(-0.2, 0, -0.45); printsBehind(z);
 });
 // 26 her little hand in mine
-S(c("petite", 2) - 0.1, "lake", "night", 34, C("lake", [-5.2, 2.0, 10.0], [-0.5, 1.7, 9.5], [-4.8, 2.0, 9.0], [-0.5, 1.7, 8.6]), (lt) => {
+S(c("petite", 2) - 0.1, "lake", "night", 34, C("lake", [-0.6, 3.8, -0.2], [-0.5, 2.4, 9.6], [-0.6, 3.7, -0.8], [-0.5, 2.4, 8.8]), (lt) => {
   const z = 10.2 - lt * 1.0;
   put(boy, "lake", 0, 0, z, PI, 0.8); walk(boy, lt, 0.6); boy.extras.hat.visible = true; boy.arms[1].rotation.set(-0.2, 0, 0.45);
   put(sis, "lake", -1.0, 0, z, PI, 0.78); walk(sis, lt + 0.3, 0.6); sis.extras.hat.visible = true; sis.arms[0].rotation.set(-0.2, 0, -0.45); printsBehind(z);
@@ -698,22 +698,22 @@ S(c("rive") - 0.25, "lake", "night", 40, OTS(boy, sis, { back: 2.2, back1: 1.8, 
 });
 // 34 the school bus... the dead don't take the bus
 S(c("bus", 2) - 0.3, "street", "day", 40, F(sis, { d: 3.4, d1: 3.0, yaw: 0.5, dy: 0.25 }), (lt) => {
-  put(sis, "street", -4.6, 0.9, 3.8, PI, 0.78); sis.extras.bag.visible = true; sis.extras.hat.visible = true; sis.face({ eyes: "happy", mouth: "grin" });
+  put(sis, "street", 13.5, 0.9, 3.8, PI, 0.78); sis.extras.bag.visible = true; sis.extras.hat.visible = true; sis.face({ eyes: "happy", mouth: "grin" });
   sis.arms[0].rotation.set(-2.4, 0, -0.2);
 });
 // 35 the mirrors: she helped dad hide them — she HAS a reflection, I don't
-S(c("miroirs", 3) - 0.15, "bath", "day", 44, C("bath", [0.6, 7.0, 1.4], [-1.5, 5.8, -9.8], [0.2, 6.8, 0.2], [-1.5, 5.8, -9.8]), (lt) => {
+S(c("miroirs", 3) - 0.15, "bath", "day", 62, C("bath", [-1.4, 8.0, -0.4], [-1.5, 6.2, -9.9], [-1.4, 7.9, -1.0], [-1.5, 6.2, -9.9]), (lt) => {
   REF.mirrorCloth.visible = true; REF.mirrorCloth.position.y = lerp(REF.mirrorY + 5.2, REF.mirrorY + 4.4, eio(seg(lt, 0, 1.6)));
-  put(dad, "bath", -1.5, 0, -4.4, PI); dad.face({ eyes: "open", mouth: "smile" }); dad.arms[0].rotation.set(-2.9, 0, 0.15); dad.arms[1].rotation.set(-2.9, 0, -0.15);
-  put(sis, "bath", -2.9, 1.0, -6.5, PI, 0.78); sis.face({ eyes: "happy", mouth: "grin" }); sis.arms[0].rotation.set(-2.7, 0, 0.2); sis.arms[1].rotation.set(-2.7, 0, -0.2);
-  put(boy, "bath", -0.1, 1.0, -6.5, PI, 0.8); boy.face({ eyes: "open", mouth: "smile" }); boy.arms[0].rotation.set(-0.3, 0, 0.1);
+  put(dad, "bath", -4.6, 0, -5.2, PI); dad.face({ eyes: "open", mouth: "smile" }); dad.arms[0].rotation.set(-2.7, 0, 0.1); dad.arms[1].rotation.set(-2.7, 0, -0.5);
+  put(sis, "bath", -2.9, 2.2, -6.5, PI, 0.78); sis.face({ eyes: "happy", mouth: "grin" }); sis.arms[0].rotation.set(-2.7, 0, 0.2); sis.arms[1].rotation.set(-2.7, 0, -0.2);
+  put(boy, "bath", -0.1, 2.2, -6.5, PI, 0.8); boy.face({ eyes: "open", mouth: "smile" }); boy.arms[0].rotation.set(-0.3, 0, 0.1);
 });
 // 36 in the snow, only her footprints
-S(c("neige", 2) - 0.45, "lake", "night", 44, C("lake", [3.4, 8.0, 13.5], [-1.0, 0, 5.5], [3.0, 7.0, 11.5], [-1.0, 0, 4.0]), (lt) => {
+S(c("neige", 2) - 0.45, "lake", "night", 44, C("lake", [7.0, 11.0, 13.0], [-1.0, 0.5, 5.0], [6.4, 10.4, 12.0], [-1.0, 0.5, 4.6]), (lt) => {
   shoreFamily(lt); printsBehind(3.5);
 });
 // 37 not mine
-S(c("miennes") - 0.3, "lake", "night", 42, C("lake", [1.8, 3.4, -12.5], [-0.5, 1.2, 3.5], [1.4, 3.2, -11.5], [-0.5, 1.2, 3.5]), (lt) => {
+S(c("miennes") - 0.3, "lake", "night", 42, C("lake", [3.2, 4.6, -17.5], [-0.5, 1.5, 3.5], [2.8, 4.4, -16.5], [-0.5, 1.5, 3.5]), (lt) => {
   put(boy, "lake", 0, 0.05, BOYZ, 0, 0.8); boy.extras.hat.visible = true; boy.face({ eyes: "sad", mouth: "flat", brows: "sad" }); shoreFamily(lt); printsBehind(3.5);
 });
 // 38 that day, I had saved her
@@ -728,20 +728,20 @@ S(c("moi", 2) - 0.25, "lake", "day", 40, C("lake", [7.4, 3.4, -4.6], [5, 0, -9],
 });
 // 40 my day comes to an end — light from above
 S(c("journee", 5) - 0.15, "lake", "night", 42, F(boy, { d: 3.8, d1: 3.2, yaw: 0.3, dy: 0.5 }), (lt) => {
-  const u = seg(lt, 0, 0.6); REF.beam.visible = true; REF.beam.position.set(0, 20, BOYZ); REF.beam.material.opacity = u; REF.beamLight.position.set(0, 9, BOYZ + 2); REF.beamLight.intensity = 120 * u;
+  const u = seg(lt, 0, 0.6); REF.beam.visible = true; REF.beam.position.set(0, 20, BOYZ); REF.beam.material.opacity = 0.22 * u; REF.beamLight.position.set(0, 9, BOYZ + 2); REF.beamLight.intensity = 45 * u;
   put(boy, "lake", 0, 0.05, BOYZ, 0, 0.8); boy.extras.hat.visible = true; boy.neck.rotation.x = -0.35 * u;
   boy.face(lt < 0.5 ? { eyes: "open", mouth: "o", brows: "up" } : { eyes: "closed", mouth: "smile" });
 });
 // 41 she's alive
 S(c("vivante") - 0.25, "lake", "night", 40, F(sis, { d: 4.2, d1: 3.8, yaw: -0.2, dy: 0.3 }), (lt) => {
-  REF.beam.visible = true; REF.beam.position.set(0, 20, BOYZ); REF.beamLight.position.set(0, 9, BOYZ + 2); REF.beamLight.intensity = 120;
+  REF.beam.visible = true; REF.beam.position.set(0, 20, BOYZ); REF.beamLight.position.set(0, 9, BOYZ + 2); REF.beamLight.intensity = 45;
   shoreFamily(lt); sis.face({ eyes: "sad", mouth: "smile", brows: "sad", tears: 0.8 });
 });
 // 42 everything is fine — slow pull back
-S(c("tout", 2) - 0.1, "lake", "night", 46, C("lake", [9.5, 4.6, -1.5], [0, 2.6, -2], [15, 7.5, 4], [0, 2.6, -2]), (lt, d) => {
-  REF.beam.visible = true; REF.beam.position.set(0, 20, BOYZ); REF.beamLight.position.set(0, 9, BOYZ + 2); REF.beamLight.intensity = 120 + 120 * (lt / d);
+S(c("tout", 2) - 0.1, "lake", "night", 46, C("lake", [-1.0, 7.0, 13.5], [0, 2.4, -4.0], [-1.0, 9.5, 19.5], [0, 2.4, -4.0]), (lt, d) => {
+  REF.beam.visible = true; REF.beam.position.set(0, 20, BOYZ); REF.beamLight.position.set(0, 9, BOYZ + 2); REF.beamLight.intensity = 45 + 45 * (lt / d);
   put(boy, "lake", 0, 0.05, BOYZ, 0, 0.8); boy.extras.hat.visible = true; boy.face({ eyes: "closed", mouth: "smile" }); boy.neck.rotation.x = -0.3;
-  shoreFamily(lt, 0.6); printsBehind(3.5); FX.flash = 0.55 * eio(clamp(lt / d, 0, 1));
+  shoreFamily(lt, 0.6); printsBehind(3.5); FX.flash = 0.35 * eio(seg(lt / d, 0.5, 0.5));
 });
 SH.sort((a, b) => a.t - b.t);
 // ---------------- captions + bubbles ----------------
@@ -772,8 +772,8 @@ function renderAt(t) {
   const sh = SH[i], lt = t - sh.t, d = (i < SH.length - 1 ? SH[i + 1].t : DUR) - sh.t;
   for (const k in SETS) SETS[k].visible = k === sh.set;
   for (const ch of CH) { ch.reset(); ch.root.visible = false; }
-  REF.mirrorCloth.visible = false; REF.hole.visible = false; REF.hatFloat.visible = REF.pomFloat.visible = false; REF.beam.visible = false; REF.beam.material.opacity = 1; REF.beamLight.intensity = 0;
-  for (const p of REF.prints.children) p.visible = true; TV.mode = "white"; REF.lid.rotation.z = 0; REF.coffinGlow.intensity = 0; REF.bus.position.x = -13; FX.flash = 0;
+  REF.mirrorCloth.visible = false; REF.hole.visible = false; REF.hatFloat.visible = REF.pomFloat.visible = false; REF.beam.visible = false; REF.beam.material.opacity = 0.3; REF.beamLight.intensity = 0;
+  for (const p of REF.prints.children) p.visible = true; TV.mode = "white"; REF.lid.rotation.z = 0; REF.coffinGlow.intensity = 0; REF.bus.position.x = 5.1; REF.bus.visible = sh.light !== "night"; FX.flash = 0;
   lightPreset(sh.set, sh.light);
   const res = sh.fn(lt, d) || [];
   const solids = SETS[sh.set].userData.solids;
