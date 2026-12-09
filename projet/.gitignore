@@ -11,3 +11,6 @@ episodes/*/spec_*.png
 episodes/*/render.log
 engine/__pycache__/
 episodes/*/FUSSBALLPLANET_*.mp4
+episodes/*/pv*.jpg
+episodes/*/dbg_all.jpg
+episodes/*/interp.log

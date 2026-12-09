@@ -1,0 +1,548 @@
+{
+ "source": "src/source.mp4",
+ "interp": [
+  {
+   "file": "i_T0.mkv",
+   "start": 0.0
+  },
+  {
+   "file": "i_T1.mkv",
+   "start": 2.0
+  },
+  {
+   "file": "i_T2.mkv",
+   "start": 4.0
+  },
+  {
+   "file": "i_T3.mkv",
+   "start": 6.0
+  },
+  {
+   "file": "i_T4.mkv",
+   "start": 8.0
+  },
+  {
+   "file": "i_T5.mkv",
+   "start": 10.0
+  },
+  {
+   "file": "i_T6.mkv",
+   "start": 12.0
+  }
+ ],
+ "tracks": "tracks.json",
+ "handle": "@FUSSBALLPLANET",
+ "voice": "voice.wav",
+ "words_file": "words.json",
+ "final_name": "FUSSBALLPLANET_ep03_mbappe_arsenal.mp4",
+ "mask_rects": [
+  [
+   36,
+   32,
+   410,
+   72
+  ],
+  [
+   1052,
+   22,
+   1268,
+   98
+  ]
+ ],
+ "tag_max": 1.3,
+ "edl": [
+  {
+   "from": 8.7,
+   "to": 9.6,
+   "speed": 0.3
+  },
+  {
+   "freeze": 0.9
+  },
+  {
+   "from": 1.45,
+   "to": 3.4,
+   "speed": 0.5
+  },
+  {
+   "from": 3.52,
+   "to": 3.6,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.4
+  },
+  {
+   "from": 3.6,
+   "to": 3.85,
+   "speed": 0.25
+  },
+  {
+   "freeze": 1.6
+  },
+  {
+   "from": 3.85,
+   "to": 4.35,
+   "speed": 0.25
+  },
+  {
+   "freeze": 1.2
+  },
+  {
+   "from": 4.35,
+   "to": 5.85,
+   "speed": 0.5
+  },
+  {
+   "from": 6.0,
+   "to": 8.3,
+   "speed": 0.6
+  },
+  {
+   "from": 8.3,
+   "to": 8.45,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 8.45,
+   "to": 8.6,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.6
+  },
+  {
+   "from": 8.6,
+   "to": 8.7,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.8
+  },
+  {
+   "from": 8.7,
+   "to": 9.6,
+   "speed": 0.3
+  },
+  {
+   "from": 9.6,
+   "to": 10.0,
+   "speed": 0.35
+  },
+  {
+   "freeze": 1.4
+  },
+  {
+   "from": 10.0,
+   "to": 10.2,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.4
+  },
+  {
+   "from": 10.2,
+   "to": 10.3,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.5
+  },
+  {
+   "from": 10.3,
+   "to": 10.6,
+   "speed": 0.3
+  },
+  {
+   "freeze": 0.6
+  },
+  {
+   "from": 10.6,
+   "to": 10.95,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.9
+  },
+  {
+   "from": 10.95,
+   "to": 11.2,
+   "speed": 0.25
+  },
+  {
+   "freeze": 0.55
+  },
+  {
+   "from": 11.2,
+   "to": 11.4,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.6
+  }
+ ],
+ "camera": [
+  {
+   "t": 0.0,
+   "follow": "mb_f",
+   "w": 300,
+   "band": 1250,
+   "body": 0.5
+  },
+  {
+   "t": 3.88,
+   "follow": "mb_f",
+   "w": 300,
+   "band": 1250,
+   "body": 0.5
+  },
+  {
+   "t": 3.9,
+   "cut": true,
+   "follow": "duo_a",
+   "w": 420,
+   "band": 1250,
+   "dx": -40,
+   "body": 0.5
+  },
+  {
+   "t": 7.78,
+   "follow": "duo_a",
+   "w": 420,
+   "band": 1250,
+   "dx": -40,
+   "body": 0.5
+  },
+  {
+   "t": 7.8,
+   "cut": true,
+   "follow": "ko_c",
+   "w": 600,
+   "band": 1250,
+   "dx": 90,
+   "body": 0,
+   "dy": 150
+  },
+  {
+   "t": 19.3,
+   "follow": "ko_c",
+   "w": 600,
+   "band": 1250,
+   "dx": 90,
+   "body": 0,
+   "dy": 150
+  },
+  {
+   "t": 19.32,
+   "cut": true,
+   "follow": "mb_f",
+   "w": 380,
+   "band": 1250,
+   "body": 0.5
+  },
+  {
+   "t": 23.7,
+   "follow": "mb_f",
+   "w": 380,
+   "band": 1250,
+   "body": 0.5
+  },
+  {
+   "t": 24.4,
+   "follow": "mb_f",
+   "w": 460,
+   "band": 1250,
+   "dx": -60,
+   "body": 0.5
+  },
+  {
+   "t": 30.0,
+   "follow": "mb_f",
+   "w": 460,
+   "band": 1250,
+   "dx": -60,
+   "body": 0.5
+  },
+  {
+   "t": 30.75,
+   "follow": "mb_f",
+   "w": 360,
+   "band": 1250,
+   "body": 0.5
+  },
+  {
+   "t": 33.7,
+   "follow": "mb_f",
+   "w": 360,
+   "band": 1250,
+   "body": 0.5
+  },
+  {
+   "t": 34.9,
+   "follow": "mb_f",
+   "w": 440,
+   "band": 1250,
+   "dx": -130,
+   "body": 0.5
+  },
+  {
+   "t": 36.3,
+   "follow": "mb_f",
+   "w": 440,
+   "band": 1250,
+   "dx": -130,
+   "body": 0.5
+  },
+  {
+   "t": 37.1,
+   "x": 990,
+   "y": 330,
+   "w": 560,
+   "band": 1250
+  },
+  {
+   "t": 39.5,
+   "x": 990,
+   "y": 330,
+   "w": 560,
+   "band": 1250
+  },
+  {
+   "t": 40.4,
+   "x": 560,
+   "y": 330,
+   "w": 560,
+   "band": 1250
+  },
+  {
+   "t": 42.3,
+   "x": 560,
+   "y": 330,
+   "w": 560,
+   "band": 1250
+  },
+  {
+   "t": 43.0,
+   "x": 690,
+   "y": 330,
+   "w": 600,
+   "band": 1250
+  },
+  {
+   "t": 45.4,
+   "x": 690,
+   "y": 335,
+   "w": 600,
+   "band": 1250
+  },
+  {
+   "t": 46.3,
+   "x": 650,
+   "y": 340,
+   "w": 600,
+   "band": 1250
+  },
+  {
+   "t": 48.5,
+   "x": 600,
+   "y": 340,
+   "w": 600,
+   "band": 1250
+  },
+  {
+   "t": 51.3,
+   "x": 560,
+   "y": 345,
+   "w": 520,
+   "band": 1250
+  }
+ ],
+ "fx": [
+  {
+   "type": "spotlight",
+   "from": 0.2,
+   "to": 3.0,
+   "id": "mb_f"
+  },
+  {
+   "type": "tag",
+   "id": "mb_f",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "real",
+   "color": "red",
+   "from": 0.95,
+   "to": 2.9
+  },
+  {
+   "type": "flash",
+   "at": 2.9,
+   "dur": 1.0
+  },
+  {
+   "type": "spotlight",
+   "from": 4.2,
+   "to": 7.8,
+   "id": "duo_a"
+  },
+  {
+   "type": "chevrons",
+   "from": 5.6,
+   "to": 7.5,
+   "id": "duo_a",
+   "angle": 335
+  },
+  {
+   "type": "tag",
+   "id": "ko_c",
+   "name": "KONSA",
+   "pos": "CB",
+   "photo": "konsa",
+   "club": "arsenal",
+   "color": "blue",
+   "from": 8.4,
+   "to": 10.5
+  },
+  {
+   "type": "tag",
+   "id": "mb_c",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "real",
+   "color": "red",
+   "from": 12.0,
+   "to": 13.1
+  },
+  {
+   "type": "marker",
+   "from": 13.3,
+   "to": 16.3,
+   "id": "ko_c",
+   "color": "blue"
+  },
+  {
+   "type": "marker",
+   "from": 16.5,
+   "to": 19.3,
+   "id": "mb_c",
+   "color": "red"
+  },
+  {
+   "type": "spotlight",
+   "from": 19.5,
+   "to": 30.7,
+   "id": "mb_f"
+  },
+  {
+   "type": "marker",
+   "from": 19.6,
+   "to": 30.7,
+   "id": "mb_f",
+   "color": "red"
+  },
+  {
+   "type": "chevrons",
+   "from": 25.0,
+   "to": 27.9,
+   "id": "mb_f",
+   "angle": 195
+  },
+  {
+   "type": "flash",
+   "at": 28.3,
+   "dur": 1.0
+  },
+  {
+   "type": "chevrons",
+   "from": 28.4,
+   "to": 30.6,
+   "id": "mb_f",
+   "angle": 110
+  },
+  {
+   "type": "marker",
+   "from": 31.0,
+   "to": 33.7,
+   "id": "ko_f",
+   "color": "blue"
+  },
+  {
+   "type": "flash",
+   "at": 32.9,
+   "dur": 1.0
+  },
+  {
+   "type": "spotlight",
+   "from": 34.0,
+   "to": 36.3,
+   "id": "mb_f"
+  },
+  {
+   "type": "zone",
+   "from": 34.9,
+   "to": 36.3,
+   "x": 600,
+   "y": 300,
+   "rx": 150,
+   "ry": 30
+  },
+  {
+   "type": "marker",
+   "from": 37.1,
+   "to": 39.5,
+   "id": "red1",
+   "color": "blue"
+  },
+  {
+   "type": "marker",
+   "from": 37.1,
+   "to": 39.5,
+   "id": "red2",
+   "color": "blue"
+  },
+  {
+   "type": "spotlight",
+   "from": 40.4,
+   "to": 42.4,
+   "id": "raya"
+  },
+  {
+   "type": "tag",
+   "id": "raya",
+   "name": "RAYA",
+   "pos": "GK",
+   "photo": "raya",
+   "club": "arsenal",
+   "color": "blue",
+   "from": 40.9,
+   "to": 42.3
+  },
+  {
+   "type": "marker",
+   "from": 42.4,
+   "to": 44.0,
+   "id": "mb_f",
+   "color": "red"
+  },
+  {
+   "type": "flash",
+   "at": 43.4,
+   "dur": 1.0
+  },
+  {
+   "type": "flash",
+   "at": 48.3,
+   "dur": 1.3
+  },
+  {
+   "type": "subscribe",
+   "at": 48.65,
+   "dur": 2.6
+  }
+ ]
+}
