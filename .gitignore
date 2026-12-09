@@ -4,4 +4,4 @@ episodes/*/render.mp4
 episodes/*/preview_*.png
 episodes/*/src/original.mp4
 __pycache__/
-src/original.mov
+episodes/*/src/original.mov
