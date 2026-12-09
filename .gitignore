@@ -3,3 +3,4 @@ videos/*/snaps/
 videos/*/cover/frame/
 videos/*/vo/vo.wav
 __pycache__/
+videos/*/renders.log
