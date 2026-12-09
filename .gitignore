@@ -5,3 +5,5 @@ episodes/*/preview_*.png
 __pycache__/
 episodes/*/track_debug_*.jpg
 episodes/*/voice_raw.mp3
+episodes/*/render_video.mp4
+episodes/*/render.mp4
