@@ -1,3 +1,5 @@
 videos/*/snaps/
 videos/*/cover/frame/
 videos/*/cover/*/snap/
+videos/*/renders/.*
+videos/*/renders/work-*
