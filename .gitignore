@@ -3,3 +3,4 @@ videos/*/cover/frame/
 videos/*/cover/*/snap/
 videos/*/renders/.*
 videos/*/renders/work-*
+videos/*/.hyperframes/
