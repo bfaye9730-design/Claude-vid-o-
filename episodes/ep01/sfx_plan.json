@@ -1,0 +1,92 @@
+[
+ {
+  "what": "tag DIOMANDÉ",
+  "sfx": "pop",
+  "at": 0.15
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 0.97
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 2.9
+ },
+ {
+  "what": "tag CAMAVINGA",
+  "sfx": "pop",
+  "at": 6.15
+ },
+ {
+  "what": "tag DIOMANDÉ",
+  "sfx": "pop",
+  "at": 11.15
+ },
+ {
+  "what": "tag TIMBER",
+  "sfx": "pop",
+  "at": 19.45
+ },
+ {
+  "what": "tag CAMAVINGA",
+  "sfx": "pop",
+  "at": 20.55
+ },
+ {
+  "what": "tag TIMBER",
+  "sfx": "pop",
+  "at": 27.0
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 27.92
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 31.1
+ },
+ {
+  "what": "tag CAMAVINGA",
+  "sfx": "pop",
+  "at": 31.85
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 32.02
+ },
+ {
+  "what": "tag DIOMANDÉ",
+  "sfx": "pop",
+  "at": 38.15
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 44.962
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 51.846
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 52.88
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 53.53
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 53.57
+ }
+]
