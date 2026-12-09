@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "ca917f4d-84f6-4c7d-a87f-a8b9c2977795",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/ca917f4d-84f6-4c7d-a87f-a8b9c2977795/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "8062cf5236195aaa4b6386bc31f8e19688ae2655e69bf51c279aa3b1152acd1f",
+      "content": "/root/.cache/hyperframes/history/ca917f4d-84f6-4c7d-a87f-a8b9c2977795/blobs/80/8062cf5236195aaa4b6386bc31f8e19688ae2655e69bf51c279aa3b1152acd1f"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/ca917f4d-84f6-4c7d-a87f-a8b9c2977795/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "491a3cd50577faff0ffdb7916b0143b9feff8704a351574aa63574dc494a8551",
+      "content": "/root/.cache/hyperframes/history/ca917f4d-84f6-4c7d-a87f-a8b9c2977795/blobs/49/491a3cd50577faff0ffdb7916b0143b9feff8704a351574aa63574dc494a8551"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "c8fe57e8-2648-4d44-9d7b-c1dcbfe8a642-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "c8fe57e8-2648-4d44-9d7b-c1dcbfe8a642-0",
+        "image": "/home/user/Claude-vid-o-/videos/elimine-anniversaire/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796843937754,
+        "contentHash": "a6fb3f73fbae916a8ca0eeced9ae79e04760a51cc501c7b7984b33ecbed16506",
+        "revision": null,
+        "inputFingerprint": "7500704b3b8fa59aaaabe6159375e61b94ddbbddb1e704584ddeea2274ec85b8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
