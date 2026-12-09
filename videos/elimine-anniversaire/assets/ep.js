@@ -368,6 +368,7 @@ const G = {
 };
 let hostState = { g: "talk", face: { eyes: "open", mouth: "smile" }, mic: true };
 function poseHost(t) {
+  host.reset();
   host.root.position.set(0, 0.4, HOST_Z); host.root.rotation.y = hostState.ry || 0;
   idle(host, t, 1.2);
   host.arms[0].rotation.set(-1.05, 0, -0.3);
