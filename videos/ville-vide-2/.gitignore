@@ -1,0 +1,14 @@
+snaps/
+cover/frame/
+cover/*/snap/
+__pycache__/
+assets/audio/piano.wav
+renders/work-*/
+renders/.*
+.hyperframes/
+renders/.hf-segments/
+renders/.hf-segments/
+cover/fsnap/
+cover/s34/
+cover/s916/
+assets/audio/piano.wav
