@@ -15,10 +15,10 @@ Langue : français · cible 160-200 mots · 55-75 s
 Comment un gamin dont personne ne voulait est devenu le joueur africain le plus cher de l'histoire ? Yan Diomandé. Né à Abidjan, il part aux États-Unis à quinze ans, avec un seul rêve : devenir Cristiano Ronaldo.
 
 ## P2
-Là-bas, il enchaîne les essais. Les Rangers. Chelsea. Crystal Palace. Bournemouth. Personne ne le signe. Alors c'est Leganés qui tente le coup. Et devinez contre qui il débute en Liga ? Le Real Madrid.
+Là-bas, il enchaîne les essais. Les Rangers. Chelsea. Crystal Palace. Bournemouth. Personne ne le signe. Et à chaque fois, retour en Floride. Alors c'est Leganés qui tente le coup. Et devinez contre qui il débute en Liga ? Le Real Madrid.
 
 ## P3
-Six mois plus tard, Leipzig paie sa clause. Vingt millions d'euros. Résultat : un triplé contre Francfort à dix-neuf ans, douze buts, neuf passes décisives. Puis la Coupe du monde, et il est élu homme du match dès le premier match.
+Six mois plus tard, Leipzig paie sa clause. Vingt millions d'euros. Résultat : un triplé contre Francfort à dix-neuf ans, douze buts, neuf passes décisives, pour sa toute première saison. Puis la Coupe du monde, et il est élu homme du match dès le premier match.
 
 ## P4
-Et en août, le Real Madrid sort cent vingt-cinq millions. Record du club, devant Bellingham. Chelsea, Palace, Bournemouth… Honnêtement, ils doivent s'en mordre les doigts. Vous l'auriez signé, vous ?
+Et en août, le Real Madrid sort cent vingt-cinq millions. Record du club, devant Bellingham. Premier Ivoirien de l'histoire du Real. Et aujourd'hui, il fait des passes décisives à Mbappé. Chelsea, Palace, Bournemouth… Honnêtement, ils doivent s'en mordre les doigts. Vous l'auriez signé, vous ?
