@@ -1,7 +1,7 @@
 {
   "out": "ms-diomande",
   "watermark": "Mouss Soccer",
-  "flash": [21.9, 41.0],
-  "dip": [9.9, 34.2],
+  "flash": [21.1, 41.0],
+  "dip": [10.08, 31.1],
   "fix": {"et": "est", "Monde.": "monde", "paye": "paie", "?": null}
 }

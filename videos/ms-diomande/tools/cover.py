@@ -9,6 +9,9 @@ os.makedirs("cover", exist_ok=True)
 subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-v", "error", "-y", "-ss", t, "-i", src, "-frames:v", "1",
                 "-update", "1", "cover/hero.png"], check=True)
 hero = ImageEnhance.Contrast(ImageEnhance.Color(Image.open("cover/hero.png").convert("RGB")).enhance(1.3)).enhance(1.1)
+# option : COVER_TOP=0.82 garde seulement le haut de l'image (coupe sous-titres / bandeaux incrustés)
+ct = float(os.environ.get("COVER_TOP", "1"))
+hero = hero.crop((0, 0, hero.width, int(hero.height * ct)))
 F = "fonts/Poppins-Bold.ttf"
 
 

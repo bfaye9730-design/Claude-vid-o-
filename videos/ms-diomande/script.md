@@ -9,6 +9,9 @@ Langue : français · cible 160-200 mots · 55-75 s
 - Leipzig : clause de 20 M€ payée (16/07/2025) ; triplé contre Francfort le 6/12/2025 (2e plus jeune de l'histoire de la Bundesliga) ; 12 buts + 9 passes en Bundesliga 2025-26
 - Coupe du monde 2026 : homme du match contre l'Équateur (1-0) en ouverture
 - Real Madrid : 6/08/2026, 125 M€ (+15 M€ de bonus), record du club devant Bellingham, joueur africain le plus cher de l'histoire (ESPN, Sky Sports)
+- Plus jeune Ivoirien à jouer une Coupe du monde (19 ans 212 j) ; 1re qualification de la Côte d'Ivoire pour les huitièmes (2-0 contre Curaçao, passe décisive de Diomandé) (Wikipedia)
+- Voix : Fish Audio « Foot » 73174fdddaed4b8e882eaaf3bb8eb023
+- Vidéos : Dailymotion (AS, beIN Sports, Bundesliga/beIN, chaînes stades) — YouTube bloqué depuis le serveur cloud
 - Prix du meilleur jeune joueur africain de la CAF 2026 (Yahoo Sports)
 
 ## P1
@@ -19,6 +22,9 @@ Là-bas, il enchaîne les essais. Les Rangers. Chelsea. Crystal Palace. Bournemo
 
 ## P3
 Six mois plus tard, Leipzig paie sa clause. Vingt millions d'euros. Résultat : un triplé contre Francfort à dix-neuf ans, douze buts, neuf passes décisives, pour sa toute première saison. Puis la Coupe du monde, et il est élu homme du match dès le premier match.
+
+## P3b (ajouté pour atteindre 50 s minimum)
+Il devient le plus jeune Ivoirien de l'histoire à jouer une Coupe du monde. Et pour la première fois, la Côte d'Ivoire sort des poules. Avec lui sur le terrain.
 
 ## P4
 Et en août, le Real Madrid sort cent vingt-cinq millions. Record du club, devant Bellingham. Premier Ivoirien de l'histoire du Real. Et aujourd'hui, il fait des passes décisives à Mbappé. Chelsea, Palace, Bournemouth… Honnêtement, ils doivent s'en mordre les doigts. Vous l'auriez signé, vous ?
