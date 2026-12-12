@@ -1,0 +1,117 @@
+[
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 0.15
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 1.27
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 5.0
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 5.25
+ },
+ {
+  "what": "tag HERRERO",
+  "sfx": "pop",
+  "at": 9.55
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 11.6
+ },
+ {
+  "what": "tag HERRERO",
+  "sfx": "pop",
+  "at": 11.7
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 13.6
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 14.55
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 18.8
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 22.1
+ },
+ {
+  "what": "tag HERRERO",
+  "sfx": "pop",
+  "at": 23.0
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 28.167
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 31.75
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 33.92
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 37.433
+ },
+ {
+  "what": "tag HERRERO",
+  "sfx": "pop",
+  "at": 37.75
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 41.8
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 44.32
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 46.633
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 46.846
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 47.283
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 47.323
+ }
+]
