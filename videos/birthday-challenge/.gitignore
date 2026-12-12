@@ -1,3 +1,5 @@
 snaps/
 cover/frame/
-renders/*.tmp
+renders/work-*/
+renders/.*
+.hyperframes/
