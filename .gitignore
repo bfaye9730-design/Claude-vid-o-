@@ -1,0 +1,6 @@
+__pycache__/
+episodes/*/i_*.mkv
+episodes/*/render.mp4
+episodes/*/render_video.mp4
+episodes/*/preview_*.png
+episodes/*/track_debug_*.jpg
