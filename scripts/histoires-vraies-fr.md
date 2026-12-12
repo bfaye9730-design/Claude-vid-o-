@@ -15,10 +15,10 @@
 Un policier a surpris une femme ENCEINTE de huit mois en train de se piquer à l'HÉROÏNE derrière une station-service.
 Il s'appelait Ryan. Il était venu pour un simple vol dans le magasin.
 Mais en voyant cette femme, Crystal, il n'a pas pu se taire.
-Il lui a dit qu'elle allait TUER son bébé.
+Il lui a dit qu'elle était en train de DÉTRUIRE la vie de son bébé.
 Crystal s'est mise à pleurer. Elle lui a répondu qu'elle le savait. Qu'elle voulait que quelqu'un l'adopte. Mais que PERSONNE ne voudrait du bébé d'une droguée.
 Ryan a pensé à sa femme. À sa famille.
-Et sans même l'appeler, il a sorti une photo d'elle et il a dit :
+Et sans même l'appeler, il a dit :
 « Moi, je veux bien l'ADOPTER. »
 Le soir même, il a tout raconté à sa femme, Rebecca. Elle a dit OUI.
 Quelques semaines plus tard, une petite fille est née. Avec de la drogue dans le sang.
