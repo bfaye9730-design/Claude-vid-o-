@@ -98,7 +98,7 @@ Au moment où Mike allait partir, Ronnie lui a attrapé la main et lui a demand�
 Mike était tellement touché qu'il n'arrêtait plus de penser AU PETIT GARÇON.
 Alors le soir même, il est revenu à l'hôpital avec sa femme, Danyel, et ensemble, ils ont regardé UN FILM avec Ronnie.
 À partir de ce jour, Mike est revenu presque tous les jours.
-Mais quand il a appris que PERSONNE ne pouvait adopter Ronnie, il n'a pas supporté l'idée de le laisser seul.
+Mais quand il a appris que PERSONNE ne voulait adopter Ronnie, il n'a pas supporté l'idée de le laisser seul.
 Alors, même s'ils avaient déjà 5 ENFANTS, Mike et Danyel ont décidé d'adopter Ronnie comme LEUR PROPRE FILS.
 Et aujourd'hui, Ronnie a une nouvelle famille.
 
