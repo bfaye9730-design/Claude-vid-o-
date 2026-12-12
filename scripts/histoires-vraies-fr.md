@@ -82,3 +82,26 @@ Le monde lui en a rendu bien PLUS.
 - Ryan Holets : https://globalnews.ca/news/3914158/new-mexico-cop-adopts-baby-after-finding-pregnant-woman-getting-high-on-opioids · https://abc13.com/heroin-addict-drug-pregnant/3723312/
 - Walter Carr : https://www.cbsnews.com/news/walter-carr-walks-to-first-day-of-work-ceo-gifts-him-car · https://abc7.com/post/man-given-car-after-20-mile-walk-to-first-day-of-work/3776155/
 - Glen James : https://www.npr.org/sections/thetwo-way/2013/09/18/223687500/-64-000-raised-so-far-for-homeless-man-who-turned-in-42-000 · https://www.cbsnews.com/news/donations-mount-for-homeless-man-glen-james-who-found-and-returned-42000/
+
+---
+
+## 4. LE DÉTECTIVE ET RONNIE — Mike Blair (Floride, 2018) — script de la vidéo de référence, vérifié
+
+Un homme a tué sa femme et leur fille de neuf ans, avant de s'en prendre à son fils de huit ans. Il l'a poignardé plusieurs fois, puis il y a MIS LE FEU.
+Quand la police est arrivée, Ronnie était encore EN VIE.
+Il a été transporté d'urgence à l'hôpital, où les médecins se sont battus pour LUI SAUVER LA VIE.
+Ses blessures étaient si graves que personne ne pensait qu'il allait SURVIVRE.
+Mais, on ne sait comment, Ronnie s'en est sorti.
+Quand il s'est enfin réveillé, il a compris que toute sa famille avait DISPARU. Et il ne savait pas qui allait s'occuper DE LUI.
+Jusqu'au jour où un détective, Mike, qui était intervenu le soir du drame, est venu lui rendre visite.
+Au moment où Mike allait partir, Ronnie lui a attrapé la main et lui a demandé S'IL POUVAIT RESTER regarder un film avec lui.
+Mike était tellement touché qu'il n'arrêtait plus de penser AU PETIT GARÇON.
+Alors le soir même, il est revenu à l'hôpital avec sa femme, Danyel, et ensemble, ils ont regardé UN FILM avec Ronnie.
+À partir de ce jour, Mike est revenu presque tous les jours.
+Mais quand il a appris que PERSONNE ne pouvait adopter Ronnie, il n'a pas supporté l'idée de le laisser seul.
+Alors, même s'ils avaient déjà 5 ENFANTS, Mike et Danyel ont décidé d'adopter Ronnie comme LEUR PROPRE FILS.
+Et aujourd'hui, Ronnie a une nouvelle famille.
+
+*(Flash blanc → vraie photo de la famille Blair)*
+
+Sources : https://www.fox13news.com/news/riverview-boy-thankful-for-adopted-family-after-surviving-now-convicted-fathers-attack-in-2018 · https://oxygen.com/crime-news/detective-mike-blair-and-danyel-blair-adopt-ronnie-blair-family-slain · https://inquirer.com/life/detective-adopts-son-of-murderer-20210812.html
