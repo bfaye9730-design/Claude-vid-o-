@@ -1,0 +1,533 @@
+{
+ "source": "src/source.mp4",
+ "interp": [
+  {
+   "file": "i_B0.mkv",
+   "start": 3.7
+  },
+  {
+   "file": "i_B1.mkv",
+   "start": 5.4
+  },
+  {
+   "file": "i_A0.mkv",
+   "start": 1.4
+  },
+  {
+   "file": "i_C0.mkv",
+   "start": 8.2
+  },
+  {
+   "file": "i_C1.mkv",
+   "start": 9.4
+  },
+  {
+   "file": "i_D1.mkv",
+   "start": 14.7
+  },
+  {
+   "file": "i_D2.mkv",
+   "start": 16.0
+  }
+ ],
+ "tracks": "tracks.json",
+ "handle": "@PLANETFOOTBALL",
+ "voice": "voice.wav",
+ "words_file": "words.json",
+ "final_name": "PLANETFOOTBALL_ep01_raphinha_penalty_malaga.mp4",
+ "mask_rects": [
+  [
+   85,
+   45,
+   315,
+   175
+  ],
+  [
+   1575,
+   20,
+   1885,
+   140
+  ],
+  [
+   1640,
+   985,
+   1870,
+   1045
+  ]
+ ],
+ "tag_max": 1.3,
+ "edl": [
+  {
+   "from": 5.4,
+   "to": 5.78,
+   "speed": 0.3
+  },
+  {
+   "freeze": 0.6
+  },
+  {
+   "from": 5.78,
+   "to": 6.45,
+   "speed": 0.35
+  },
+  {
+   "from": 3.75,
+   "to": 5.05,
+   "speed": 0.3
+  },
+  {
+   "freeze": 1.2
+  },
+  {
+   "from": 3.75,
+   "to": 5.0,
+   "speed": 0.3
+  },
+  {
+   "freeze": 1.4
+  },
+  {
+   "from": 8.25,
+   "to": 9.5,
+   "speed": 0.35
+  },
+  {
+   "freeze": 1.2
+  },
+  {
+   "from": 5.0,
+   "to": 5.7,
+   "speed": 0.3
+  },
+  {
+   "freeze": 0.6
+  },
+  {
+   "from": 5.3,
+   "to": 5.7,
+   "speed": 0.25
+  },
+  {
+   "freeze": 2.2
+  },
+  {
+   "from": 5.55,
+   "to": 5.76,
+   "speed": 0.12
+  },
+  {
+   "freeze": 0.7
+  },
+  {
+   "from": 5.76,
+   "to": 6.1,
+   "speed": 0.2
+  },
+  {
+   "freeze": 1.0
+  },
+  {
+   "from": 6.1,
+   "to": 7.0,
+   "speed": 0.28
+  },
+  {
+   "freeze": 2.4
+  },
+  {
+   "from": 9.7,
+   "to": 10.5,
+   "speed": 0.32
+  },
+  {
+   "freeze": 0.7
+  },
+  {
+   "from": 1.5,
+   "to": 2.6,
+   "speed": 0.3
+  },
+  {
+   "freeze": 1.0
+  },
+  {
+   "from": 15.55,
+   "to": 16.95,
+   "speed": 0.4
+  },
+  {
+   "freeze": 1.0
+  }
+ ],
+ "camera": [
+  {
+   "t": 0.0,
+   "follow": "raph_b",
+   "w": 860,
+   "band": 1300,
+   "body": 0.55,
+   "dx": -90
+  },
+  {
+   "t": 3.77,
+   "follow": "raph_b",
+   "w": 860,
+   "band": 1300,
+   "body": 0.55,
+   "dx": -90
+  },
+  {
+   "t": 3.78,
+   "follow": "raph_b",
+   "w": 760,
+   "band": 1300,
+   "body": 0.5,
+   "dx": -60,
+   "cut": true
+  },
+  {
+   "t": 9.31,
+   "follow": "raph_b",
+   "w": 760,
+   "band": 1300,
+   "body": 0.5,
+   "dx": -60
+  },
+  {
+   "t": 9.32,
+   "follow": "gk_b",
+   "w": 820,
+   "band": 1300,
+   "body": 0.5,
+   "cut": true
+  },
+  {
+   "t": 14.87,
+   "follow": "gk_b",
+   "w": 820,
+   "band": 1300,
+   "body": 0.5
+  },
+  {
+   "t": 14.88,
+   "x": 840,
+   "y": 560,
+   "w": 930,
+   "band": 1250,
+   "cut": true
+  },
+  {
+   "t": 19.64,
+   "x": 840,
+   "y": 560,
+   "w": 930,
+   "band": 1250
+  },
+  {
+   "t": 19.65,
+   "follow": "raph_b",
+   "w": 860,
+   "band": 1300,
+   "body": 0.5,
+   "dx": -120,
+   "cut": true
+  },
+  {
+   "t": 22.57,
+   "follow": "raph_b",
+   "w": 860,
+   "band": 1300,
+   "body": 0.5,
+   "dx": -120
+  },
+  {
+   "t": 22.58,
+   "follow": "gk_b",
+   "w": 820,
+   "band": 1300,
+   "body": 0.5,
+   "cut": true
+  },
+  {
+   "t": 26.37,
+   "follow": "gk_b",
+   "w": 820,
+   "band": 1300,
+   "body": 0.5
+  },
+  {
+   "t": 26.38,
+   "follow": "raph_b",
+   "w": 900,
+   "band": 1250,
+   "body": 0.6,
+   "dx": -150,
+   "cut": true
+  },
+  {
+   "t": 28.9,
+   "follow": "raph_b",
+   "w": 900,
+   "band": 1250,
+   "body": 0.6,
+   "dx": -150
+  },
+  {
+   "t": 31.2,
+   "follow": "gk_b",
+   "w": 930,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 180
+  },
+  {
+   "t": 37.14,
+   "follow": "gk_b",
+   "w": 930,
+   "band": 1250,
+   "body": 0.6,
+   "dx": 120
+  },
+  {
+   "t": 37.15,
+   "follow": "gk_c",
+   "w": 900,
+   "band": 1250,
+   "body": 0.5,
+   "dx": 40,
+   "cut": true
+  },
+  {
+   "t": 40.34,
+   "follow": "gk_c",
+   "w": 900,
+   "band": 1250,
+   "body": 0.5,
+   "dx": 40
+  },
+  {
+   "t": 40.35,
+   "follow": "gk_a",
+   "w": 720,
+   "band": 1250,
+   "body": 0.5,
+   "dx": 40,
+   "cut": true
+  },
+  {
+   "t": 45.01,
+   "follow": "gk_a",
+   "w": 720,
+   "band": 1250,
+   "body": 0.5,
+   "dx": 40
+  },
+  {
+   "t": 45.02,
+   "follow": "raph_d",
+   "w": 900,
+   "band": 1300,
+   "body": 0.45,
+   "cut": true
+  },
+  {
+   "t": 49.6,
+   "follow": "raph_d",
+   "w": 900,
+   "band": 1300,
+   "body": 0.45
+  }
+ ],
+ "fx": [
+  {
+   "type": "tag",
+   "name": "RAPHINHA",
+   "pos": "RW",
+   "photo": "raphinha",
+   "color": "red",
+   "id": "raph_b",
+   "from": 0.82,
+   "to": 3.6
+  },
+  {
+   "type": "spotlight",
+   "id": "raph_b",
+   "from": 0.0,
+   "to": 3.7
+  },
+  {
+   "type": "flash",
+   "at": 0.95,
+   "dur": 1.0
+  },
+  {
+   "type": "tag",
+   "name": "RAPHINHA",
+   "pos": "RW",
+   "photo": "raphinha",
+   "color": "red",
+   "id": "raph_b",
+   "from": 4.26,
+   "to": 8.0
+  },
+  {
+   "type": "spotlight",
+   "id": "raph_b",
+   "from": 3.9,
+   "to": 9.2
+  },
+  {
+   "type": "marker",
+   "id": "gk_b",
+   "color": "blue",
+   "from": 9.4,
+   "to": 14.8
+  },
+  {
+   "type": "spotlight",
+   "id": "gk_b",
+   "from": 9.5,
+   "to": 14.8
+  },
+  {
+   "type": "marker",
+   "id": "raph_c",
+   "color": "red",
+   "from": 15.0,
+   "to": 18.2
+  },
+  {
+   "type": "marker",
+   "id": "gk_c",
+   "color": "blue",
+   "from": 15.0,
+   "to": 19.6
+  },
+  {
+   "type": "tag",
+   "name": "RAPHINHA",
+   "pos": "RW",
+   "photo": "raphinha",
+   "color": "red",
+   "id": "raph_c",
+   "scale": 1.6,
+   "from": 18.26,
+   "to": 19.6
+  },
+  {
+   "type": "marker",
+   "id": "raph_b",
+   "color": "red",
+   "from": 19.7,
+   "to": 22.5
+  },
+  {
+   "type": "spotlight",
+   "id": "raph_b",
+   "from": 19.8,
+   "to": 22.5
+  },
+  {
+   "type": "chevrons",
+   "id": "raph_b",
+   "angle": 180,
+   "from": 20.9,
+   "to": 22.4
+  },
+  {
+   "type": "marker",
+   "id": "gk_b",
+   "color": "blue",
+   "from": 22.7,
+   "to": 26.3
+  },
+  {
+   "type": "spotlight",
+   "id": "gk_b",
+   "from": 22.7,
+   "to": 26.3
+  },
+  {
+   "type": "spotlight",
+   "id": "raph_b",
+   "from": 26.5,
+   "to": 29.0
+  },
+  {
+   "type": "tag",
+   "name": "RAPHINHA",
+   "pos": "RW",
+   "photo": "raphinha",
+   "color": "red",
+   "id": "raph_b",
+   "from": 28.18,
+   "to": 30.4
+  },
+  {
+   "type": "flash",
+   "at": 27.85,
+   "dur": 1.1
+  },
+  {
+   "type": "marker",
+   "id": "gk_b",
+   "color": "blue",
+   "from": 30.5,
+   "to": 37.0
+  },
+  {
+   "type": "spotlight",
+   "id": "gk_b",
+   "from": 32.0,
+   "to": 37.0
+  },
+  {
+   "type": "marker",
+   "id": "gk_c",
+   "color": "blue",
+   "from": 37.3,
+   "to": 40.2
+  },
+  {
+   "type": "spotlight",
+   "id": "gk_c",
+   "from": 37.4,
+   "to": 40.2
+  },
+  {
+   "type": "marker",
+   "id": "gk_a",
+   "color": "blue",
+   "from": 40.5,
+   "to": 42.8
+  },
+  {
+   "type": "flash",
+   "at": 43.0,
+   "dur": 1.2
+  },
+  {
+   "type": "tag",
+   "name": "RAPHINHA",
+   "pos": "RW",
+   "photo": "raphinha",
+   "color": "red",
+   "id": "raph_d",
+   "from": 45.15,
+   "to": 48.9
+  },
+  {
+   "type": "spotlight",
+   "id": "raph_d",
+   "rx": 380,
+   "ry": 480,
+   "from": 45.1,
+   "to": 49.0
+  },
+  {
+   "type": "subscribe",
+   "at": 46.92,
+   "dur": 2.6
+  }
+ ]
+}

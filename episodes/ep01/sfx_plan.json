@@ -1,0 +1,102 @@
+[
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 0.87
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 1.37
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 3.783
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 4.31
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 9.317
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 14.883
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 18.31
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 19.65
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 22.583
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 26.383
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 28.23
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 28.312
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 37.15
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 40.35
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 43.504
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 45.017
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 45.2
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 47.87
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 48.52
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 48.56
+ }
+]
