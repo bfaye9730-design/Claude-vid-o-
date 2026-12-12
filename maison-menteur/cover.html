@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Fredoka;src:url(fonts/Fredoka.ttf)}body{margin:0}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><script>
+const p=new URLSearchParams(location.search);const H=+p.get('h');const c=document.getElementById('c');c.height=H;const g=c.getContext('2d');
+const im=new Image();im.onload=async()=>{await document.fonts.load('700 100px Fredoka');
+const s=Math.max(1080/im.width,H/im.height);g.drawImage(im,(1080-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);
+const gr=g.createLinearGradient(0,H-900,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,0.75)');g.fillStyle=gr;g.fillRect(0,H-900,1080,900);
+g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+const T=(t,y,fs,col)=>{g.font=`700 ${fs}px Fredoka`;g.strokeStyle='#2a1a0a';g.lineWidth=fs*0.22;g.strokeText(t,540,y);g.fillStyle=col;g.fillText(t,540,y);};
+T('LA MAISON',H-330,150,'#ffffff');T('DU MENTEUR',H-180,150,'#ffd400');
+g.font='600 58px Fredoka';const bt='« Je suis le maire ! »';const w=g.measureText(bt).width+70;g.fillStyle='#fff';g.beginPath();g.roundRect(540-w/2,H===1440?210:330,w,100,30);g.fill();g.fillStyle='#1b1b1f';g.fillText(bt,540,(H===1440?210:330)+52);
+window.DONE=1};im.src=p.get('img');</script></body></html>
