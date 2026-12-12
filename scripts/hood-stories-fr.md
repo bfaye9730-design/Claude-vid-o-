@@ -96,3 +96,67 @@ Et là, mon ancien patron m'appelle. « On a fait une erreur. Revenez. Même sal
 Je lui ai dit : « Ne quittez pas. » Et je l'ai mis en attente. Pour tresser un chien.
 Maintenant j'ai trois patrons, pas de badge, et un caniche mieux coiffé que moi.
 Dans mon quartier, tout le monde a un business. Maintenant, le business de tout le monde, c'est moi. Clac.
+
+---
+
+## 6. LA SALADE — `CRUNCH CRUNCH CRUNCH`
+
+Dans mon quartier, tout le monde mange gras. Mais pas moi. Crunch, crunch, crunch, crunch !
+Mamie fait frire le poulet, puis elle fait frire les frites dans l'huile du poulet. Kiki met du fromage sur ses céréales. Cousin Peanut boit le ketchup. À la bouteille.
+Moi ? Salade. Tous les jours. Midi et soir. Achetée chez Tonton Ray, au coin de la rue. Avec sa sauce maison. Crunch, crunch, crunch !
+Ils me disaient : « T'es pas un lapin. »
+Je leur disais : « Le lapin, il va vivre plus longtemps que vous. »
+Et puis est arrivé jeudi. Bilan de santé gratuit à la mairie. Tout le quartier fait la queue.
+Mamie : parfaite. Kiki : parfaite. Peanut : « Monsieur, c'est… étonnant, mais parfait. »
+Moi : le docteur regarde la feuille. Il remet ses lunettes. Il regarde encore.
+« Monsieur, votre cholestérol… vous mangez quoi ? »
+« De la salade. »
+« Que de la salade ? »
+« Avec la sauce de Tonton Ray. »
+Je suis allé voir Ray. « Ray, il y a quoi dans ta sauce ? »
+Ray a ouvert son frigo. Un seau. Un énorme seau.
+« Du beurre, de la mayo, et l'huile du poulet de ta grand-mère. »
+Trois ans. Trois ans que je mange le poulet de Mamie. Sans le poulet.
+Maintenant, je mange avec Mamie. Au moins, le poulet, je le vois.
+Dans mon quartier, tout le monde mange gras. Moi, j'étais juste le seul à pas le savoir. Crunch.
+
+---
+
+## 7. LA COUPE — `BZZ BZZ BZZ`
+
+Dans mon quartier, tout le monde paie le coiffeur. Mais pas moi. Bzz, bzz, bzz, bzz !
+Kiki paie quatre-vingts euros ses tresses. Gros Tony paie trente euros pour un dégradé, plus dix euros de pourboire « pour le respect ». Cousin Peanut paie Momo le coiffeur… en poulet.
+Moi ? Une tondeuse. Deux miroirs. Et beaucoup de courage. Bzz, bzz, bzz !
+Ils me disaient : « Ta ligne est de travers. »
+Je leur disais : « Ma ligne est libre. »
+Et puis est arrivé dimanche. Je me coupe tout seul, et la tondeuse glisse. Un trou. Juste là. Au-dessus de l'oreille. En forme d'éclair.
+Je mets une casquette. Je sors. Le vent emporte la casquette.
+Kiki me prend en photo. Elle la poste. Légende : « Il s'est fait ça tout seul. »
+Le lendemain : trois millions de vues.
+Le surlendemain, Gros Tony arrive avec un éclair au-dessus de l'oreille. Puis Peanut. Puis le facteur.
+Momo le coiffeur a mis une pancarte : « Coupe ratée : quarante-cinq euros. »
+Tout le quartier fait la queue chez Momo pour avoir ma coupe.
+Moi, j'essaie de me la refaire à la maison. Mais maintenant, elle est trop réussie. Kiki me dit : « Ça fait faux. »
+Alors je suis allé chez Momo. Quarante-cinq euros. Pour qu'il me rate.
+Dans mon quartier, tout le monde paie le coiffeur. Moi aussi maintenant. Bzz.
+
+---
+
+## 8. LE BRUIT — `BOUM BOUM BOUM`
+
+Dans cet immeuble, tout le monde fait du bruit. Mais pas moi. Boum, boum, boum, boum !
+Au-dessus, Kiki fait du zumba à minuit. À côté, Tonton Ray regarde le foot à fond. En dessous, Cousin Peanut apprend la batterie. Depuis six ans. Toujours le même morceau.
+Moi ? Silence total. Je marche en chaussettes. J'ouvre le frigo doucement. J'éternue dans un coussin.
+Et chaque matin, je glisse un petit mot sous chaque porte. « Un peu de respect. Merci. » Boum, boum, boum !
+Et puis est arrivée la réunion de l'immeuble. Tout le monde est là. Le gardien prend la parole.
+« On a reçu une plainte pour bruit. Une seule. Signée par quarante-neuf appartements. »
+Je regarde Kiki. Je regarde Ray. Je regarde Peanut. Ils me regardent tous.
+Le gardien sort son téléphone. Il appuie sur play.
+Un bruit énorme. Comme un camion qui démarre dans un tunnel. Les vitres tremblent.
+« C'est quoi, ça ? »
+Kiki : « C'est toi. Quand tu dors. »
+Six ans que je ronfle. Six ans que tout l'immeuble ne dort pas.
+Kiki fait du zumba à minuit parce qu'elle peut pas dormir. Ray met le foot à fond pour me couvrir. Et Peanut joue de la batterie… pour suivre mon rythme.
+Maintenant, je dors avec un appareil sur le nez. Et l'immeuble est enfin silencieux.
+Trop silencieux. Peanut n'arrive plus à jouer sans moi.
+Dans cet immeuble, tout le monde fait du bruit. Mais le plus fort, c'était moi. Boum.
