@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>BIRTHDAY CHALLENGE</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.woff2") format("woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 1440px; text-align: center; font-weight: 800; font-size: 62px; line-height: 1.15;
+         color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .xb { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.44" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="46.44" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="46.44" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="46.44" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="46.44" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="46.44" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+         const W = [{"w": "If", "s": 0.15, "e": 0.35}, {"w": "I", "s": 0.35, "e": 0.53}, {"w": "guess", "s": 0.53, "e": 0.75}, {"w": "your", "s": 0.75, "e": 0.95}, {"w": "birthday,", "s": 0.95, "e": 1.35}, {"w": "you're", "s": 1.75, "e": 2.15}, {"w": "out.", "s": 2.15, "e": 2.35}, {"w": "May", "s": 2.83, "e": 2.99}, {"w": "6th,", "s": 2.99, "e": 3.69}, {"w": "September", "s": 3.75, "e": 4.01}, {"w": "18th,", "s": 4.01, "e": 5.03}, {"w": "January", "s": 5.07, "e": 5.45}, {"w": "29th.", "s": 5.45, "e": 6.71}, {"w": "Okay,", "s": 6.73, "e": 7.05}, {"w": "let's", "s": 7.31, "e": 7.59}, {"w": "keep", "s": 7.59, "e": 7.75}, {"w": "going.", "s": 7.75, "e": 8.07}, {"w": "If", "s": 8.47, "e": 8.61}, {"w": "you're", "s": 8.61, "e": 8.75}, {"w": "not", "s": 8.75, "e": 8.97}, {"w": "following", "s": 8.97, "e": 9.39}, {"w": "me,", "s": 9.39, "e": 9.71}, {"w": "you're", "s": 9.99, "e": 10.27}, {"w": "out.", "s": 10.27, "e": 10.53}, {"w": "But", "s": 10.87, "e": 11.03}, {"w": "I'll", "s": 11.03, "e": 11.21}, {"w": "give", "s": 11.21, "e": 11.33}, {"w": "you", "s": 11.33, "e": 11.51}, {"w": "one", "s": 11.51, "e": 11.81}, {"w": "extra", "s": 11.81, "e": 12.23}, {"w": "life", "s": 12.23, "e": 12.53}, {"w": "and", "s": 12.53, "e": 12.83}, {"w": "three", "s": 12.83, "e": 13.19}, {"w": "seconds", "s": 13.19, "e": 13.59}, {"w": "to", "s": 13.59, "e": 13.81}, {"w": "follow.", "s": 13.81, "e": 14.11}, {"w": "One,", "s": 14.51, "e": 14.83}, {"w": "two,", "s": 15.19, "e": 15.57}, {"w": "three.", "s": 15.97, "e": 16.39}, {"w": "Thank", "s": 16.75, "e": 17.01}, {"w": "you!", "s": 17.01, "e": 17.33}, {"w": "August", "s": 17.71, "e": 17.87}, {"w": "12th,", "s": 17.87, "e": 18.71}, {"w": "November", "s": 18.77, "e": 18.99}, {"w": "2nd,", "s": 18.99, "e": 19.83}, {"w": "March", "s": 19.99, "e": 20.27}, {"w": "24th.", "s": 20.27, "e": 21.29}, {"w": "Okay,", "s": 21.35, "e": 21.67}, {"w": "let's", "s": 21.93, "e": 22.25}, {"w": "keep", "s": 22.25, "e": 22.41}, {"w": "going.", "s": 22.41, "e": 22.75}, {"w": "Press", "s": 23.09, "e": 23.31}, {"w": "and", "s": 23.31, "e": 23.53}, {"w": "hold", "s": 23.53, "e": 23.75}, {"w": "the", "s": 23.75, "e": 23.93}, {"w": "comment", "s": 23.93, "e": 24.23}, {"w": "button", "s": 24.23, "e": 24.61}, {"w": "and", "s": 24.61, "e": 24.91}, {"w": "choose", "s": 24.91, "e": 25.21}, {"w": "an", "s": 25.21, "e": 25.37}, {"w": "emoji.", "s": 25.37, "e": 25.69}, {"w": "If", "s": 26.09, "e": 26.25}, {"w": "it's", "s": 26.25, "e": 26.43}, {"w": "this", "s": 26.43, "e": 26.65}, {"w": "one,", "s": 26.65, "e": 26.93}, {"w": "you're", "s": 27.19, "e": 27.57}, {"w": "out.", "s": 27.57, "e": 27.85}, {"w": "February", "s": 27.85, "e": 28.61}, {"w": "15th,", "s": 28.61, "e": 29.73}, {"w": "July", "s": 29.73, "e": 29.97}, {"w": "31st,", "s": 29.97, "e": 31.11}, {"w": "December", "s": 31.27, "e": 31.55}, {"w": "9th.", "s": 31.55, "e": 32.35}, {"w": "Okay,", "s": 32.37, "e": 32.61}, {"w": "let's", "s": 32.89, "e": 33.23}, {"w": "keep", "s": 33.23, "e": 33.39}, {"w": "going.", "s": 33.39, "e": 33.77}, {"w": "Tap", "s": 34.17, "e": 34.29}, {"w": "the", "s": 34.29, "e": 34.49}, {"w": "share", "s": 34.49, "e": 34.73}, {"w": "button.", "s": 34.73, "e": 35.03}, {"w": "Scroll", "s": 35.51, "e": 35.69}, {"w": "across", "s": 35.69, "e": 36.11}, {"w": "and", "s": 36.11, "e": 36.55}, {"w": "tap", "s": 36.55, "e": 36.89}, {"w": "more.", "s": 36.89, "e": 37.27}, {"w": "If", "s": 37.71, "e": 37.79}, {"w": "the", "s": 37.79, "e": 37.95}, {"w": "third", "s": 37.95, "e": 38.23}, {"w": "app", "s": 38.23, "e": 38.53}, {"w": "is", "s": 38.53, "e": 38.75}, {"w": "Snapchat,", "s": 38.75, "e": 39.21}, {"w": "you're", "s": 39.75, "e": 40.05}, {"w": "out.", "s": 40.05, "e": 40.29}, {"w": "Okay,", "s": 40.71, "e": 41.01}, {"w": "if", "s": 41.27, "e": 41.43}, {"w": "you're", "s": 41.43, "e": 41.57}, {"w": "still", "s": 41.57, "e": 41.79}, {"w": "in", "s": 41.79, "e": 41.97}, {"w": "the", "s": 41.97, "e": 42.05}, {"w": "game,", "s": 42.05, "e": 42.35}, {"w": "please", "s": 42.57, "e": 42.85}, {"w": "follow", "s": 42.85, "e": 43.25}, {"w": "me", "s": 43.25, "e": 43.49}, {"w": "and", "s": 43.49, "e": 43.75}, {"w": "like", "s": 43.75, "e": 44.01}, {"w": "this", "s": 44.01, "e": 44.29}, {"w": "video.", "s": 44.29, "e": 44.63}, {"w": "Thank", "s": 44.97, "e": 45.21}, {"w": "you!", "s": 45.21, "e": 45.49}];
+       // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+       const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+       function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+       return { W, cue, DUR: 46.44 };
+     })();
+     window.__hf = window.__hf || {};
+     window.__hf.buildReady = window.__hf.buildReady || {};
+     window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+     const tl = gsap.timeline({ paused: true });
+     tl.set({}, {}, window.EP.DUR);
+     window.__timelines = window.__timelines || {};
+     window.__timelines["main"] = tl;
+   </script>
+   <script type="module" src="assets/ep.js"></script>
+ </body>
+</html>
