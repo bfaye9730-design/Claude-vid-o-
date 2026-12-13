@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Lumière — Boutique de vêtements</title>
+  <meta name="description" content="Maison Lumière : vêtements femme, homme et accessoires. Livraison offerte dès 60 €." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">Livraison offerte dès 60 € · Retours gratuits sous 30 jours</div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">Maison<span>Lumière</span></a>
+      <nav class="nav" id="nav">
+        <a href="#boutique" data-cat="femme">Femme</a>
+        <a href="#boutique" data-cat="homme">Homme</a>
+        <a href="#boutique" data-cat="accessoires">Accessoires</a>
+        <a href="#boutique" data-cat="soldes">Soldes</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn" id="cartBtn" aria-label="Ouvrir le panier">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Nouvelle collection Hiver 2026</p>
+          <h1>Des pièces essentielles, faites pour durer.</h1>
+          <p class="hero__sub">Matières naturelles, coupes intemporelles et prix justes. Découvrez notre sélection pour elle, pour lui et pour tous les jours.</p>
+          <div class="hero__cta">
+            <a href="#boutique" class="btn btn--dark">Découvrir la boutique</a>
+            <a href="#boutique" class="btn btn--ghost" data-cat="soldes">Voir les soldes</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__card hero__card--1"></div>
+          <div class="hero__card hero__card--2"></div>
+          <div class="hero__card hero__card--3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks container">
+      <div class="perk"><strong>Livraison 48 h</strong><span>Offerte dès 60 €</span></div>
+      <div class="perk"><strong>Retours 30 jours</strong><span>Simples et gratuits</span></div>
+      <div class="perk"><strong>Paiement sécurisé</strong><span>CB, PayPal, Apple Pay</span></div>
+      <div class="perk"><strong>Matières durables</strong><span>Coton bio, laine, lin</span></div>
+    </section>
+
+    <section class="shop container" id="boutique">
+      <div class="shop__head">
+        <h2>La boutique</h2>
+        <div class="shop__tools">
+          <input type="search" id="search" placeholder="Rechercher un article…" aria-label="Rechercher" />
+          <select id="sort" aria-label="Trier">
+            <option value="pop">Popularité</option>
+            <option value="asc">Prix croissant</option>
+            <option value="desc">Prix décroissant</option>
+            <option value="new">Nouveautés</option>
+          </select>
+        </div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip is-active" data-cat="tous">Tout</button>
+        <button class="chip" data-cat="femme">Femme</button>
+        <button class="chip" data-cat="homme">Homme</button>
+        <button class="chip" data-cat="accessoires">Accessoires</button>
+        <button class="chip" data-cat="soldes">Soldes</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Aucun article ne correspond à votre recherche.</p>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter__inner">
+        <div>
+          <h2>-10 % sur votre première commande</h2>
+          <p>Inscrivez-vous à notre newsletter et recevez nos nouveautés en avant-première.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter__form">
+          <input type="email" required placeholder="Votre adresse e-mail" aria-label="E-mail" />
+          <button class="btn btn--dark" type="submit">S'inscrire</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#" class="logo">Maison<span>Lumière</span></a>
+        <p>Vêtements responsables, pensés en France.</p>
+      </div>
+      <div><h4>Aide</h4><a href="#">Livraison</a><a href="#">Retours</a><a href="#">Guide des tailles</a><a href="#">FAQ</a></div>
+      <div><h4>La maison</h4><a href="#">Notre histoire</a><a href="#">Engagements</a><a href="#">Boutiques</a></div>
+      <div><h4>Contact</h4><a href="#">contact@maisonlumiere.fr</a><a href="#">01 23 45 67 89</a></div>
+    </div>
+    <p class="footer__copy">© 2026 Maison Lumière — Boutique de démonstration</p>
+  </footer>
+
+  <!-- Fiche produit -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="pmName">
+      <button class="modal__close" data-close aria-label="Fermer">×</button>
+      <div class="pm">
+        <div class="pm__img" id="pmImg"></div>
+        <div class="pm__info">
+          <p class="eyebrow" id="pmCat"></p>
+          <h3 id="pmName"></h3>
+          <p class="pm__price" id="pmPrice"></p>
+          <p id="pmDesc"></p>
+          <p class="label">Taille</p>
+          <div class="sizes" id="pmSizes"></div>
+          <p class="label">Quantité</p>
+          <div class="qty">
+            <button id="qtyMinus" aria-label="Moins">−</button>
+            <span id="qtyVal">1</span>
+            <button id="qtyPlus" aria-label="Plus">+</button>
+          </div>
+          <button class="btn btn--dark btn--full" id="pmAdd">Ajouter au panier</button>
+          <p class="pm__error" id="pmError" hidden>Veuillez choisir une taille.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panier -->
+  <div class="drawer" id="cart" aria-hidden="true">
+    <div class="drawer__backdrop" data-close-cart></div>
+    <aside class="drawer__panel" aria-label="Panier">
+      <div class="drawer__head">
+        <h3>Votre panier</h3>
+        <button class="modal__close" data-close-cart aria-label="Fermer">×</button>
+      </div>
+      <div class="drawer__body" id="cartItems"></div>
+      <div class="drawer__foot">
+        <div class="ship" id="shipInfo"></div>
+        <div class="row"><span>Sous-total</span><span id="subtotal">0,00 €</span></div>
+        <div class="row"><span>Livraison</span><span id="shipping">—</span></div>
+        <div class="row row--total"><span>Total</span><span id="total">0,00 €</span></div>
+        <button class="btn btn--dark btn--full" id="checkoutBtn">Passer commande</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Commande -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box modal__box--sm" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <button class="modal__close" data-close aria-label="Fermer">×</button>
+      <form id="checkoutForm" class="checkout">
+        <h3 id="coTitle">Livraison</h3>
+        <div class="field-row">
+          <label>Prénom<input required name="prenom" /></label>
+          <label>Nom<input required name="nom" /></label>
+        </div>
+        <label>E-mail<input required type="email" name="email" /></label>
+        <label>Adresse<input required name="adresse" /></label>
+        <div class="field-row">
+          <label>Code postal<input required name="cp" pattern="[0-9]{5}" title="5 chiffres" /></label>
+          <label>Ville<input required name="ville" /></label>
+        </div>
+        <p class="checkout__note">Démo : aucun paiement réel n'est effectué.</p>
+        <button class="btn btn--dark btn--full" type="submit" id="coSubmit">Confirmer la commande</button>
+      </form>
+      <div class="success" id="success" hidden>
+        <div class="success__icon">✓</div>
+        <h3>Merci pour votre commande !</h3>
+        <p id="successText"></p>
+        <button class="btn btn--dark" data-close>Continuer mes achats</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
