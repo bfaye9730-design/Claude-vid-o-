@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>DÉFI ANNIVERSAIRE</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.woff2") format("woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 1440px; text-align: center; font-weight: 800; font-size: 62px; line-height: 1.15;
+         color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .xb { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.38" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="41.38" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="41.38" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="41.38" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="41.38" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="41.38" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+         const W = [{"w": "Si", "s": 0.15, "e": 0.45}, {"w": "je", "s": 0.45, "e": 0.57}, {"w": "devine", "s": 0.57, "e": 0.85}, {"w": "ton", "s": 0.85, "e": 0.97}, {"w": "anniversaire,", "s": 0.97, "e": 1.59}, {"w": "tu", "s": 1.77, "e": 1.89}, {"w": "es", "s": 1.89, "e": 2.01}, {"w": "éliminé.", "s": 2.01, "e": 2.63}, {"w": "Le", "s": 2.79, "e": 2.85}, {"w": "6", "s": 2.85, "e": 3.09}, {"w": "mai,", "s": 3.09, "e": 3.29}, {"w": "le", "s": 3.51, "e": 3.59}, {"w": "18", "s": 3.59, "e": 3.87}, {"w": "septembre,", "s": 3.87, "e": 4.45}, {"w": "le", "s": 4.63, "e": 4.73}, {"w": "29", "s": 4.73, "e": 5.07}, {"w": "janvier.", "s": 5.07, "e": 5.53}, {"w": "Bon,", "s": 5.81, "e": 5.81}, {"w": "on", "s": 5.99, "e": 6.07}, {"w": "continue.", "s": 6.07, "e": 6.41}, {"w": "Si", "s": 6.61, "e": 6.71}, {"w": "tu", "s": 6.71, "e": 6.83}, {"w": "ne", "s": 6.83, "e": 6.89}, {"w": "me", "s": 6.89, "e": 6.97}, {"w": "suis", "s": 6.97, "e": 7.09}, {"w": "pas,", "s": 7.09, "e": 7.31}, {"w": "tu", "s": 7.51, "e": 7.61}, {"w": "es", "s": 7.61, "e": 7.73}, {"w": "éliminé.", "s": 7.73, "e": 8.35}, {"w": "Mais", "s": 8.47, "e": 8.53}, {"w": "je", "s": 8.53, "e": 8.63}, {"w": "te", "s": 8.63, "e": 8.71}, {"w": "donne", "s": 8.71, "e": 8.87}, {"w": "une", "s": 8.87, "e": 8.99}, {"w": "vie", "s": 8.99, "e": 9.19}, {"w": "en", "s": 9.19, "e": 9.29}, {"w": "plus", "s": 9.29, "e": 9.59}, {"w": "et", "s": 9.59, "e": 9.83}, {"w": "trois", "s": 9.83, "e": 10.11}, {"w": "secondes", "s": 10.11, "e": 10.51}, {"w": "pour", "s": 10.51, "e": 10.61}, {"w": "t'abonner.", "s": 10.61, "e": 10.95}, {"w": "Un,", "s": 11.15, "e": 11.31}, {"w": "deux,", "s": 11.49, "e": 11.87}, {"w": "trois,", "s": 12.17, "e": 12.55}, {"w": "merci!", "s": 12.89, "e": 13.67}, {"w": "Le", "s": 13.67, "e": 13.79}, {"w": "12", "s": 13.79, "e": 14.09}, {"w": "août,", "s": 14.09, "e": 14.39}, {"w": "le", "s": 14.75, "e": 14.83}, {"w": "2", "s": 14.83, "e": 15.11}, {"w": "novembre,", "s": 15.11, "e": 15.63}, {"w": "le", "s": 15.91, "e": 15.99}, {"w": "24", "s": 15.99, "e": 16.45}, {"w": "mars.", "s": 16.45, "e": 16.93}, {"w": "Bon,", "s": 17.41, "e": 17.51}, {"w": "on", "s": 17.71, "e": 17.81}, {"w": "continue.", "s": 17.81, "e": 18.15}, {"w": "Reste", "s": 18.59, "e": 18.75}, {"w": "appuyé", "s": 18.75, "e": 19.15}, {"w": "sur", "s": 19.15, "e": 19.27}, {"w": "le", "s": 19.27, "e": 19.39}, {"w": "bouton", "s": 19.39, "e": 19.63}, {"w": "commentaire", "s": 19.63, "e": 20.25}, {"w": "et", "s": 20.25, "e": 20.41}, {"w": "choisis", "s": 20.41, "e": 20.85}, {"w": "un", "s": 20.85, "e": 20.97}, {"w": "emoji.", "s": 20.97, "e": 21.23}, {"w": "Si", "s": 21.65, "e": 21.83}, {"w": "c'est", "s": 21.83, "e": 21.99}, {"w": "celui-là,", "s": 21.99, "e": 22.47}, {"w": "tu", "s": 22.77, "e": 22.87}, {"w": "es", "s": 22.87, "e": 23.01}, {"w": "éliminé.", "s": 23.01, "e": 23.67}, {"w": "Le", "s": 23.97, "e": 24.17}, {"w": "15", "s": 24.17, "e": 24.47}, {"w": "février,", "s": 24.47, "e": 24.93}, {"w": "le", "s": 25.31, "e": 25.41}, {"w": "31", "s": 25.41, "e": 25.77}, {"w": "juillet,", "s": 25.77, "e": 26.29}, {"w": "le", "s": 26.67, "e": 26.73}, {"w": "9", "s": 26.73, "e": 27.01}, {"w": "décembre.", "s": 27.01, "e": 27.55}, {"w": "Bon,", "s": 27.91, "e": 28.07}, {"w": "on", "s": 28.29, "e": 28.43}, {"w": "continue.", "s": 28.43, "e": 28.79}, {"w": "Appuie", "s": 29.17, "e": 29.51}, {"w": "sur", "s": 29.51, "e": 29.63}, {"w": "le", "s": 29.63, "e": 29.73}, {"w": "bouton", "s": 29.73, "e": 29.99}, {"w": "partager.", "s": 29.99, "e": 30.53}, {"w": "Fais", "s": 30.67, "e": 30.77}, {"w": "défiler", "s": 30.77, "e": 31.15}, {"w": "et", "s": 31.15, "e": 31.35}, {"w": "appuie", "s": 31.35, "e": 31.67}, {"w": "sur", "s": 31.67, "e": 31.79}, {"w": "plus.", "s": 31.79, "e": 32.07}, {"w": "Si", "s": 32.33, "e": 32.45}, {"w": "la", "s": 32.45, "e": 32.57}, {"w": "troisième", "s": 32.57, "e": 32.85}, {"w": "appli", "s": 32.85, "e": 33.23}, {"w": "c'est", "s": 33.23, "e": 33.37}, {"w": "Snapchat,", "s": 33.37, "e": 33.69}, {"w": "tu", "s": 34.07, "e": 34.17}, {"w": "es", "s": 34.17, "e": 34.31}, {"w": "éliminé.", "s": 34.31, "e": 34.89}, {"w": "Bon,", "s": 35.03, "e": 35.11}, {"w": "si", "s": 35.25, "e": 35.37}, {"w": "tu", "s": 35.37, "e": 35.47}, {"w": "es", "s": 35.47, "e": 35.55}, {"w": "encore", "s": 35.55, "e": 35.69}, {"w": "dans", "s": 35.69, "e": 35.85}, {"w": "la", "s": 35.85, "e": 35.95}, {"w": "partie,", "s": 35.95, "e": 36.25}, {"w": "écris", "s": 36.49, "e": 36.67}, {"w": "ta", "s": 36.67, "e": 36.85}, {"w": "date", "s": 36.85, "e": 37.01}, {"w": "d'anniversaire", "s": 37.01, "e": 37.53}, {"w": "en", "s": 37.53, "e": 37.63}, {"w": "commentaire,", "s": 37.63, "e": 38.15}, {"w": "abonne-toi", "s": 38.31, "e": 38.79}, {"w": "et", "s": 38.79, "e": 39.03}, {"w": "like", "s": 39.03, "e": 39.25}, {"w": "cette", "s": 39.25, "e": 39.47}, {"w": "vidéo.", "s": 39.47, "e": 39.79}, {"w": "Merci!", "s": 39.95, "e": 40.57}];
+       // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+       const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+       function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+       return { W, cue, DUR: 41.38 };
+     })();
+     window.__hf = window.__hf || {};
+     window.__hf.buildReady = window.__hf.buildReady || {};
+     window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+     const tl = gsap.timeline({ paused: true });
+     tl.set({}, {}, window.EP.DUR);
+     window.__timelines = window.__timelines || {};
+     window.__timelines["main"] = tl;
+   </script>
+   <script type="module" src="assets/ep.js"></script>
+ </body>
+</html>
