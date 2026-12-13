@@ -1,0 +1,6 @@
+tools/node_modules/
+.hyperframes/
+renders/snap*/
+renders/cover_src.png
+renders/render.log
+assets/audio/mix_raw.f32
