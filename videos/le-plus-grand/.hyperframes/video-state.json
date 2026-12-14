@@ -2439,5 +2439,16 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "25090946-a75a-4a53-9e71-ea08f03c1968",
+      "completedAt": 1797275533681,
+      "output": "/home/user/Claude-vid-o-/videos/le-plus-grand/renders/le-plus-grand.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
