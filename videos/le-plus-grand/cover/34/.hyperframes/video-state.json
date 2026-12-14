@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "8c6027c7-1ed6-4309-a73a-35fe5d2542aa",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "f297f2f54a41cde67a1b10c6268f96618da3c252746d19d85390b652aaea7437",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/f2/f297f2f54a41cde67a1b10c6268f96618da3c252746d19d85390b652aaea7437"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "6a22354a8651ed435d4a1f86e670bdc5cbbc2423fc3df48bb2b6e5a520b1c122",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/6a/6a22354a8651ed435d4a1f86e670bdc5cbbc2423fc3df48bb2b6e5a520b1c122"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "f11e3275-e362-4173-9f8f-33a515c3889a-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "f11e3275-e362-4173-9f8f-33a515c3889a-0",
+        "image": "/home/user/Claude-vid-o-/videos/le-plus-grand/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797269905171,
+        "contentHash": "e36514deb4bc5f1495a6f12c0504bbca4f7242fcc3b1fe42d052479f182a0fa0",
+        "revision": null,
+        "inputFingerprint": "7c17e64ef2985b18fdad6acd9d1f1df099263fd6de896ca59310c7c470261616",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
