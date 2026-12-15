@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "historyId": "8c6027c7-1ed6-4309-a73a-35fe5d2542aa",
+  "currentRevision": "68112a9a-7287-4f7d-b201-54bd1d392ef7",
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "2d0870ebccbdf74c9b8c563575ae4240a403a842331d9fe043352e7f2d4441c8",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/2d/2d0870ebccbdf74c9b8c563575ae4240a403a842331d9fe043352e7f2d4441c8"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "d587aaf4cec081bc95e10598f56ec701b750a426e45b64b535dd85a8c1617f1b",
+      "content": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/d5/d587aaf4cec081bc95e10598f56ec701b750a426e45b64b535dd85a8c1617f1b"
+    }
+  },
+  "revisions": {
+    "68112a9a-7287-4f7d-b201-54bd1d392ef7": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797350206635,
+      "endedAt": 1797350206636,
+      "files": {
+        "assets/bg.png": {
+          "before": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/93/9376aa33ae7db993d3113038e0ea94357c62bbf3cda8814920434c9a7f448f54",
+          "after": "/root/.cache/hyperframes/history/8c6027c7-1ed6-4309-a73a-35fe5d2542aa/blobs/2d/2d0870ebccbdf74c9b8c563575ae4240a403a842331d9fe043352e7f2d4441c8"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "a0d4f807-7920-4f05-a518-a705b8ca825e-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "a0d4f807-7920-4f05-a518-a705b8ca825e-0",
+        "image": "/home/user/Claude-vid-o-/videos/sol-payant/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797350208437,
+        "contentHash": "ced0bbf52557e2b9241567ed0063a832d989de0508497c28f1de18619d12a48f",
+        "revision": null,
+        "inputFingerprint": "4a6f3cda4d256f7b3877ea87238cfc56734b763596b17ed678dd7596cc19e09e",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
