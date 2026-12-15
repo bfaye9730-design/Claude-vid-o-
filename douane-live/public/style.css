@@ -1,6 +1,7 @@
 html, body {
   margin: 0; padding: 0; height: 100%; overflow: hidden;
-  background: #8ecbf0; touch-action: manipulation;
+  /* haut = ciel, bas = route : si l'iPhone laisse une bande, elle se confond avec le jeu */
+  background: linear-gradient(#8ecbf0 50%, #6b7280 50%); touch-action: manipulation;
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
