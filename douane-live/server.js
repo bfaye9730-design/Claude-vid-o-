@@ -165,7 +165,7 @@ function startTikTok(username) {
     })
     .catch((err) => {
       if (tiktok !== conn) return;
-      const offline = /offline|not.*live|UserOffline/i.test(String(err?.name) + String(err?.message));
+      const offline = /offline|online|not.*live|UserOffline/i.test(String(err?.name) + String(err?.message));
       setStatus('error', offline ? `@${currentUsername} n'est pas en live. Nouvelle tentative dans 20 s.` : `Erreur : ${err?.message || err}`);
       scheduleRetry(20);
     });
