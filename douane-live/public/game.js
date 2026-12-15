@@ -248,8 +248,10 @@
     if (document.visibilityState === 'visible') { keepAwake(); if (audio && audio.state !== 'running') audio.resume().catch(() => {}); }
   });
   window.addEventListener('pageshow', () => { if (audio && audio.state !== 'running') audio.resume().catch(() => {}); });
-  window.addEventListener('pointerdown', () => { unlockAudio(); keepAwake(); }, { capture: true });
+  // Sur iPhone, le son ne peut démarrer que pendant un "touchend" ou un "click"
+  window.addEventListener('pointerdown', keepAwake, { capture: true });
   window.addEventListener('touchend', unlockAudio, { capture: true });
+  window.addEventListener('click', unlockAudio, { capture: true });
 
   // ---------------------------------------------------------------- file d'attente
   function normUser(u) {
@@ -1138,6 +1140,11 @@
   });
   demoBox.addEventListener('change', () => setDemo(demoBox.checked));
   $('btnClose').addEventListener('click', closePanel);
+  $('btnSound').addEventListener('click', () => {
+    unlockAudio();
+    setTimeout(() => sfx('passe'), 50);
+    $('btnSound').textContent = audio ? `🔊 Son : ${audio.state === 'running' ? 'OK' : audio.state}` : '🔇 Son indisponible';
+  });
   $('btnReset').addEventListener('click', () => {
     if (!confirm('Remettre les compteurs et la file à zéro ?')) return;
     Object.assign(state.stats, { entrees: 0, demitours: 0, prison: 0 });
