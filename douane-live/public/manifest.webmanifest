@@ -1,0 +1,9 @@
+{
+  "name": "Douane du Live",
+  "short_name": "Douane",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#8ecbf0",
+  "theme_color": "#1b3a8f"
+}

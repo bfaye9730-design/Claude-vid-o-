@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Douane">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Douane du Live</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Zone invisible en haut à gauche : touche 3 fois pour ouvrir le panneau -->
+  <div id="secret"></div>
+
+  <div id="panel" class="hidden">
+    <div class="box">
+      <h2>⚙️ Panneau du douanier</h2>
+      <p class="hint">Ce panneau ne se voit que quand il est ouvert. Ferme-le avant ton live.<br>Pour le rouvrir : touche 3 fois le coin en haut à gauche.</p>
+
+      <label>Ton pseudo TikTok (sans @)</label>
+      <div class="row">
+        <input id="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ton_pseudo">
+        <button id="btnConnect">Connecter</button>
+      </div>
+      <div id="status" class="status">Serveur : …</div>
+
+      <label class="check"><input id="demo" type="checkbox"> Mode démo (faux spectateurs pour tester)</label>
+
+      <label>Tester les cadeaux</label>
+      <div class="grid">
+        <button data-test="avance1">🌹 Avance 1</button>
+        <button data-test="avance5">🍦 Avance 5</button>
+        <button data-test="premier">🍩 Passe 1er</button>
+        <button data-test="force">💎 Force</button>
+        <button data-test="danse">🕺 Danse</button>
+        <button data-test="evasion">🔓 Évasion</button>
+      </div>
+      <label>Tester le chat</label>
+      <div class="grid">
+        <button data-vote="passe">✅ Passe</button>
+        <button data-vote="demitour">↩️ Demi-tour</button>
+        <button data-vote="prison">🚔 Prison</button>
+        <button data-test="like">❤️ +100 likes</button>
+        <button data-test="follow">➕ Abonné</button>
+        <button data-test="join">🚗 +10 voitures</button>
+      </div>
+
+      <div class="row">
+        <button id="btnReset" class="secondary">Remettre à zéro</button>
+        <button id="btnClose" class="primary">Fermer et jouer ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

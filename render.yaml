@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: douane-live
+    runtime: node
+    rootDir: douane-live
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: TIKTOK_USERNAME
+        sync: false

@@ -1,0 +1,17 @@
+{
+  "name": "douane-live",
+  "version": "1.0.0",
+  "description": "Jeu interactif de douane pour les lives TikTok (cadeaux et votes dans le chat).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.18.0"
+  }
+}
