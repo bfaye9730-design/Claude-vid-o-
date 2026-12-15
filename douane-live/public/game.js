@@ -194,6 +194,7 @@
   // ---------------------------------------------------------------- sons
   let audio = null;
   function unlockAudio() {
+    unlockVoice();
     if (!CFG.sound) return;
     try {
       // Sur iPhone : jouer le son même si le mode silencieux est activé (Safari 16.4+)
@@ -233,6 +234,48 @@
     tick: () => tone(1000, 0, 0.05, 'square', 0.04),
   };
   const sfx = (name) => { try { SFX[name]?.(); } catch { /* son indisponible */ } };
+
+  // ---------------------------------------------------------------- voix du douanier
+  const synth = window.speechSynthesis;
+  let voiceOn = localStorage.getItem('douane-voice') !== null ? localStorage.getItem('douane-voice') === '1' : CFG.voice !== false;
+  let frVoice = null;
+  let voiceUnlocked = false;
+  let speaking = 0;
+  function pickVoice() {
+    if (!synth) return;
+    const voices = synth.getVoices().filter((v) => /^fr/i.test(v.lang));
+    frVoice = voices.find((v) => /fr[-_]FR/i.test(v.lang) && /thomas|daniel|nicolas/i.test(v.name))
+      || voices.find((v) => /fr[-_]FR/i.test(v.lang)) || voices[0] || null;
+  }
+  if (synth) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); }
+  // Pseudo lisible à voix haute : sans emojis ni symboles, pas trop long
+  function sayName(name) {
+    const n = String(name || '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+    return cut(n || 'Anonyme', 22).replace('…', '');
+  }
+  function say(text, important = false) {
+    if (!synth || !voiceOn || !voiceUnlocked) return;
+    if (speaking >= (important ? 4 : 2)) return; // évite d'accumuler du retard
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    if (frVoice) u.voice = frVoice;
+    u.rate = CFG.voiceRate || 1.1;
+    u.pitch = 1;
+    speaking++;
+    const done = () => { speaking = Math.max(0, speaking - 1); };
+    u.onend = done;
+    u.onerror = done;
+    synth.speak(u);
+  }
+  function unlockVoice() {
+    if (!synth || voiceUnlocked) return;
+    try {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      synth.speak(u);
+      voiceUnlocked = true;
+    } catch { /* voix indisponible */ }
+  }
 
   // Empêche l'écran de l'iPhone de se mettre en veille pendant le live
   let wakeLock = null;
@@ -307,6 +350,7 @@
     state.votes.clear();
     setPhase('vote');
     sfx('vote');
+    say(`Au tour de ${sayName(state.current.name)} ! Passe, demi-tour, ou prison ?`, true);
   }
 
   function tally() {
@@ -336,14 +380,17 @@
       showBanner(forced ? `${cut(c.name, 16).toUpperCase()} FORCE LA DOUANE !` : `BIENVENUE À ${CFG.city} !`, forced ? '#a855f7' : COLORS.passe);
       sfx(forced ? 'big' : 'passe');
       if (forced) confetti(80);
+      say(forced ? `${sayName(c.name)} force la douane !` : `${sayName(c.name)} entre à ${CFG.city.toLowerCase()} !`, true);
     } else if (choice === 'demitour') {
       state.stats.demitours++;
       showBanner('DEMI-TOUR !', COLORS.demitour);
       sfx('demitour');
+      say(`Demi-tour pour ${sayName(c.name)} !`, true);
     } else {
       state.stats.prison++;
       showBanner('DIRECTION LA PRISON !', COLORS.prison);
       sfx('prison');
+      say(`${sayName(c.name)}, direction la prison !`, true);
     }
     if (auto) addFeed({ name: 'Le douanier', id: 'douanier' }, 'Personne n\'a voté…', `il décide : ${CHOICE_LABEL[choice]}`);
     save();
@@ -477,6 +524,7 @@
           showBanner('OBJECTIF LIKES ATTEINT !', '#ff2d55');
           confetti(120);
           sfx('big');
+          say('Objectif de likes atteint ! Le douanier danse !', true);
         }
         break;
       }
@@ -484,6 +532,7 @@
         moveUp(user, 3);
         addFeed(user, `${user.name} s'est abonné(e)`, 'avance de 3 places ➕');
         sfx('gift');
+        say(`Merci ${sayName(user.name)} pour l'abonnement !`);
         break;
       case 'share':
         moveUp(user, 1);
@@ -547,6 +596,8 @@
         break;
     }
     addFeed(user, `${user.name} a envoyé ${giftLabel}`, `${a.icon} ${a.label.toLowerCase()}`);
+    const spoken = { avance1: count > 1 ? `${count} places de gagnées !` : 'Une place de gagnée !', avance5: `${5 * count} places de gagnées !`, premier: 'Direct en première place !', force: 'Laissez-passer accordé !', danse: 'Le douanier danse !', evasion: 'Évasion générale !' }[action] || '';
+    if (action !== 'force' || !isCurrent) say(`Merci ${sayName(user.name)} ! ${spoken}`, ['premier', 'force', 'danse', 'evasion'].includes(action));
     sfx(['force', 'danse', 'evasion'].includes(action) ? 'big' : 'gift');
     save();
   }
@@ -1139,10 +1190,19 @@
     else setStatusText('Serveur pas encore connecté…', 'err');
   });
   demoBox.addEventListener('change', () => setDemo(demoBox.checked));
+  const voiceBox = $('voice');
+  voiceBox.checked = voiceOn;
+  voiceBox.addEventListener('change', () => {
+    voiceOn = voiceBox.checked;
+    localStorage.setItem('douane-voice', voiceOn ? '1' : '0');
+    if (!voiceOn && synth) synth.cancel();
+    else { unlockVoice(); say('La voix est activée.', true); }
+  });
   $('btnClose').addEventListener('click', closePanel);
   $('btnSound').addEventListener('click', () => {
     unlockAudio();
     setTimeout(() => sfx('passe'), 50);
+    setTimeout(() => say('Bonjour ! Je suis le douanier du live.', true), 300);
     $('btnSound').textContent = audio ? `🔊 Son : ${audio.state === 'running' ? 'OK' : audio.state}` : '🔇 Son indisponible';
   });
   $('btnReset').addEventListener('click', () => {

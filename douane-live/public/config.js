@@ -24,6 +24,12 @@ window.GAME_CONFIG = {
   // Sons (true/false). Sur iPhone, il faut toucher l'écran une fois pour les activer.
   sound: true,
 
+  // Voix du douanier qui annonce les conducteurs, les votes et les cadeaux (true/false).
+  // Elle ne lit jamais les messages du chat, seulement les pseudos.
+  voice: true,
+  // Vitesse de la voix (1 = normal, 1.2 = plus rapide)
+  voiceRate: 1.1,
+
   // Mots acceptés dans le chat pour voter (en minuscules)
   commands: {
     passe: ['passe', 'passer', 'p', '1', 'go', 'ok'],
