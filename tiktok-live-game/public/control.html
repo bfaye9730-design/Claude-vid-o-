@@ -57,15 +57,19 @@
     const $ = (id) => document.getElementById(id);
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
     let ws;
+    const code = new URLSearchParams(location.search).get('code') || '';
     function connect() {
       ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
       ws.onclose = () => setTimeout(connect, 2000);
+      ws.onmessage = (m) => {
+        if (JSON.parse(m.data).kind === 'simDenied') log('⛔ Code refusé : ajoute ?code=TON_CODE à l’adresse de cette page');
+      };
     }
     connect();
     const user = (name = $('name').value.trim() || 'Anonyme') => ({ id: name.toLowerCase(), name, avatar: '' });
     function send(event) {
       if (ws.readyState !== 1) return log('⚠️ serveur non connecté');
-      ws.send(JSON.stringify({ kind: 'simulate', event }));
+      ws.send(JSON.stringify({ kind: 'simulate', code, event }));
       log(`${event.type} · ${event.user?.name ?? ''} ${event.text ?? event.giftName ?? event.count ?? ''}`);
     }
     function log(s) {

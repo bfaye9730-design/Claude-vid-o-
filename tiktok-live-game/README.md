@@ -22,6 +22,40 @@ sont affichés en permanence.
 
 ---
 
+## 📱 Version iPhone seulement (sans ordinateur)
+
+Le jeu est mis **en ligne** sur un hébergeur gratuit (ici Render), puis ouvert
+dans Safari sur l'iPhone et montré dans le LIVE grâce au **partage d'écran** de TikTok.
+
+1. Crée un compte sur **https://render.com** (bouton *Get Started*).
+2. Clique sur **New +** puis **Web Service**, et choisis **Public Git Repository**.
+3. Colle l'adresse : `https://github.com/bfaye9730-design/Claude-vid-o-`
+4. Remplis le formulaire :
+
+   | Champ | Valeur |
+   |---|---|
+   | Name | `station-comete` (ou un autre nom) |
+   | Branch | `claude/funny-cerf-lzpo85` |
+   | Root Directory | `tiktok-live-game` |
+   | Build Command | `npm install` |
+   | Start Command | `npm start` |
+   | Instance Type | **Free** |
+
+5. Dans **Environment Variables**, ajoute :
+   - `TIKTOK_USERNAME` = ton pseudo TikTok (sans le @) ;
+   - `SIM_CODE` = un code secret de ton choix (pour le panneau de test).
+6. Clique sur **Deploy**. Après quelques minutes, Render te donne une adresse du
+   type `https://station-comete-xxxx.onrender.com`.
+7. Sur l'iPhone, ouvre cette adresse dans **Safari**. Bouton Partager, puis
+   **« Sur l'écran d'accueil »** : le jeu s'ouvre alors en plein écran comme une app.
+8. Pour tester : ouvre `https://ton-adresse.onrender.com/control.html?code=TON_CODE`.
+9. Pour jouer : ouvre le jeu, touche **Démarrer**, puis lance ton LIVE TikTok en
+   mode **partage d'écran / jeu mobile** et reviens sur le jeu.
+
+> ℹ️ Sur l'offre gratuite, le serveur s'endort quand personne n'utilise le jeu. Le
+> premier chargement peut alors prendre environ une minute. Pendant que le jeu est
+> ouvert, il reste éveillé.
+
 ## 1. Installation (une seule fois)
 
 1. Installe **Node.js** (version 18 ou plus) : https://nodejs.org (bouton « LTS »).

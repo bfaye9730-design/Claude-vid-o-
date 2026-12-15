@@ -6,6 +6,11 @@
 //   node server.js @ton_pseudo      → jeu branché sur ton LIVE
 //   node server.js --demo           → faux spectateurs automatiques (test)
 //   node server.js                  → aucun LIVE : utilise le panneau de test
+//
+// En ligne (hébergeur comme Render) : réglages par variables d'environnement
+//   TIKTOK_USERNAME  ton pseudo TikTok
+//   SIM_CODE         code secret pour utiliser le panneau de test en ligne
+//   DEMO=1           active le mode démo
 
 import express from 'express';
 import http from 'node:http';
@@ -17,7 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
 
 const args = process.argv.slice(2);
-const DEMO = args.includes('--demo');
+const DEMO = args.includes('--demo') || process.env.DEMO === '1';
 const username = (args.find((a) => !a.startsWith('--')) || process.env.TIKTOK_USERNAME || '')
   .replace(/^@/, '')
   .trim();
@@ -27,6 +32,14 @@ const username = (args.find((a) => !a.startsWith('--')) || process.env.TIKTOK_US
 // ---------------------------------------------------------------------------
 const app = express();
 app.use(express.static(path.join(__dirname, 'public')));
+// La page du jeu appelle cette adresse régulièrement pour que l'hébergeur
+// gratuit ne mette pas le serveur en veille pendant le LIVE.
+app.get('/health', (_req, res) => res.json({ ok: true }));
+
+// Panneau de test : libre en local, protégé par un code une fois en ligne.
+const SIM_CODE = process.env.SIM_CODE || '';
+const ONLINE = Boolean(process.env.RENDER || process.env.ONLINE);
+const simulationAllowed = (code) => (SIM_CODE ? code === SIM_CODE : !ONLINE);
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
@@ -52,7 +65,10 @@ wss.on('connection', (socket) => {
   socket.on('message', (raw) => {
     try {
       const msg = JSON.parse(raw);
-      if (msg.kind === 'simulate' && msg.event && typeof msg.event.type === 'string') emit(msg.event);
+      if (msg.kind === 'simulate' && msg.event && typeof msg.event.type === 'string') {
+        if (simulationAllowed(String(msg.code || ''))) emit(msg.event);
+        else socket.send(JSON.stringify({ kind: 'simDenied' }));
+      }
     } catch {
       /* message ignoré */
     }

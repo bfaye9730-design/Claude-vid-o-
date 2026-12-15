@@ -830,7 +830,25 @@
     try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch { audio = null; }
     // Certains navigateurs ne chargent les voix qu'après une action de l'utilisateur.
     pickVoice();
+    keepScreenOn();
   }
+
+  // Empêche l'écran du téléphone de se mettre en veille pendant le LIVE.
+  let wakeLock = null;
+  async function keepScreenOn() {
+    try {
+      if ('wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => (wakeLock = null));
+      }
+    } catch { /* non disponible : penser à désactiver le verrouillage auto */ }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (started && document.visibilityState === 'visible') keepScreenOn();
+  });
+
+  // Garde le serveur en ligne éveillé (les hébergeurs gratuits l'endorment sinon).
+  setInterval(() => fetch('/health', { cache: 'no-store' }).catch(() => {}), 4 * 60 * 1000);
   $('start-btn').addEventListener('click', start);
   if (params.has('autostart')) start();
 
