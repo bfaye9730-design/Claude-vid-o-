@@ -151,7 +151,11 @@
   // ---------------------------------------------------------------- mise en page
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    const cw = canvas.clientWidth || window.innerWidth, ch = canvas.clientHeight || window.innerHeight;
+    // En mode appli (écran d'accueil iPhone), on prend toute la hauteur de l'écran
+    const standalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+    const cw = window.innerWidth;
+    const ch = standalone ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
+    canvas.style.height = ch + 'px';
     H = clamp(Math.round(W * ch / cw), 1500, 2600);
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
