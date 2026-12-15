@@ -190,14 +190,23 @@
   // ---------------------------------------------------------------- sons
   let audio = null;
   function unlockAudio() {
-    if (!CFG.sound || audio) return;
+    if (!CFG.sound) return;
     try {
-      audio = new (window.AudioContext || window.webkitAudioContext)();
-      audio.resume();
-    } catch { audio = null; }
+      // Sur iPhone : jouer le son même si le mode silencieux est activé (Safari 16.4+)
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state !== 'running') audio.resume();
+      // Petit son muet : débloque le son sur iOS
+      const buf = audio.createBuffer(1, 1, 22050);
+      const src = audio.createBufferSource();
+      src.buffer = buf;
+      src.connect(audio.destination);
+      src.start(0);
+    } catch { /* son indisponible */ }
   }
   function tone(freq, start, dur, type = 'sine', vol = 0.15) {
     if (!audio) return;
+    if (audio.state !== 'running') audio.resume().catch(() => {});
     const t = audio.currentTime + start;
     const o = audio.createOscillator();
     const g = audio.createGain();
@@ -231,8 +240,12 @@
       }
     } catch { /* refusé : désactiver le verrouillage auto dans Réglages */ }
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
-  window.addEventListener('pointerdown', () => { unlockAudio(); keepAwake(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { keepAwake(); if (audio && audio.state !== 'running') audio.resume().catch(() => {}); }
+  });
+  window.addEventListener('pageshow', () => { if (audio && audio.state !== 'running') audio.resume().catch(() => {}); });
+  window.addEventListener('pointerdown', () => { unlockAudio(); keepAwake(); }, { capture: true });
+  window.addEventListener('touchend', unlockAudio, { capture: true });
 
   // ---------------------------------------------------------------- file d'attente
   function normUser(u) {
