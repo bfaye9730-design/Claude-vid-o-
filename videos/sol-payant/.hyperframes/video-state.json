@@ -3016,5 +3016,16 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "29527b79-3885-4d1f-a64e-aa56a6313dff",
+      "completedAt": 1797358719459,
+      "output": "/home/user/Claude-vid-o-/videos/sol-payant/renders/sol-payant.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
