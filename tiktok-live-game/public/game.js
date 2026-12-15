@@ -450,17 +450,45 @@
     $('status').textContent = txt;
   }
 
+  // Sur iPhone, Safari coupe la connexion quand on passe sur une autre app.
+  // On surveille donc le lien et on le rétablit dès qu'il est muet ou fermé.
+  let ws = null;
+  let lastMsg = 0;
+  let reconnectTimer = 0;
   function connect() {
-    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
-    ws.onopen = () => { wsOpen = true; renderStatus(); };
-    ws.onclose = () => { wsOpen = false; renderStatus(); setTimeout(connect, 2000); };
-    ws.onmessage = (m) => {
+    clearTimeout(reconnectTimer);
+    if (ws) {
+      ws.onopen = ws.onclose = ws.onmessage = null;
+      try { ws.close(); } catch { /* déjà fermé */ }
+    }
+    const sock = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+    ws = sock;
+    lastMsg = Date.now();
+    sock.onopen = () => { wsOpen = true; lastMsg = Date.now(); renderStatus(); };
+    sock.onclose = () => {
+      if (ws !== sock) return;
+      wsOpen = false;
+      renderStatus();
+      reconnectTimer = setTimeout(connect, 2000);
+    };
+    sock.onmessage = (m) => {
+      lastMsg = Date.now();
       let msg;
       try { msg = JSON.parse(m.data); } catch { return; }
       if (msg.kind === 'status') { serverStatus = msg.status; renderStatus(); }
       else if (msg.kind === 'event' && started) onEvent(msg.event);
     };
   }
+  // Le serveur envoie un signal toutes les 15 s : sans nouvelles depuis 35 s, on se reconnecte.
+  function checkConnection() {
+    if (!ws || ws.readyState > 1 || Date.now() - lastMsg > 35000) connect();
+  }
+  setInterval(checkConnection, 5000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkConnection();
+  });
+  addEventListener('pageshow', checkConnection);
+  addEventListener('online', connect);
 
   // ======================================================================
   // Décor animé (canvas)

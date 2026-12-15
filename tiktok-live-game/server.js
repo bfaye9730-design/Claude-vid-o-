@@ -59,6 +59,9 @@ function setStatus(patch) {
   broadcast({ kind: 'status', status });
 }
 
+// Signal régulier : permet à la page du jeu de voir que la connexion est vivante.
+setInterval(() => broadcast({ kind: 'ping' }), 15000);
+
 wss.on('connection', (socket) => {
   socket.send(JSON.stringify({ kind: 'status', status }));
   // Le panneau de test (control.html) envoie de faux événements par ici.
