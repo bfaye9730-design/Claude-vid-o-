@@ -1201,9 +1201,24 @@
   $('btnClose').addEventListener('click', closePanel);
   $('btnSound').addEventListener('click', () => {
     unlockAudio();
+    // Sur iPhone, la toute première phrase doit être lancée directement pendant le toucher
+    let voiceInfo = 'voix indisponible';
+    if (synth) {
+      try {
+        synth.cancel();
+        pickVoice();
+        const u = new SpeechSynthesisUtterance('Bonjour ! Je suis le douanier du live.');
+        u.lang = 'fr-FR';
+        if (frVoice) u.voice = frVoice;
+        u.rate = CFG.voiceRate || 1.1;
+        synth.speak(u);
+        voiceUnlocked = true;
+        speaking = 0;
+        voiceInfo = `voix : ${synth.getVoices().length} dispo`;
+      } catch (e) { voiceInfo = 'voix : erreur'; }
+    }
     setTimeout(() => sfx('passe'), 50);
-    setTimeout(() => say('Bonjour ! Je suis le douanier du live.', true), 300);
-    $('btnSound').textContent = audio ? `🔊 Son : ${audio.state === 'running' ? 'OK' : audio.state}` : '🔇 Son indisponible';
+    $('btnSound').textContent = `${audio && audio.state === 'running' ? '🔊 Son : OK' : '🔇 Son : ' + (audio ? audio.state : 'non')} · ${voiceInfo}`;
   });
   $('btnReset').addEventListener('click', () => {
     if (!confirm('Remettre les compteurs et la file à zéro ?')) return;
