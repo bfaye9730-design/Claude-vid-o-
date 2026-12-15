@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Station Comète — jeu LIVE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="sky" width="1080" height="1920"></canvas>
+
+    <header id="top">
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+      <div id="stats">
+        <div class="stat ok"><b id="stat-accepted">0</b><span>acceptés</span></div>
+        <div class="stat ko"><b id="stat-refused">0</b><span>refusés</span></div>
+        <div class="stat"><b id="stat-queue">0</b><span>en attente</span></div>
+      </div>
+    </header>
+
+    <section id="interview" class="empty">
+      <div class="host"><span class="host-dot"></span><span id="host-name"></span></div>
+      <div id="candidate">
+        <div id="cand-avatar" class="avatar"></div>
+        <div id="cand-name"></div>
+        <div id="cand-bubble"></div>
+      </div>
+      <div id="waiting"></div>
+      <div id="stamp"></div>
+    </section>
+
+    <section id="queue" class="panel">
+      <h2>🧑‍🚀 File d'embarquement</h2>
+      <ol id="queue-list"></ol>
+    </section>
+
+    <section id="donors" class="panel">
+      <h2>⭐ Top soutiens</h2>
+      <ol id="donor-list"></ol>
+    </section>
+
+    <section id="fuel">
+      <div id="fuel-label"><span>⛽ Carburant (likes)</span><span id="fuel-count">0 / 0</span></div>
+      <div id="fuel-bar"><div id="fuel-fill"></div></div>
+      <div id="fuel-hint">Plein = HYPERESPACE ✨</div>
+    </section>
+
+    <div id="toasts"></div>
+    <div id="announce"></div>
+    <div id="status"></div>
+  </div>
+
+  <div id="start-overlay">
+    <button id="start-btn">▶ Démarrer le jeu<br /><small>(active le son et la voix)</small></button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

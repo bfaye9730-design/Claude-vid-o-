@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Station Comète — panneau de test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #12163a; color: #fff; max-width: 640px; margin: 30px auto; padding: 0 16px; }
+    h1 { font-size: 26px; }
+    p { opacity: .8; line-height: 1.4; }
+    fieldset { border: 2px solid #ffffff30; border-radius: 14px; margin: 18px 0; padding: 14px 16px; }
+    legend { font-weight: 800; padding: 0 6px; }
+    label { display: block; margin: 6px 0; }
+    input { font: inherit; padding: 6px 10px; border-radius: 8px; border: 0; width: 220px; }
+    button { font: inherit; font-weight: 700; margin: 4px 4px 4px 0; padding: 8px 14px; border: 0; border-radius: 10px; background: #ffd84a; color: #1b1440; cursor: pointer; }
+    button.alt { background: #9fd8ff; }
+    #log { font-family: ui-monospace, monospace; font-size: 13px; opacity: .7; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Panneau de test</h1>
+  <p>Ouvre le jeu dans un autre onglet (<a href="/" target="_blank" style="color:#ffd84a">http://localhost:3000/</a>), clique sur « Démarrer », puis utilise ces boutons pour simuler des spectateurs.</p>
+
+  <fieldset>
+    <legend>Spectateur</legend>
+    <label>Pseudo : <input id="name" value="Lina" /></label>
+    <button class="alt" id="random">🎲 Pseudo au hasard</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Commentaire</legend>
+    <label>Texte : <input id="text" value="go" /></label>
+    <button id="comment">💬 Envoyer le commentaire</button>
+    <button id="ten">👥 10 spectateurs écrivent « go »</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Cadeaux</legend>
+    <button data-gift="Rose" data-d="1">🌹 Rose (1)</button>
+    <button data-gift="Cœur" data-d="5">💖 Cœur (5)</button>
+    <button data-gift="Donut" data-d="30">🍩 Donut (30)</button>
+    <button data-gift="Fusée" data-d="100">🚀 Fusée (100)</button>
+    <button data-gift="Galaxie" data-d="1000">🌌 Galaxie (1000)</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Autres</legend>
+    <button id="like">❤️ 50 likes</button>
+    <button id="follow">➕ Abonnement</button>
+    <button id="share">📡 Partage</button>
+  </fieldset>
+
+  <div id="log"></div>
+
+  <script>
+    const names = ['Lina', 'Yanis', 'Chloé', 'Mehdi', 'Inès', 'Lucas', 'Sofia', 'Noah', 'Jade', 'Rayan', 'Emma', 'Adam', 'Léa', 'Hugo', 'Nour', 'Sami'];
+    const $ = (id) => document.getElementById(id);
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    let ws;
+    function connect() {
+      ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+      ws.onclose = () => setTimeout(connect, 2000);
+    }
+    connect();
+    const user = (name = $('name').value.trim() || 'Anonyme') => ({ id: name.toLowerCase(), name, avatar: '' });
+    function send(event) {
+      if (ws.readyState !== 1) return log('⚠️ serveur non connecté');
+      ws.send(JSON.stringify({ kind: 'simulate', event }));
+      log(`${event.type} · ${event.user?.name ?? ''} ${event.text ?? event.giftName ?? event.count ?? ''}`);
+    }
+    function log(s) {
+      const l = $('log');
+      l.textContent = (s + '\n' + l.textContent).split('\n').slice(0, 8).join('\n');
+    }
+    $('random').onclick = () => ($('name').value = pick(names) + Math.floor(Math.random() * 100));
+    $('comment').onclick = () => send({ type: 'comment', user: user(), text: $('text').value });
+    $('ten').onclick = () => {
+      for (let i = 0; i < 10; i++) send({ type: 'comment', user: user(pick(names) + Math.floor(Math.random() * 1000)), text: 'go' });
+    };
+    document.querySelectorAll('[data-gift]').forEach((b) => {
+      b.onclick = () => send({ type: 'gift', user: user(), giftName: b.dataset.gift, diamonds: Number(b.dataset.d), count: 1 });
+    });
+    $('like').onclick = () => send({ type: 'like', user: user(), count: 50 });
+    $('follow').onclick = () => send({ type: 'follow', user: user() });
+    $('share').onclick = () => send({ type: 'share', user: user() });
+  </script>
+</body>
+</html>
