@@ -151,7 +151,7 @@
   // ---------------------------------------------------------------- mise en page
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    const cw = window.innerWidth, ch = window.innerHeight;
+    const cw = canvas.clientWidth || window.innerWidth, ch = canvas.clientHeight || window.innerHeight;
     H = clamp(Math.round(W * ch / cw), 1500, 2600);
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
@@ -178,6 +178,8 @@
     L.bannerY = L.barrier + (H - L.barrier) * 0.36;
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 300));
+  setTimeout(resize, 500);
 
   // Perspective : z = 1 au niveau de la barrière, plus grand = plus loin.
   const zToY = (z) => L.horizon + (L.barrier - L.horizon) / z;
