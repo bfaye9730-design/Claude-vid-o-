@@ -1246,6 +1246,9 @@
     for (let i = 0; i < 3; i++) handleEvent({ type: 'chat', user: { id: 'v' + Math.random(), name: 'votant' }, comment: CFG.commands[b.dataset.vote][0] });
   }));
 
+  // Mode vidéo promo (?promo) : permet d'envoyer des événements à la main
+  if (params.has('promo')) { window.douaneEvent = handleEvent; window.douaneState = state; }
+
   // ---------------------------------------------------------------- démarrage
   const savedUser = params.get('user') || localStorage.getItem('douane-username') || '';
   if (params.get('user')) localStorage.setItem('douane-username', savedUser);
