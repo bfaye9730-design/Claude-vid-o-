@@ -5,6 +5,7 @@ Un jeu de douane que tes spectateurs pilotent pendant ton live :
 - **Ils écrivent dans le chat** → leur voiture entre dans la file, avec leur photo de profil au volant.
 - **Pour chaque conducteur, le chat vote** : `passe`, `demi-tour` ou `prison`.
 - **Les cadeaux** font avancer dans la file, passer 1er, forcer la douane, danser le douanier ou libérer la prison.
+- **La voix du douanier** annonce les joueurs, les votes et les cadeaux (elle ne lit jamais les messages du chat).
 - **Les likes** remplissent une barre d'objectif (fête + confettis quand elle est pleine).
 - **Les abonnements et partages** font avancer dans la file.
 
@@ -60,7 +61,10 @@ Hébergement gratuit avec **Render** :
 
 ## Personnaliser le jeu
 
-Tout se règle dans **`public/config.js`** (modifiable directement sur github.com depuis l'iPhone ; Render redéploie tout seul) :
+Tout se règle dans **`public/config.js`** (modifiable directement sur github.com depuis l'iPhone).
+
+> ⚠️ Après chaque modification, va sur Render → ton service **Douane-live** → **Manual Deploy** → **Deploy latest commit** pour mettre le jeu à jour (le service est relié par lien public, donc il ne se met pas à jour tout seul).
+
 
 | Réglage | À quoi ça sert |
 |---|---|
