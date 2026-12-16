@@ -1,0 +1,34 @@
+# Vidéos à trouver — n°7 de Manchester United (VIDÉO HD uniquement, ≥ 1080p, jamais de photo)
+
+Clé = nom du fichier à mettre dans `src/<clé>.mp4`. Temps = début du plan sur la voix (`vo/words.json`).
+
+| Temps | Voix | Plan à montrer | Clé | Pistes de source |
+|---|---|---|---|---|
+| 0,00 | « Quelqu'un peut m'expliquer… » | Mount dépité / tête dans les mains en n°7 (image la plus forte) | `mnt` | YouTube Man Utd, Instagram @manchesterunited |
+| 1,28 | « …personne ne survit » | Sánchez de dos, n°7 | `san` | Man Utd officiel |
+| 2,40 | « numéro 7 de Manchester United » | Maillot n°7 de dos à Old Trafford (Ronaldo 2008 ou Mount) | `ro1` | Man Utd « Ronaldo best goals » |
+| 4,46 | « Tout commence en 2009 » | Ronaldo célébration n°7 United 2008-09 | `ro1` | |
+| 5,90 | « Cristiano Ronaldo part au Real » | Présentation de Ronaldo au Bernabéu 2009 | `rmp` | Real Madrid officiel (« Cristiano presentación 2009 ») |
+| 7,80 | « Le maillot va à Michael Owen » | Owen présenté avec le n°7 / Owen en match | `owe` | Man Utd « Owen hat-trick Wolfsburg » |
+| 9,42 | « arrivé libre, 5 buts… » | Owen buts United 2009-12 | `owe` | |
+| 11,78 | « en 3 saisons » | Owen sur le banc | `owe` | |
+| 12,68 | « Ensuite, Antonio Valencia » (dip noir) | Valencia n°7, 2012-13 | `val` | |
+| 14,54 | « un seul but en championnat » | Valencia frappe / ratage | `val` | |
+| 17,04 | « il redemande son ancien numéro 25 » | Valencia avec le n°25 | `val` | |
+| 19,22 | « Puis le gros coup » (flash) | Di María présentation United 2014 | `dim` | Man Utd « Di Maria first interview » |
+| 21,46 | « 59,7 millions… record britannique » | Di María à Old Trafford, n°7 | `dim` | |
+| 24,92 | « 3 buts… il file à Paris » | Di María au PSG | `dpsg` | PSG officiel |
+| 27,74 | « Memphis Depay arrive… » | Depay présentation 2015, n°7 | `dep` | |
+| 30,24 | « 2 buts en Premier League » | Depay raté / dépité | `dep` | |
+| 31,56 | « Direction Lyon » | Depay maillot de l'OL | `dol` | OL officiel |
+| 32,62 | « Mais le pire… Alexis Sánchez » (dip noir) | Sánchez « piano » vidéo de présentation 2018 | `san` | Man Utd (vidéo du piano) |
+| 34,86 | « le plus gros salaire » | Sánchez frustré | `san` | |
+| 36,54 | « 3 buts en Premier League » | Sánchez raté | `san` | |
+| 37,94 | « Edinson Cavani a enfin cassé la malédiction » | Cavani but / célébration n°7 2020-21 | `cav` | |
+| 40,32 | « …rendre le maillot à Ronaldo » | Ronaldo retour 2021, n°7 | `ro2` | Man Utd « Ronaldo is back » |
+| 42,54 | « Ronaldo est revenu… » | Ronaldo célébration Old Trafford 2021 | `ro2` | |
+| 44,10 | « …reparti après une interview » | Extrait interview TalkTV 2022 (vidéo) | `pmi` | |
+| 46,76 | « Et aujourd'hui » (flash) | Mount n°7 2026-27 | `mnt` | |
+| 49,64 | « 55 millions » | Mount présentation 2023 | `mnt` | |
+| 50,86 | « 11 blessures » | Mount sort blessé | `mnt` | |
+| 52,64 | « cadeau ou une punition ? Je vous laisse décider » | Mount gros plan | `mnt` | |
