@@ -14,7 +14,7 @@ SRC = {os.path.splitext(os.path.basename(p))[0]: p for p in glob.glob("src/*.mp4
 # Chaque plan : [début sur la timeline VO (s), clé source, point d'entrée source (s), vitesse, centre x 0-1, zoom, push-in, (centre y 0-1)]
 SHOTS = json.load(open("shots.json", encoding="utf8"))
 words = json.load(open("vo/words.json", encoding="utf8"))
-END = round(words[-1]["e"] + 0.45, 2)
+END = EP.get("end", round(words[-1]["e"] + 0.45, 2))   # "end" dans episode.json = durée imposée
 FONT = "fonts/Poppins-Bold.ttf"
 
 

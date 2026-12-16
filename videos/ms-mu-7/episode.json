@@ -1,7 +1,20 @@
 {
-  "out": "ms-mu-7",
-  "watermark": "Mouss Soccer",
-  "flash": [19.22, 46.76],
-  "dip": [32.62, 12.68],
-  "fix": {"Réal.": "Real", "Angel": "Ángel", "Maria.": "María", "Sanchez,": "Sánchez", "59,7": "59,7"}
+  "out": "pf-mu-7",
+  "watermark": "Planète Football",
+  "flash": [
+    20.94,
+    48.5
+  ],
+  "dip": [
+    14.38,
+    34.34
+  ],
+  "fix": {
+    "Réal.": "Real",
+    "Angel": "Ángel",
+    "Maria.": "María",
+    "Sanchez,": "Sánchez",
+    "maudit?": "maudit"
+  },
+  "end": 60.0
 }

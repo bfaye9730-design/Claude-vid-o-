@@ -6,8 +6,9 @@
 import json, sys
 
 words = json.load(open(sys.argv[1], encoding="utf8"))
-FIX = json.load(open("episode.json", encoding="utf8")).get("fix", {})
-END = round(words[-1]["e"] + 0.45, 2)
+EP = json.load(open("episode.json", encoding="utf8"))
+FIX = EP.get("fix", {})
+END = EP.get("end", round(words[-1]["e"] + 0.45, 2))
 
 
 def ts(t):
