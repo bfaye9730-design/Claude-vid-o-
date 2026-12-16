@@ -32,3 +32,6 @@ Clé = nom du fichier à mettre dans `src/<clé>.mp4`. Temps = début du plan su
 | 49,64 | « 55 millions » | Mount présentation 2023 | `mnt` | |
 | 50,86 | « 11 blessures » | Mount sort blessé | `mnt` | |
 | 52,64 | « cadeau ou une punition ? Je vous laisse décider » | Mount gros plan | `mnt` | |
+
+## Repérage des sources reçues
+- `mnt` (Man Utd « Mount MOTM v Wolves », 1280x720, 123 s) : 52,0-53,5 Mount de dos « MOUNT 7 » ; 54,0-54,8 Mount crie (célébration) ; 56,0-59,0 gros plans visage ; 62,0-64,0 câlins des coéquipiers ; 98,0-99,8 Mount pensif (fin « cadeau ou punition ») ; 100,0-102,5 tête baissée. Ne pas dépasser 103,4 (écran de fin rouge).
