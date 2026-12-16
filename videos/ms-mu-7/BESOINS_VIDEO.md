@@ -35,3 +35,4 @@ Clé = nom du fichier à mettre dans `src/<clé>.mp4`. Temps = début du plan su
 
 ## Repérage des sources reçues
 - `mnt` (Man Utd « Mount MOTM v Wolves », 1280x720, 123 s) : 52,0-53,5 Mount de dos « MOUNT 7 » ; 54,0-54,8 Mount crie (célébration) ; 56,0-59,0 gros plans visage ; 62,0-64,0 câlins des coéquipiers ; 98,0-99,8 Mount pensif (fin « cadeau ou punition ») ; 100,0-102,5 tête baissée. Ne pas dépasser 103,4 (écran de fin rouge).
+- `m1`…`m5` (Man Utd « I Want To Be Available! » Mount interview, 5 morceaux 720p) : m2 13,5-16 Mount de dos « MOUNT 7 » (maillot bleu) ; m2 20,0 « MOUNT 7 » rouge de dos ; m2 30,0 maillot « MOUNT 7 » au vestiaire ; m2 37,5 Mount applaudit ; m2 55-62 Mount entre en jeu avec le coach ; m1 40-56 / m4 50-58 gros plans interview ; m4 20-43 Mount en match à Old Trafford. Éviter m2 40-46 (graphiques).
