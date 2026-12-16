@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>DÉFI PRÉNOM</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.woff2") format("woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 1440px; text-align: center; font-weight: 800; font-size: 62px; line-height: 1.15;
+         color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .xb { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.16" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="41.16" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="41.16" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="41.16" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="41.16" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="41.16" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+         const W = [{"w": "Si", "s": 0.15, "e": 0.41}, {"w": "je", "s": 0.41, "e": 0.53}, {"w": "devine", "s": 0.53, "e": 0.75}, {"w": "la", "s": 0.75, "e": 0.89}, {"w": "première", "s": 0.89, "e": 1.15}, {"w": "lettre", "s": 1.15, "e": 1.45}, {"w": "de", "s": 1.45, "e": 1.57}, {"w": "ton", "s": 1.57, "e": 1.69}, {"w": "prénom,", "s": 1.69, "e": 1.99}, {"w": "t'es", "s": 2.15, "e": 2.35}, {"w": "éliminé.", "s": 2.35, "e": 2.95}, {"w": "Écris", "s": 3.03, "e": 3.29}, {"w": "ta", "s": 3.29, "e": 3.43}, {"w": "lettre", "s": 3.43, "e": 3.63}, {"w": "en", "s": 3.63, "e": 3.71}, {"w": "commentaire.", "s": 3.71, "e": 4.23}, {"w": "Lettre", "s": 4.47, "e": 4.71}, {"w": "R,", "s": 4.71, "e": 5.07}, {"w": "lettre", "s": 5.35, "e": 5.65}, {"w": "I,", "s": 5.65, "e": 5.87}, {"w": "lettre", "s": 6.13, "e": 6.41}, {"w": "K.", "s": 6.41, "e": 6.69}, {"w": "Ha", "s": 7.23, "e": 7.23}, {"w": "ha", "s": 7.23, "e": 7.39}, {"w": "ha!", "s": 7.39, "e": 7.77}, {"w": "Ok,", "s": 7.77, "e": 8.07}, {"w": "on", "s": 8.31, "e": 8.41}, {"w": "continue.", "s": 8.41, "e": 8.77}, {"w": "Pas", "s": 8.99, "e": 9.05}, {"w": "abonné ?", "s": 9.05, "e": 9.41}, {"w": "éliminé !", "s": 9.65, "e": 10.03}, {"w": "mais", "s": 10.23, "e": 10.33}, {"w": "je", "s": 10.33, "e": 10.43}, {"w": "suis", "s": 10.43, "e": 10.51}, {"w": "gentil :", "s": 10.51, "e": 10.83}, {"w": "Une", "s": 11.01, "e": 11.13}, {"w": "vie", "s": 11.13, "e": 11.39}, {"w": "et", "s": 11.39, "e": 11.55}, {"w": "trois", "s": 11.55, "e": 11.83}, {"w": "secondes", "s": 11.83, "e": 12.23}, {"w": "pour", "s": 12.23, "e": 12.37}, {"w": "t'abonner.", "s": 12.37, "e": 12.73}, {"w": "Un,", "s": 12.93, "e": 13.13}, {"w": "deux,", "s": 13.31, "e": 13.67}, {"w": "trois.", "s": 13.93, "e": 14.27}, {"w": "Merci!", "s": 14.53, "e": 15.37}, {"w": "Lettre", "s": 15.37, "e": 15.67}, {"w": "D,", "s": 15.67, "e": 15.87}, {"w": "lettre", "s": 16.11, "e": 16.37}, {"w": "G,", "s": 16.37, "e": 16.61}, {"w": "lettre", "s": 16.85, "e": 17.09}, {"w": "H.", "s": 17.09, "e": 17.47}, {"w": "Ha", "s": 17.87, "e": 17.95}, {"w": "ha", "s": 17.95, "e": 18.13}, {"w": "ha!", "s": 18.13, "e": 18.57}, {"w": "Ok,", "s": 18.57, "e": 18.85}, {"w": "on", "s": 19.05, "e": 19.15}, {"w": "continue.", "s": 19.15, "e": 19.49}, {"w": "Reste", "s": 19.73, "e": 19.83}, {"w": "appuyé", "s": 19.83, "e": 20.17}, {"w": "sur", "s": 20.17, "e": 20.35}, {"w": "le", "s": 20.35, "e": 20.45}, {"w": "bouton", "s": 20.45, "e": 20.69}, {"w": "commentaire", "s": 20.69, "e": 21.23}, {"w": "et", "s": 21.23, "e": 21.39}, {"w": "choisis", "s": 21.39, "e": 21.81}, {"w": "un", "s": 21.81, "e": 21.91}, {"w": "emoji.", "s": 21.91, "e": 22.19}, {"w": "Si", "s": 22.41, "e": 22.51}, {"w": "t'as", "s": 22.51, "e": 22.65}, {"w": "pris", "s": 22.65, "e": 22.77}, {"w": "celui-là,", "s": 22.77, "e": 23.19}, {"w": "éliminé.", "s": 23.47, "e": 23.83}, {"w": "Lettre", "s": 24.01, "e": 24.23}, {"w": "B,", "s": 24.23, "e": 24.47}, {"w": "lettre", "s": 24.71, "e": 24.99}, {"w": "O,", "s": 24.99, "e": 25.23}, {"w": "lettre", "s": 25.47, "e": 25.73}, {"w": "Y.", "s": 25.73, "e": 25.97}, {"w": "Ha", "s": 26.37, "e": 26.65}, {"w": "ha", "s": 26.65, "e": 26.97}, {"w": "ha!", "s": 26.97, "e": 27.23}, {"w": "Ok,", "s": 27.23, "e": 27.57}, {"w": "on", "s": 27.75, "e": 27.87}, {"w": "continue.", "s": 27.87, "e": 28.27}, {"w": "Appuie", "s": 28.27, "e": 28.99}, {"w": "sur", "s": 28.99, "e": 29.09}, {"w": "Partager,", "s": 29.09, "e": 29.57}, {"w": "fais", "s": 29.79, "e": 29.91}, {"w": "défiler,", "s": 29.91, "e": 30.31}, {"w": "puis", "s": 30.49, "e": 30.57}, {"w": "touche", "s": 30.57, "e": 30.89}, {"w": "plus.", "s": 30.89, "e": 31.11}, {"w": "Si", "s": 31.45, "e": 31.49}, {"w": "ta", "s": 31.49, "e": 31.61}, {"w": "troisième", "s": 31.61, "e": 31.89}, {"w": "appli,", "s": 31.89, "e": 32.15}, {"w": "c'est", "s": 32.39, "e": 32.55}, {"w": "Notes,", "s": 32.55, "e": 32.75}, {"w": "éliminé.", "s": 33.09, "e": 33.55}, {"w": "Toujours", "s": 33.63, "e": 33.89}, {"w": "dans", "s": 33.89, "e": 34.01}, {"w": "le", "s": 34.01, "e": 34.11}, {"w": "jeu ?", "s": 34.11, "e": 34.25}, {"w": "bravo,", "s": 34.47, "e": 34.91}, {"w": "t'as", "s": 35.05, "e": 35.17}, {"w": "gagné !", "s": 35.17, "e": 35.55}, {"w": "Envoie", "s": 35.61, "e": 35.93}, {"w": "cette", "s": 35.93, "e": 36.01}, {"w": "vidéo", "s": 36.01, "e": 36.31}, {"w": "à", "s": 36.31, "e": 36.45}, {"w": "un", "s": 36.45, "e": 36.55}, {"w": "pote", "s": 36.55, "e": 36.81}, {"w": "dont", "s": 36.81, "e": 36.99}, {"w": "le", "s": 36.99, "e": 37.11}, {"w": "prénom", "s": 37.11, "e": 37.37}, {"w": "commence", "s": 37.37, "e": 37.63}, {"w": "par", "s": 37.63, "e": 37.87}, {"w": "K.", "s": 37.87, "e": 38.09}, {"w": "Et", "s": 38.27, "e": 38.31}, {"w": "abonne-toi", "s": 38.31, "e": 38.73}, {"w": "pour", "s": 38.73, "e": 38.93}, {"w": "la", "s": 38.93, "e": 39.03}, {"w": "partie", "s": 39.03, "e": 39.23}, {"w": "2 !", "s": 39.23, "e": 39.51}, {"w": "Et", "s": 39.67, "e": 39.73}, {"w": "maintenant...", "s": 39.73, "e": 40.33}];
+       // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+       const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+       function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+       return { W, cue, DUR: 41.16 };
+     })();
+     window.__hf = window.__hf || {};
+     window.__hf.buildReady = window.__hf.buildReady || {};
+     window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+     const tl = gsap.timeline({ paused: true });
+     tl.set({}, {}, window.EP.DUR);
+     window.__timelines = window.__timelines || {};
+     window.__timelines["main"] = tl;
+   </script>
+   <script type="module" src="assets/ep.js"></script>
+ </body>
+</html>
