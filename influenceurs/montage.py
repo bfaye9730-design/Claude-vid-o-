@@ -83,6 +83,7 @@ for i, w in enumerate(words[:-1]):
 assert len(f_starts) == 5, f_starts
 
 t_pour = find("pour")
+t_moins = find("moins")
 t_abonnes = find("abonnés")
 t_vues = find("vues")
 t_minute = find("minute")
@@ -164,6 +165,54 @@ def card(w, h, color, radius=40):
     return im
 
 # ---------------------------------------------------------------- éléments pré-rendus
+PRIX = {"foot": ("10 500 FCFA", None), "repost": ("7 000 FCFA", "20 000"),
+        "fruits": ("9 000 FCFA", "35 000"), "niche": (None, None), "géographique": (None, None)}
+
+def price_badge(prix, barre, size=40):
+    t = text_img(prix, size, (17, 17, 17), 0)
+    pad = 22
+    old = text_img(barre + " FCFA", int(size * 0.6), (255, 255, 255), 0) if barre else None
+    w = t.width + 2 * pad
+    h = t.height + 2 * 14 + (old.height + 6 if old else 0)
+    b = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(b).rounded_rectangle((0, 0, w - 1, h - 1), 20, fill=YELLOW)
+    y = 14
+    if old:
+        b2 = Image.new("RGBA", old.size, (0, 0, 0, 0))
+        b2.alpha_composite(text_img(barre + " FCFA", int(size * 0.6), (90, 90, 90), 0))
+        b.alpha_composite(b2, ((w - old.width) // 2, y))
+        dd = ImageDraw.Draw(b)
+        dd.line(((w - old.width) // 2, y + old.height // 2 + 2, (w + old.width) // 2, y + old.height // 2 + 2),
+                fill=(220, 20, 60), width=4)
+        y += old.height + 6
+    b.alpha_composite(t, (pad, y))
+    return b.rotate(-4, expand=True, resample=Image.BICUBIC)
+
+LOGO = Image.open(os.path.join(A, "logo-digital-empire.png")).convert("RGBA")
+def logo(size):
+    im = LOGO.resize((size, size), Image.LANCZOS)
+    m = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, size - 1, size - 1), size // 6, fill=255)
+    im.putalpha(m)
+    return im
+LOGO_S, LOGO_L = logo(140), logo(240)
+
+def proof_card():
+    sc = Image.open(os.path.join(A, "preuve-recompenses.png")).convert("RGBA")
+    sc = sc.crop((0, 240, sc.width, 1010))
+    sc = sc.resize((680, int(680 * sc.height / sc.width)), Image.LANCZOS)
+    m = Image.new("L", sc.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, sc.width - 1, sc.height - 1), 28, fill=255)
+    sc.putalpha(m)
+    c = card(900, sc.height + 210, (17, 24, 39))
+    d = ImageDraw.Draw(c)
+    d.text((70, 52), "EXEMPLE RÉEL", font=font(F_BLACK, 54), fill=YELLOW)
+    c.alpha_composite(emoji("💰", 62), (500, 46))
+    c.alpha_composite(sc, (130, 130))
+    d.text((70, 150 + sc.height), "Résultats non garantis", font=font(F_BOLD, 32), fill=(200, 200, 200))
+    return c
+PROOF = proof_card()
+
 def formation_card(k):
     key, em, name, sub, col = FORMATIONS[k]
     c = card(900, 330, col)
@@ -173,12 +222,16 @@ def formation_card(k):
     size = 66 if len(name) < 13 else 54
     d.text((240, 104), name, font=font(F_BLACK, size), fill=(255, 255, 255))
     d.multiline_text((240, 200), sub, font=font(F_BOLD, 38), fill=(255, 255, 255, 235), spacing=8)
+    prix, barre = PRIX[key]
+    if prix:
+        b = price_badge(prix, barre)
+        c.alpha_composite(b, (c.width - b.width - 10, 0))
     return c
 
 FCARDS = [formation_card(k) for k in range(5)]
 
-def list_card(title, items, col):
-    c = card(900, 150 + 110 * len(items), col)
+def list_card(title, items, col, extra=0):
+    c = card(900, 150 + 110 * len(items) + extra, col)
     d = ImageDraw.Draw(c)
     d.text((70, 60), title, font=font(F_BLACK, 54), fill=YELLOW)
     rows = []
@@ -190,19 +243,31 @@ def list_card(title, items, col):
     return c, rows
 
 CHECK = list_card("COMMENT ÊTRE PAYÉ ?", [("✅", "10 000 abonnés"), ("✅", "100 000 vues / 30 jours"),
-                                         ("✅", "Vidéos de +1 minute")], (17, 24, 39))
+                                         ("✅", "Vidéos de +1 minute"), ("📍", "Dispo dans 8 pays*")],
+                  (17, 24, 39), extra=80)
+CHECK[0].alpha_composite(text_img("*États-Unis, Royaume-Uni, France, Allemagne, Brésil,", 27, (210, 210, 210), 0),
+                         (70, CHECK[0].height - 95))
+CHECK[0].alpha_composite(text_img("Japon, Corée du Sud, Mexique (vérifie dans TikTok Studio)", 27, (210, 210, 210), 0),
+                         (70, CHECK[0].height - 60))
 REVENUS = list_card("+ DE REVENUS", [("🎁", "Cadeaux en live"), ("🛍️", "Affiliation TikTok Shop"),
                                     ("🤝", "Partenariats marques")], (17, 24, 39))
-CHECK_T = [t_abonnes, t_vues, t_minute]
+CHECK_T = [t_abonnes, t_vues, t_minute, t_minute + 0.6]
 REV_T = [t_cadeaux, t_affil, t_parten]
 
 def pill(em, txt, col):
-    c = card(820, 120, col, radius=60)
+    c = card(900, 120, col, radius=60)
     c.alpha_composite(emoji(em, 76), (60, 42))
     ImageDraw.Draw(c).text((160, 52), txt, font=font(F_BLACK, 50), fill=(255, 255, 255))
     return c
 
-PILLS = [pill(f[1], f[2], f[4]) for f in FORMATIONS]
+PILLS = []
+for f in FORMATIONS:
+    c = pill(f[1], f[2], f[4])
+    prix = PRIX[f[0]][0]
+    if prix:
+        tp = text_img(prix, 34, YELLOW, 0)
+        c.alpha_composite(tp, (c.width - tp.width - 55, (c.height - tp.height) // 2))
+    PILLS.append(c)
 HOOK1 = text_img("GAGNE DE L'ARGENT", 92, YELLOW, 10)
 HOOK2 = text_img("AVEC TIKTOK", 110, (255, 255, 255), 10)
 SECRET1 = text_img("LE VRAI SECRET :", 70, (255, 255, 255), 9)
@@ -308,6 +373,10 @@ def frame(i):
     # barre de progression
     d.rectangle((0, 0, int(W * t / TOTAL), 12), fill=(254, 44, 85))
     bg.alpha_composite(AI_LABEL, (W - 450, 70))
+    if t < t_choisis:
+        bg.alpha_composite(LOGO_S, (40, 40))
+    else:
+        paste_center(bg, LOGO_L, W / 2, 255, ease_out_back((t - t_choisis) / 0.4))
 
     # accroche
     if t < t_pour:
@@ -332,7 +401,8 @@ def frame(i):
                     c.alpha_composite(rr, (70, 150 + 110 * j + (100 - rr.height) // 2))
         paste_center(bg, c, x, cy)
 
-    slide(CHECK[0], t_pour, t_ensuite, 1040, CHECK[1], CHECK_T)
+    slide(PROOF, t_pour, t_moins + 0.1, 1080)
+    slide(CHECK[0], t_moins, t_ensuite, 1030, CHECK[1], CHECK_T)
     slide(REVENUS[0], t_ensuite, t_secret, 1040, REVENUS[1], REV_T)
 
     if t_secret <= t < t_cest:
