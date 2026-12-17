@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>LA VILLE DES ABONNÉS</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.woff2") format("woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 1440px; text-align: center; font-weight: 800; font-size: 62px; line-height: 1.15;
+         color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .xb { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.62" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.62" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.62" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.62" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.62" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.62" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+         const W = [{"w": "Dans", "s": 0.15, "e": 0.37}, {"w": "cette", "s": 0.37, "e": 0.57}, {"w": "ville,", "s": 0.57, "e": 0.81}, {"w": "chaque", "s": 1.03, "e": 1.23}, {"w": "habitant", "s": 1.23, "e": 1.61}, {"w": "est", "s": 1.61, "e": 1.77}, {"w": "un", "s": 1.77, "e": 1.85}, {"w": "abonné.", "s": 1.85, "e": 2.23}, {"w": "Quelqu'un", "s": 2.31, "e": 2.61}, {"w": "s'abonne?", "s": 2.61, "e": 3.23}, {"w": "Boum!", "s": 3.23, "e": 3.61}, {"w": "Une", "s": 3.61, "e": 3.71}, {"w": "maison", "s": 3.71, "e": 3.93}, {"w": "sort", "s": 3.93, "e": 4.23}, {"w": "de", "s": 4.23, "e": 4.39}, {"w": "terre", "s": 4.39, "e": 4.57}, {"w": "avec", "s": 4.57, "e": 4.75}, {"w": "son", "s": 4.75, "e": 4.93}, {"w": "prénom.", "s": 4.93, "e": 5.21}, {"w": "Quelqu'un", "s": 5.33, "e": 5.65}, {"w": "se", "s": 5.65, "e": 5.75}, {"w": "désabonne?", "s": 5.75, "e": 6.39}, {"w": "Il", "s": 6.39, "e": 6.49}, {"w": "disparaît", "s": 6.49, "e": 7.07}, {"w": "au", "s": 7.07, "e": 7.21}, {"w": "milieu", "s": 7.21, "e": 7.45}, {"w": "d'une", "s": 7.45, "e": 7.67}, {"w": "phrase.", "s": 7.67, "e": 7.95}, {"w": "Ce", "s": 8.21, "e": 8.31}, {"w": "matin,", "s": 8.31, "e": 8.53}, {"w": "la", "s": 8.79, "e": 8.87}, {"w": "boulangère", "s": 8.87, "e": 9.23}, {"w": "m'a", "s": 9.23, "e": 9.41}, {"w": "dit,", "s": 9.41, "e": 9.55}, {"w": "ça", "s": 9.71, "e": 9.81}, {"w": "fera", "s": 9.81, "e": 9.99}, {"w": "deux", "s": 9.99, "e": 10.27}, {"w": "euros", "s": 10.27, "e": 10.71}, {"w": "cinq—", "s": 10.71, "e": 10.71}, {"w": "Pouf!", "s": 11.03, "e": 11.53}, {"w": "J'ai", "s": 11.53, "e": 11.65}, {"w": "gardé", "s": 11.65, "e": 11.97}, {"w": "la", "s": 11.97, "e": 12.07}, {"w": "baguette.", "s": 12.07, "e": 12.41}, {"w": "Moi,", "s": 12.89, "e": 13.09}, {"w": "c'est", "s": 13.31, "e": 13.41}, {"w": "Tom,", "s": 13.41, "e": 13.65}, {"w": "habitant", "s": 13.87, "e": 14.19}, {"w": "numéro", "s": 14.19, "e": 14.39}, {"w": "7.", "s": 14.39, "e": 14.77}, {"w": "Chaque", "s": 15.03, "e": 15.21}, {"w": "matin,", "s": 15.21, "e": 15.43}, {"w": "le", "s": 15.73, "e": 15.81}, {"w": "maire", "s": 15.81, "e": 16.03}, {"w": "compte", "s": 16.03, "e": 16.23}, {"w": "sa", "s": 16.23, "e": 16.47}, {"w": "ville.", "s": 16.47, "e": 16.65}, {"w": "1 205.", "s": 16.89, "e": 17.89}, {"w": "Aujourd'hui,", "s": 17.95, "e": 18.41}, {"w": "il", "s": 18.53, "e": 18.63}, {"w": "a", "s": 18.63, "e": 18.71}, {"w": "glissé", "s": 18.71, "e": 19.05}, {"w": "dans", "s": 19.05, "e": 19.19}, {"w": "la", "s": 19.19, "e": 19.29}, {"w": "fontaine.", "s": 19.29, "e": 19.67}, {"w": "Et", "s": 19.81, "e": 19.93}, {"w": "trois", "s": 19.93, "e": 20.17}, {"w": "maisons", "s": 20.17, "e": 20.55}, {"w": "ont", "s": 20.55, "e": 20.73}, {"w": "poussé", "s": 20.73, "e": 21.07}, {"w": "d'un", "s": 21.07, "e": 21.23}, {"w": "coup.", "s": 21.23, "e": 21.39}, {"w": "Mais", "s": 21.83, "e": 21.95}, {"w": "le", "s": 21.95, "e": 22.05}, {"w": "maire", "s": 22.05, "e": 22.25}, {"w": "voulait", "s": 22.25, "e": 22.49}, {"w": "2 000", "s": 22.49, "e": 22.91}, {"w": "habitants.", "s": 22.91, "e": 23.33}, {"w": "Alors", "s": 23.39, "e": 23.57}, {"w": "il", "s": 23.57, "e": 23.73}, {"w": "a", "s": 23.73, "e": 23.81}, {"w": "fait", "s": 23.81, "e": 23.95}, {"w": "un", "s": 23.95, "e": 24.05}, {"w": "grand", "s": 24.05, "e": 24.33}, {"w": "discours.", "s": 24.33, "e": 24.65}, {"w": "Les", "s": 24.97, "e": 25.05}, {"w": "40", "s": 25.05, "e": 25.39}, {"w": "raisons", "s": 25.39, "e": 25.83}, {"w": "d'aimer", "s": 25.83, "e": 26.15}, {"w": "votre", "s": 26.15, "e": 26.37}, {"w": "maire.", "s": 26.37, "e": 26.77}, {"w": "Raison", "s": 26.89, "e": 27.21}, {"w": "numéro", "s": 27.21, "e": 27.39}, {"w": "2.", "s": 27.39, "e": 27.77}, {"w": "Pouf!", "s": 27.97, "e": 28.45}, {"w": "Raison", "s": 28.45, "e": 28.71}, {"w": "numéro", "s": 28.71, "e": 28.89}, {"w": "5.", "s": 28.89, "e": 29.39}, {"w": "Des", "s": 29.55, "e": 29.69}, {"w": "rues", "s": 29.69, "e": 29.93}, {"w": "entières.", "s": 29.93, "e": 30.45}, {"w": "900.", "s": 30.75, "e": 31.07}, {"w": "400.", "s": 31.31, "e": 31.57}, {"w": "60.", "s": 32.11, "e": 32.51}, {"w": "Mon", "s": 33.31, "e": 33.43}, {"w": "meilleur", "s": 33.43, "e": 33.63}, {"w": "ami,", "s": 33.63, "e": 33.85}, {"w": "Sami,", "s": 33.95, "e": 34.11}, {"w": "m'a", "s": 34.23, "e": 34.33}, {"w": "dit,", "s": 34.33, "e": 34.51}, {"w": "Tom,", "s": 34.67, "e": 34.85}, {"w": "je", "s": 35.07, "e": 35.19}, {"w": "crois", "s": 35.19, "e": 35.41}, {"w": "que", "s": 35.41, "e": 35.59}, {"w": "je...", "s": 35.59, "e": 35.95}, {"w": "Pouf!", "s": 35.95, "e": 36.41}, {"w": "Il", "s": 36.41, "e": 36.47}, {"w": "ne", "s": 36.47, "e": 36.61}, {"w": "restait", "s": 36.61, "e": 36.89}, {"w": "que", "s": 36.89, "e": 37.05}, {"w": "deux", "s": 37.05, "e": 37.37}, {"w": "habitants.", "s": 37.37, "e": 37.79}, {"w": "Le", "s": 37.91, "e": 38.03}, {"w": "maire", "s": 38.03, "e": 38.35}, {"w": "et", "s": 38.35, "e": 38.59}, {"w": "moi.", "s": 38.59, "e": 38.77}, {"w": "Alors", "s": 39.17, "e": 39.33}, {"w": "j'ai", "s": 39.33, "e": 39.53}, {"w": "dit,", "s": 39.53, "e": 39.67}, {"w": "pardon", "s": 39.93, "e": 40.07}, {"w": "d'avance,", "s": 40.07, "e": 40.47}, {"w": "Monsieur", "s": 40.59, "e": 40.77}, {"w": "le", "s": 40.77, "e": 40.93}, {"w": "maire.", "s": 40.93, "e": 41.13}, {"w": "Et", "s": 41.21, "e": 41.31}, {"w": "je", "s": 41.31, "e": 41.41}, {"w": "l'ai", "s": 41.41, "e": 41.53}, {"w": "poussé", "s": 41.53, "e": 41.81}, {"w": "dans", "s": 41.81, "e": 41.93}, {"w": "la", "s": 41.93, "e": 42.05}, {"w": "fontaine.", "s": 42.05, "e": 42.37}, {"w": "Boum!", "s": 42.65, "e": 43.13}, {"w": "Tout", "s": 43.13, "e": 43.23}, {"w": "un", "s": 43.23, "e": 43.47}, {"w": "quartier", "s": 43.47, "e": 43.77}, {"w": "est", "s": 43.77, "e": 43.87}, {"w": "revenu.", "s": 43.87, "e": 44.19}, {"w": "Sami", "s": 44.33, "e": 44.57}, {"w": "a", "s": 44.57, "e": 44.75}, {"w": "enfin", "s": 44.75, "e": 44.97}, {"w": "fini.", "s": 44.97, "e": 45.29}, {"w": "…vais", "s": 45.49, "e": 45.69}, {"w": "éternuer!", "s": 45.69, "e": 46.39}, {"w": "Atchoum!", "s": 46.39, "e": 47.15}, {"w": "Le", "s": 47.15, "e": 47.29}, {"w": "maire", "s": 47.29, "e": 47.57}, {"w": "trempé :", "s": 47.57, "e": 48.03}, {"w": "Pourquoi", "s": 48.17, "e": 48.41}, {"w": "ils", "s": 48.41, "e": 48.63}, {"w": "reviennent?", "s": 48.63, "e": 49.27}, {"w": "Parce", "s": 49.27, "e": 49.43}, {"w": "que", "s": 49.43, "e": 49.61}, {"w": "personne", "s": 49.61, "e": 49.95}, {"w": "ne", "s": 49.95, "e": 50.21}, {"w": "s'abonne", "s": 50.21, "e": 50.51}, {"w": "pour", "s": 50.51, "e": 50.69}, {"w": "vos", "s": 50.69, "e": 50.81}, {"w": "discours.", "s": 50.81, "e": 51.09}, {"w": "Ils", "s": 52.21, "e": 52.47}, {"w": "s'abonnent", "s": 52.47, "e": 52.85}, {"w": "pour", "s": 52.85, "e": 53.03}, {"w": "vous", "s": 53.03, "e": 53.17}, {"w": "voir", "s": 53.17, "e": 53.39}, {"w": "tomber.", "s": 53.39, "e": 53.79}, {"w": "Ce", "s": 53.97, "e": 54.07}, {"w": "soir,", "s": 54.07, "e": 54.37}, {"w": "1 240.", "s": 54.65, "e": 55.71}, {"w": "Et", "s": 55.73, "e": 55.83}, {"w": "dans", "s": 55.83, "e": 55.95}, {"w": "son", "s": 55.95, "e": 56.07}, {"w": "agenda,", "s": 56.07, "e": 56.33}, {"w": "le", "s": 56.67, "e": 56.79}, {"w": "maire", "s": 56.79, "e": 56.97}, {"w": "a", "s": 56.97, "e": 57.07}, {"w": "écrit,", "s": 57.07, "e": 57.31}, {"w": "« Fontaine,", "s": 57.61, "e": 58.05}, {"w": "8", "s": 58.05, "e": 58.47}, {"w": "h. »", "s": 58.47, "e": 58.67}];
+       // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+       const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+       function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+       return { W, cue, DUR: 59.62 };
+     })();
+     window.__hf = window.__hf || {};
+     window.__hf.buildReady = window.__hf.buildReady || {};
+     window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+     const tl = gsap.timeline({ paused: true });
+     tl.set({}, {}, window.EP.DUR);
+     window.__timelines = window.__timelines || {};
+     window.__timelines["main"] = tl;
+   </script>
+   <script type="module" src="assets/ep.js"></script>
+ </body>
+</html>
