@@ -1,0 +1,107 @@
+[
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 0.683
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 2.67
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 4.0
+ },
+ {
+  "what": "tag KOUNDÉ",
+  "sfx": "pop",
+  "at": 6.715
+ },
+ {
+  "what": "tag FERMÍN",
+  "sfx": "pop",
+  "at": 12.664
+ },
+ {
+  "what": "tag RODRI",
+  "sfx": "pop",
+  "at": 15.857
+ },
+ {
+  "what": "tag RODRI",
+  "sfx": "pop",
+  "at": 21.377
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 26.667
+ },
+ {
+  "what": "tag RODRI",
+  "sfx": "pop",
+  "at": 31.225
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 34.254
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 36.133
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 37.135
+ },
+ {
+  "what": "tag GORDON",
+  "sfx": "pop",
+  "at": 41.922
+ },
+ {
+  "what": "tag REMIRO",
+  "sfx": "pop",
+  "at": 44.049
+ },
+ {
+  "what": "tag RAPHINHA",
+  "sfx": "pop",
+  "at": 46.887
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 50.239
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 56.863
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 59.117
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 59.333
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 59.983
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 60.023
+ }
+]

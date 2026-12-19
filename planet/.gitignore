@@ -1,0 +1,12 @@
+# sources and heavy intermediates (not redistributed)
+episodes/*/src/
+episodes/*/i_*.mkv
+episodes/*/render.mp4
+episodes/*/render_video.mp4
+episodes/*/preview_*.png
+episodes/*/voice_raw.mp3
+episodes/*/an/
+episodes/*/track_debug_*.jpg
+episodes/*/*.log
+assets/players/orig/
+__pycache__/

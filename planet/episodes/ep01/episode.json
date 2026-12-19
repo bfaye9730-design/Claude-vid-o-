@@ -1,0 +1,667 @@
+{
+ "source": "src/source.mp4",
+ "interp": [
+  {
+   "file": "i_A0.mkv",
+   "start": 0.0
+  },
+  {
+   "file": "i_A1.mkv",
+   "start": 2.0
+  },
+  {
+   "file": "i_A2.mkv",
+   "start": 4.0
+  },
+  {
+   "file": "i_A3.mkv",
+   "start": 6.0
+  },
+  {
+   "file": "i_A4.mkv",
+   "start": 8.0
+  },
+  {
+   "file": "i_A5.mkv",
+   "start": 10.0
+  },
+  {
+   "file": "i_C0.mkv",
+   "start": 14.3
+  }
+ ],
+ "tracks": "tracks.json",
+ "handle": "@PLANETFOOTBALL",
+ "voice": "voice.wav",
+ "words_file": "words.json",
+ "final_name": "PLANETFOOTBALL_ep01_raphinha_real_sociedad.mp4",
+ "mask_rects": [
+  [
+   90,
+   45,
+   305,
+   170
+  ],
+  [
+   1610,
+   50,
+   1830,
+   118
+  ],
+  [
+   1570,
+   993,
+   1860,
+   1042
+  ]
+ ],
+ "mask_moving": [
+  {
+   "x0": 221,
+   "vx": 78.6,
+   "y": 882,
+   "w": 252,
+   "h": 36
+  }
+ ],
+ "tag_max": 1.3,
+ "edl": [
+  {
+   "from": 10.1,
+   "to": 11.3,
+   "speed": 0.4
+  },
+  {
+   "freeze": 1.0
+  },
+  {
+   "from": 0.0,
+   "to": 1.4,
+   "speed": 0.6
+  },
+  {
+   "freeze": 1.0
+  },
+  {
+   "from": 1.4,
+   "to": 2.6,
+   "speed": 0.6
+  },
+  {
+   "from": 2.6,
+   "to": 4.2,
+   "speed": 0.8
+  },
+  {
+   "from": 4.2,
+   "to": 5.0,
+   "speed": 0.6
+  },
+  {
+   "freeze": 1.3
+  },
+  {
+   "from": 5.0,
+   "to": 6.6,
+   "speed": 0.6
+  },
+  {
+   "freeze": 2.3
+  },
+  {
+   "from": 6.6,
+   "to": 8.2,
+   "speed": 0.5
+  },
+  {
+   "from": 8.2,
+   "to": 9.3,
+   "speed": 0.4
+  },
+  {
+   "freeze": 1.3
+  },
+  {
+   "from": 9.3,
+   "to": 9.42,
+   "speed": 0.25
+  },
+  {
+   "from": 8.8,
+   "to": 9.3,
+   "speed": 0.25
+  },
+  {
+   "freeze": 1.6
+  },
+  {
+   "from": 9.3,
+   "to": 9.42,
+   "speed": 0.2
+  },
+  {
+   "freeze": 3.0
+  },
+  {
+   "from": 9.42,
+   "to": 10.1,
+   "speed": 0.3
+  },
+  {
+   "from": 9.2,
+   "to": 10.1,
+   "speed": 0.3
+  },
+  {
+   "from": 10.1,
+   "to": 10.3,
+   "speed": 0.25
+  },
+  {
+   "freeze": 1.5
+  },
+  {
+   "from": 10.3,
+   "to": 10.36,
+   "speed": 0.2
+  },
+  {
+   "freeze": 1.8
+  },
+  {
+   "from": 10.36,
+   "to": 10.46,
+   "speed": 0.15
+  },
+  {
+   "freeze": 2.2
+  },
+  {
+   "from": 10.46,
+   "to": 10.5,
+   "speed": 0.15
+  },
+  {
+   "freeze": 1.95
+  },
+  {
+   "from": 10.5,
+   "to": 10.66,
+   "speed": 0.2
+  },
+  {
+   "freeze": 1.2
+  },
+  {
+   "from": 10.66,
+   "to": 11.0,
+   "speed": 0.2
+  },
+  {
+   "freeze": 1.9
+  },
+  {
+   "from": 11.0,
+   "to": 11.1,
+   "speed": 0.2
+  },
+  {
+   "freeze": 1.2
+  },
+  {
+   "from": 11.1,
+   "to": 11.6,
+   "speed": 0.25
+  },
+  {
+   "from": 11.6,
+   "to": 12.2,
+   "speed": 0.5
+  },
+  {
+   "from": 14.4,
+   "to": 15.1,
+   "speed": 0.5
+  },
+  {
+   "freeze": 0.467
+  }
+ ],
+ "camera": [
+  {
+   "t": 0.0,
+   "follow": "raphinha",
+   "w": 640,
+   "band": 1300,
+   "dx": -70,
+   "body": 0.6
+  },
+  {
+   "t": 3.98,
+   "follow": "raphinha",
+   "w": 640,
+   "band": 1300,
+   "dx": -70,
+   "body": 0.6
+  },
+  {
+   "t": 4.0,
+   "follow": "kounde",
+   "w": 540,
+   "band": 1300,
+   "body": 0.6,
+   "cut": true
+  },
+  {
+   "t": 7.933,
+   "follow": "kounde",
+   "w": 620,
+   "band": 1300,
+   "body": 0.6
+  },
+  {
+   "t": 9.733,
+   "x": 1150,
+   "y": 320,
+   "w": 720,
+   "band": 1300
+  },
+  {
+   "t": 11.333,
+   "follow": "fermin",
+   "w": 640,
+   "band": 1300,
+   "dy": -40,
+   "body": 0.6
+  },
+  {
+   "t": 14.467,
+   "x": 1150,
+   "y": 330,
+   "w": 720,
+   "band": 1300
+  },
+  {
+   "t": 18.933,
+   "x": 1090,
+   "y": 340,
+   "w": 700,
+   "band": 1300
+  },
+  {
+   "t": 19.733,
+   "follow": "rodri",
+   "w": 640,
+   "band": 1300,
+   "dx": 120,
+   "dy": -30,
+   "body": 0.6
+  },
+  {
+   "t": 22.133,
+   "follow": "rodri",
+   "w": 560,
+   "band": 1300,
+   "body": 0.6
+  },
+  {
+   "t": 26.643,
+   "follow": "rodri",
+   "w": 560,
+   "band": 1300,
+   "body": 0.6
+  },
+  {
+   "t": 26.667,
+   "follow": "rodri",
+   "w": 430,
+   "band": 1300,
+   "body": 0.7,
+   "dx": -50,
+   "cut": true
+  },
+  {
+   "t": 33.867,
+   "follow": "rodri",
+   "w": 460,
+   "band": 1300,
+   "body": 0.7,
+   "dx": -70
+  },
+  {
+   "t": 35.267,
+   "x": 975,
+   "y": 400,
+   "w": 600,
+   "band": 1300
+  },
+  {
+   "t": 36.113,
+   "x": 975,
+   "y": 400,
+   "w": 600,
+   "band": 1300
+  },
+  {
+   "t": 36.133,
+   "follow": "raphinha",
+   "w": 580,
+   "band": 1300,
+   "body": 0.6,
+   "cut": true
+  },
+  {
+   "t": 39.133,
+   "follow": "raphinha",
+   "w": 540,
+   "band": 1300,
+   "body": 0.6,
+   "dx": -40
+  },
+  {
+   "t": 43.533,
+   "follow": "raphinha",
+   "w": 540,
+   "band": 1300,
+   "body": 0.6,
+   "dx": -70
+  },
+  {
+   "t": 55.917,
+   "follow": "raphinha",
+   "w": 600,
+   "band": 1300,
+   "body": 0.6,
+   "dx": -90
+  },
+  {
+   "t": 57.917,
+   "follow": "raphinha",
+   "w": 700,
+   "band": 1300,
+   "body": 0.6,
+   "dx": -130
+  },
+  {
+   "t": 59.117,
+   "x": 560,
+   "y": 620,
+   "w": 780,
+   "band": 1500,
+   "cut": true
+  },
+  {
+   "t": 60.983,
+   "x": 500,
+   "y": 620,
+   "w": 780,
+   "band": 1500
+  }
+ ],
+ "fx": [
+  {
+   "type": "spotlight",
+   "id": "raphinha",
+   "from": 0.0,
+   "to": 3.95,
+   "rx": 380,
+   "ry": 480
+  },
+  {
+   "type": "tag",
+   "id": "raphinha",
+   "name": "RAPHINHA",
+   "pos": "LW",
+   "photo": "raphinha",
+   "club": "barca",
+   "color": "red",
+   "from": 0.633,
+   "to": 3.9
+  },
+  {
+   "type": "marker",
+   "id": "remiro",
+   "color": "blue",
+   "from": 0.3,
+   "to": 3.9
+  },
+  {
+   "type": "flash",
+   "at": 2.25,
+   "dur": 1.0
+  },
+  {
+   "type": "tag",
+   "id": "kounde",
+   "name": "KOUNDÉ",
+   "pos": "RB",
+   "photo": "kounde",
+   "club": "barca",
+   "color": "red",
+   "from": 6.665,
+   "to": 9.933
+  },
+  {
+   "type": "spotlight",
+   "id": "kounde",
+   "from": 6.565,
+   "to": 9.333
+  },
+  {
+   "type": "tag",
+   "id": "fermin",
+   "name": "FERMÍN",
+   "pos": "CAM",
+   "photo": "fermin",
+   "club": "barca",
+   "color": "red",
+   "from": 12.613999999999999,
+   "to": 14.412999999999998
+  },
+  {
+   "type": "tag",
+   "id": "rodri",
+   "name": "RODRI",
+   "pos": "CDM",
+   "photo": "rodri",
+   "club": "barca",
+   "color": "red",
+   "from": 15.807,
+   "to": 19.133
+  },
+  {
+   "type": "spotlight",
+   "id": "rodri",
+   "from": 15.707,
+   "to": 19.133
+  },
+  {
+   "type": "marker",
+   "id": "rodri",
+   "color": "red",
+   "from": 19.133,
+   "to": 22.133
+  },
+  {
+   "type": "chevrons",
+   "id": "rodri",
+   "angle": 160,
+   "from": 20.333,
+   "to": 22.133
+  },
+  {
+   "type": "tag",
+   "id": "rodri",
+   "name": "RODRI",
+   "pos": "CDM",
+   "photo": "rodri",
+   "club": "barca",
+   "color": "red",
+   "from": 21.327,
+   "to": 22.827
+  },
+  {
+   "type": "marker",
+   "id": "def",
+   "color": "blue",
+   "from": 23.176,
+   "to": 26.617
+  },
+  {
+   "type": "spotlight",
+   "id": "rodri",
+   "from": 24.688,
+   "to": 26.617,
+   "rx": 420,
+   "ry": 520
+  },
+  {
+   "type": "marker",
+   "id": "rodri",
+   "color": "red",
+   "from": 26.667,
+   "to": 31.075
+  },
+  {
+   "type": "marker",
+   "id": "def",
+   "color": "blue",
+   "from": 26.667,
+   "to": 36.083000000000006
+  },
+  {
+   "type": "tag",
+   "id": "rodri",
+   "name": "RODRI",
+   "pos": "CDM",
+   "photo": "rodri",
+   "club": "barca",
+   "color": "red",
+   "from": 31.175,
+   "to": 34.467
+  },
+  {
+   "type": "spotlight",
+   "id": "rodri",
+   "from": 31.075,
+   "to": 34.467,
+   "rx": 420,
+   "ry": 520
+  },
+  {
+   "type": "flash",
+   "at": 33.834,
+   "dur": 1.0
+  },
+  {
+   "type": "tag",
+   "id": "raphinha",
+   "name": "RAPHINHA",
+   "pos": "LW",
+   "photo": "raphinha",
+   "club": "barca",
+   "color": "red",
+   "from": 37.085,
+   "to": 41.672
+  },
+  {
+   "type": "spotlight",
+   "id": "raphinha",
+   "from": 36.985,
+   "to": 41.672,
+   "rx": 400,
+   "ry": 500
+  },
+  {
+   "type": "chevrons",
+   "id": "raphinha",
+   "angle": 330,
+   "from": 38.185,
+   "to": 39.133
+  },
+  {
+   "type": "marker",
+   "id": "raphinha",
+   "color": "red",
+   "from": 41.672,
+   "to": 43.899
+  },
+  {
+   "type": "tag",
+   "id": "gordon",
+   "name": "GORDON",
+   "pos": "ST",
+   "photo": "gordon",
+   "club": "barca",
+   "color": "red",
+   "from": 41.872,
+   "to": 43.799
+  },
+  {
+   "type": "tag",
+   "id": "remiro",
+   "name": "REMIRO",
+   "pos": "GK",
+   "photo": "remiro",
+   "club": "rso",
+   "color": "pink",
+   "from": 43.999,
+   "to": 46.637
+  },
+  {
+   "type": "marker",
+   "id": "raphinha",
+   "color": "red",
+   "from": 43.899,
+   "to": 46.737
+  },
+  {
+   "type": "tag",
+   "id": "raphinha",
+   "name": "RAPHINHA",
+   "pos": "LW",
+   "photo": "raphinha",
+   "club": "barca",
+   "color": "red",
+   "from": 46.837,
+   "to": 50.619
+  },
+  {
+   "type": "spotlight",
+   "id": "raphinha",
+   "from": 46.737,
+   "to": 54.217,
+   "rx": 420,
+   "ry": 520
+  },
+  {
+   "type": "flash",
+   "at": 49.818999999999996,
+   "dur": 1.0
+  },
+  {
+   "type": "marker",
+   "id": "remiro",
+   "color": "blue",
+   "from": 50.619,
+   "to": 54.217
+  },
+  {
+   "type": "marker",
+   "id": "raphinha",
+   "color": "red",
+   "from": 50.619,
+   "to": 56.917
+  },
+  {
+   "type": "flash",
+   "at": 56.317,
+   "dur": 1.3
+  },
+  {
+   "type": "subscribe",
+   "at": 58.383,
+   "dur": 2.6
+  }
+ ]
+}
