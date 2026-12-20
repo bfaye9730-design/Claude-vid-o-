@@ -1,0 +1,107 @@
+[
+ {
+  "what": "tag JUDE",
+  "sfx": "pop",
+  "at": 1.79
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 4.2
+ },
+ {
+  "what": "tag CASADÓ",
+  "sfx": "pop",
+  "at": 7.6
+ },
+ {
+  "what": "tag JUDE",
+  "sfx": "pop",
+  "at": 10.79
+ },
+ {
+  "what": "tag LOUREIRO",
+  "sfx": "pop",
+  "at": 17.05
+ },
+ {
+  "what": "tag NOUBI",
+  "sfx": "pop",
+  "at": 21.59
+ },
+ {
+  "what": "tag JUDE",
+  "sfx": "pop",
+  "at": 22.85
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 26.82
+ },
+ {
+  "what": "tag LOUREIRO",
+  "sfx": "pop",
+  "at": 30.03
+ },
+ {
+  "what": "tag QUAGLIATA",
+  "sfx": "pop",
+  "at": 36.12
+ },
+ {
+  "what": "tag JUDE",
+  "sfx": "pop",
+  "at": 40.75
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 43.92
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 44.017
+ },
+ {
+  "what": "tag LOUREIRO",
+  "sfx": "pop",
+  "at": 44.38
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 48.617
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 51.617
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 54.504
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 55.617
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 58.35
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 59.0
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 59.04
+ }
+]

@@ -1,0 +1,7 @@
+episodes/*/src/
+episodes/*/i_*.mkv
+episodes/*/render_video.mp4
+episodes/*/voice.wav
+episodes/*/preview_*.png
+episodes/*/debug*/
+__pycache__/
