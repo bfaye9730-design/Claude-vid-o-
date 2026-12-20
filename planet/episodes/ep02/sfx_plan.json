@@ -1,0 +1,137 @@
+[
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 0.79
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 2.017
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 3.692
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 4.383
+ },
+ {
+  "what": "tag LEO ROMÁN",
+  "sfx": "pop",
+  "at": 5.49
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 11.25
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 16.283
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 17.559
+ },
+ {
+  "what": "tag LEO ROMÁN",
+  "sfx": "pop",
+  "at": 20.919
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 24.269
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 26.983
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 27.233
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 30.242
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 31.966
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 34.467
+ },
+ {
+  "what": "tag LEO ROMÁN",
+  "sfx": "pop",
+  "at": 34.667
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 40.116
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 40.883
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 41.233
+ },
+ {
+  "what": "tag LEO ROMÁN",
+  "sfx": "pop",
+  "at": 41.51
+ },
+ {
+  "what": "flash",
+  "sfx": "flash",
+  "at": 42.841
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_b",
+  "at": 46.85
+ },
+ {
+  "what": "cut",
+  "sfx": "whoosh_a",
+  "at": 53.3
+ },
+ {
+  "what": "tag MBAPPÉ",
+  "sfx": "pop",
+  "at": 53.65
+ },
+ {
+  "what": "click Subscribe",
+  "sfx": "click",
+  "at": 60.35
+ },
+ {
+  "what": "click bell",
+  "sfx": "click",
+  "at": 61.0
+ },
+ {
+  "what": "bell",
+  "sfx": "bell",
+  "at": 61.04
+ }
+]

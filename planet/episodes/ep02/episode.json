@@ -1,0 +1,608 @@
+{
+ "source": "src/source.mp4",
+ "interp": [
+  {
+   "file": "i_K.mkv",
+   "start": 0.0
+  },
+  {
+   "file": "i_M1.mkv",
+   "start": 1.04
+  },
+  {
+   "file": "i_M2.mkv",
+   "start": 4.24
+  },
+  {
+   "file": "i_W1.mkv",
+   "start": 7.42
+  },
+  {
+   "file": "i_W2.mkv",
+   "start": 9.2
+  },
+  {
+   "file": "i_W3.mkv",
+   "start": 11.0
+  },
+  {
+   "file": "i_C1.mkv",
+   "start": 12.58
+  },
+  {
+   "file": "i_C2.mkv",
+   "start": 14.3
+  }
+ ],
+ "tracks": "tracks.json",
+ "handle": "@PLANETFOOTBALL",
+ "voice": "voice.wav",
+ "words_file": "words.json",
+ "final_name": "PLANETFOOTBALL_ep02_mbappe_penalty_deportivo.mp4",
+ "mask_rects": [
+  [
+   86,
+   46,
+   314,
+   178
+  ],
+  [
+   1604,
+   46,
+   1836,
+   116
+  ],
+  [
+   1596,
+   992,
+   1864,
+   1048
+  ]
+ ],
+ "mask_moving": [
+  {
+   "x0": 36,
+   "vx": 77.3,
+   "y": 882,
+   "w": 252,
+   "h": 36
+  }
+ ],
+ "tag_max": 1.3,
+ "edl": [
+  {
+   "from": 9.55,
+   "to": 10.55,
+   "speed": 0.228137
+  },
+  {
+   "from": 0.0,
+   "to": 1.0,
+   "speed": 0.177515
+  },
+  {
+   "from": 1.04,
+   "to": 7.38,
+   "speed": 1.011702
+  },
+  {
+   "from": 7.42,
+   "to": 9.4,
+   "speed": 0.441636
+  },
+  {
+   "from": 9.4,
+   "to": 9.8,
+   "speed": 0.177778
+  },
+  {
+   "from": 9.8,
+   "to": 9.96,
+   "speed": 0.073282
+  },
+  {
+   "freeze": 1.7833333333333334
+  },
+  {
+   "from": 9.4,
+   "to": 9.96,
+   "speed": 0.193103
+  },
+  {
+   "freeze": 1.65
+  },
+  {
+   "from": 9.96,
+   "to": 10.22,
+   "speed": 0.088636
+  },
+  {
+   "from": 10.0,
+   "to": 10.2,
+   "speed": 0.109091
+  },
+  {
+   "freeze": 1.3666666666666667
+  },
+  {
+   "from": 10.2,
+   "to": 10.7,
+   "speed": 0.212766
+  },
+  {
+   "from": 10.7,
+   "to": 11.3,
+   "speed": 0.692308
+  },
+  {
+   "from": 8.9,
+   "to": 12.54,
+   "speed": 0.610056
+  },
+  {
+   "from": 12.58,
+   "to": 15.96,
+   "speed": 0.524031
+  },
+  {
+   "from": 1.04,
+   "to": 7.38,
+   "speed": 0.728736
+  }
+ ],
+ "camera": [
+  {
+   "t": 0.0,
+   "x": 800,
+   "y": 470,
+   "w": 640,
+   "band": 1300
+  },
+  {
+   "t": 4.363,
+   "x": 900,
+   "y": 450,
+   "w": 820,
+   "band": 1300
+  },
+  {
+   "t": 4.383,
+   "x": 960,
+   "y": 560,
+   "w": 897,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 9.997,
+   "x": 960,
+   "y": 520,
+   "w": 760,
+   "band": 1300
+  },
+  {
+   "t": 10.017,
+   "x": 1180,
+   "y": 540,
+   "w": 897,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 16.263,
+   "x": 1180,
+   "y": 540,
+   "w": 897,
+   "band": 1300
+  },
+  {
+   "t": 16.283,
+   "x": 860,
+   "y": 470,
+   "w": 880,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 20.467,
+   "x": 860,
+   "y": 470,
+   "w": 860,
+   "band": 1300
+  },
+  {
+   "t": 21.167,
+   "x": 1120,
+   "y": 440,
+   "w": 560,
+   "band": 1300
+  },
+  {
+   "t": 22.759,
+   "x": 1120,
+   "y": 440,
+   "w": 560,
+   "band": 1300
+  },
+  {
+   "t": 23.259,
+   "x": 900,
+   "y": 460,
+   "w": 820,
+   "band": 1300
+  },
+  {
+   "t": 26.963,
+   "x": 980,
+   "y": 455,
+   "w": 760,
+   "band": 1300
+  },
+  {
+   "t": 26.983,
+   "follow": "mbappe",
+   "w": 440,
+   "band": 1300,
+   "body": 0.6,
+   "dx": 60,
+   "cut": true
+  },
+  {
+   "t": 31.533,
+   "follow": "mbappe",
+   "w": 440,
+   "band": 1300,
+   "body": 0.6,
+   "dx": 60
+  },
+  {
+   "t": 32.933,
+   "x": 1000,
+   "y": 470,
+   "w": 620,
+   "band": 1300
+  },
+  {
+   "t": 34.447,
+   "x": 1040,
+   "y": 455,
+   "w": 600,
+   "band": 1300
+  },
+  {
+   "t": 34.467,
+   "x": 1080,
+   "y": 440,
+   "w": 460,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 37.667,
+   "x": 1070,
+   "y": 445,
+   "w": 440,
+   "band": 1300
+  },
+  {
+   "t": 40.017,
+   "x": 1020,
+   "y": 450,
+   "w": 620,
+   "band": 1300
+  },
+  {
+   "t": 40.817,
+   "x": 900,
+   "y": 440,
+   "w": 860,
+   "band": 1300
+  },
+  {
+   "t": 40.883,
+   "x": 860,
+   "y": 470,
+   "w": 880,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 43.342,
+   "x": 880,
+   "y": 460,
+   "w": 860,
+   "band": 1300
+  },
+  {
+   "t": 46.83,
+   "x": 760,
+   "y": 430,
+   "w": 880,
+   "band": 1300
+  },
+  {
+   "t": 46.85,
+   "x": 700,
+   "y": 540,
+   "w": 897,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 48.606,
+   "x": 700,
+   "y": 540,
+   "w": 897,
+   "band": 1300
+  },
+  {
+   "t": 49.56,
+   "x": 900,
+   "y": 540,
+   "w": 897,
+   "band": 1300
+  },
+  {
+   "t": 53.3,
+   "x": 860,
+   "y": 540,
+   "w": 897,
+   "band": 1300
+  },
+  {
+   "t": 53.3,
+   "x": 1180,
+   "y": 540,
+   "w": 897,
+   "band": 1300,
+   "cut": true
+  },
+  {
+   "t": 62.0,
+   "x": 1180,
+   "y": 500,
+   "w": 700,
+   "band": 1300
+  }
+ ],
+ "fx": [
+  {
+   "type": "tag",
+   "id": "mbappe",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "rma",
+   "color": "red",
+   "from": 0.74,
+   "to": 4.233,
+   "scale": 1.5
+  },
+  {
+   "type": "spotlight",
+   "id": "mbappe",
+   "from": 0.0,
+   "to": 4.283,
+   "rx": 420,
+   "ry": 520
+  },
+  {
+   "type": "flash",
+   "at": 1.597,
+   "dur": 1.0
+  },
+  {
+   "type": "flash",
+   "at": 3.1879999999999997,
+   "dur": 1.2
+  },
+  {
+   "type": "tag",
+   "id": "roman",
+   "name": "LEO ROMÁN",
+   "pos": "GK",
+   "photo": "roman",
+   "club": "depor",
+   "color": "blue",
+   "from": 5.44,
+   "to": 9.867
+  },
+  {
+   "type": "tag",
+   "id": "mbappe",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "rma",
+   "color": "red",
+   "from": 11.2,
+   "to": 16.133,
+   "scale": 0.3
+  },
+  {
+   "type": "tag",
+   "id": "mbappe",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "rma",
+   "color": "red",
+   "from": 17.509,
+   "to": 20.079,
+   "scale": 1.5
+  },
+  {
+   "type": "spotlight",
+   "id": "mbappe",
+   "from": 17.459,
+   "to": 20.767,
+   "rx": 420,
+   "ry": 520
+  },
+  {
+   "type": "chevrons",
+   "id": "mbappe",
+   "angle": 15,
+   "from": 17.939,
+   "to": 20.666999999999998
+  },
+  {
+   "type": "tag",
+   "id": "roman",
+   "name": "LEO ROMÁN",
+   "pos": "GK",
+   "photo": "roman",
+   "club": "depor",
+   "color": "blue",
+   "from": 20.869,
+   "to": 22.959,
+   "scale": 1.6
+  },
+  {
+   "type": "spotlight",
+   "id": "roman",
+   "from": 20.819,
+   "to": 25.299,
+   "rx": 520,
+   "ry": 620
+  },
+  {
+   "type": "marker",
+   "id": "mbappe",
+   "color": "red",
+   "from": 23.059,
+   "to": 26.933
+  },
+  {
+   "type": "flash",
+   "at": 23.849,
+   "dur": 1.0
+  },
+  {
+   "type": "marker",
+   "id": "roman",
+   "color": "blue",
+   "from": 25.299,
+   "to": 26.933
+  },
+  {
+   "type": "chevrons",
+   "id": "roman",
+   "angle": 180,
+   "at": 0.6,
+   "off": 70,
+   "from": 25.299,
+   "to": 26.933
+  },
+  {
+   "type": "zone",
+   "x": 1062,
+   "y": 440,
+   "rx": 70,
+   "ry": 30,
+   "from": 25.539,
+   "to": 26.933
+  },
+  {
+   "type": "tag",
+   "id": "mbappe",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "rma",
+   "color": "red",
+   "from": 27.183,
+   "to": 29.88
+  },
+  {
+   "type": "spotlight",
+   "id": "mbappe",
+   "from": 26.983,
+   "to": 31.533,
+   "rx": 420,
+   "ry": 520
+  },
+  {
+   "type": "flash",
+   "at": 29.78,
+   "dur": 1.1
+  },
+  {
+   "type": "flash",
+   "at": 31.546,
+   "dur": 1.0
+  },
+  {
+   "type": "tag",
+   "id": "roman",
+   "name": "LEO ROMÁN",
+   "pos": "GK",
+   "photo": "roman",
+   "club": "depor",
+   "color": "blue",
+   "from": 34.617,
+   "to": 36.15,
+   "scale": 1.3
+  },
+  {
+   "type": "zone",
+   "x": 1041,
+   "y": 419,
+   "rx": 30,
+   "ry": 22,
+   "from": 36.41,
+   "to": 37.967
+  },
+  {
+   "type": "flash",
+   "at": 39.57,
+   "dur": 1.3
+  },
+  {
+   "type": "tag",
+   "id": "mbappe",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "rma",
+   "color": "red",
+   "from": 41.183,
+   "to": 9.11,
+   "scale": 1.5
+  },
+  {
+   "type": "tag",
+   "id": "roman",
+   "name": "LEO ROMÁN",
+   "pos": "GK",
+   "photo": "roman",
+   "club": "depor",
+   "color": "blue",
+   "from": 41.46,
+   "to": 9.11,
+   "scale": 1.5
+  },
+  {
+   "type": "flash",
+   "at": 42.421,
+   "dur": 1.0
+  },
+  {
+   "type": "tag",
+   "id": "mbappe",
+   "name": "MBAPPÉ",
+   "pos": "ST",
+   "photo": "mbappe",
+   "club": "rma",
+   "color": "red",
+   "from": 53.6,
+   "to": 59.3,
+   "scale": 0.3
+  },
+  {
+   "type": "subscribe",
+   "at": 59.4,
+   "dur": 2.6
+  }
+ ]
+}
