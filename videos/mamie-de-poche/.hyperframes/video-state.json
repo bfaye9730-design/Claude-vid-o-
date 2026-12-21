@@ -1072,5 +1072,16 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "6f4f2ef2-e33d-44e5-9b93-7a86d73d2b4b",
+      "completedAt": 1797893722534,
+      "output": "/home/user/Claude-vid-o-/videos/mamie-de-poche/renders/mamie-de-poche.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
