@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "4d14378b-6037-4a55-a247-380c0964c9f3",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/4d14378b-6037-4a55-a247-380c0964c9f3/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "ca96efe33c94946354c1b208325f4d45ef211ed64e651f7cb4e7325de93babdf",
+      "content": "/root/.cache/hyperframes/history/4d14378b-6037-4a55-a247-380c0964c9f3/blobs/ca/ca96efe33c94946354c1b208325f4d45ef211ed64e651f7cb4e7325de93babdf"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/4d14378b-6037-4a55-a247-380c0964c9f3/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "da56531c67887f173f4942dfe88d3af452c070cf261255233cfca513ded924e3",
+      "content": "/root/.cache/hyperframes/history/4d14378b-6037-4a55-a247-380c0964c9f3/blobs/da/da56531c67887f173f4942dfe88d3af452c070cf261255233cfca513ded924e3"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "e9cd6043-998e-4e81-a7c8-59df7603ee8b-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "e9cd6043-998e-4e81-a7c8-59df7603ee8b-0",
+        "image": "/home/user/Claude-vid-o-/videos/mamie-de-poche/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797888616243,
+        "contentHash": "e0b51c7f7099312febe85d390eee1c0bee3ee9c5ec1f44e91e3ce376653e96b5",
+        "revision": null,
+        "inputFingerprint": "a581b3649da164237189a5e61701acaf05754ab77ed78ddd12becddaa024b24c",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
