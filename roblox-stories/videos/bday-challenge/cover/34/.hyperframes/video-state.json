@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "historyId": "34d74d4e-942d-4fa3-bc33-d57ee504b363",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/34d74d4e-942d-4fa3-bc33-d57ee504b363/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "09456fb0c040dd160b4ac031eb888804868f0d1dd69478278713ac5e95a61600",
+      "content": "/root/.cache/hyperframes/history/34d74d4e-942d-4fa3-bc33-d57ee504b363/blobs/09/09456fb0c040dd160b4ac031eb888804868f0d1dd69478278713ac5e95a61600"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/34d74d4e-942d-4fa3-bc33-d57ee504b363/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "hyperframes.json": {
+      "hash": "ad5dadeef78a520800a9e5cdd27a92ff5ac37f11b6a07f611b6b52b9f8c79a17",
+      "content": "/root/.cache/hyperframes/history/34d74d4e-942d-4fa3-bc33-d57ee504b363/blobs/ad/ad5dadeef78a520800a9e5cdd27a92ff5ac37f11b6a07f611b6b52b9f8c79a17"
+    },
+    "index.html": {
+      "hash": "a38e2acb6191c70353f1baea810e9757d0c064179bce3551ed40728164d65078",
+      "content": "/root/.cache/hyperframes/history/34d74d4e-942d-4fa3-bc33-d57ee504b363/blobs/a3/a38e2acb6191c70353f1baea810e9757d0c064179bce3551ed40728164d65078"
+    },
+    "package.json": {
+      "hash": "1bae37ca1c3a60d3599889cb4bccc3493102c477380458ec4a9e43a5379b8e9a",
+      "content": "/root/.cache/hyperframes/history/34d74d4e-942d-4fa3-bc33-d57ee504b363/blobs/1b/1bae37ca1c3a60d3599889cb4bccc3493102c477380458ec4a9e43a5379b8e9a"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "017e7d53-78fc-43aa-a13a-9be31e3934b5-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "017e7d53-78fc-43aa-a13a-9be31e3934b5-0",
+        "image": "/home/user/Claude-vid-o-/roblox-stories/videos/bday-challenge/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797887441175,
+        "contentHash": "6c452f5c4e53da1d46312bad8c7ceeadfc0685932b085774941fff2a86636248",
+        "revision": null,
+        "inputFingerprint": "2f7a719e3c31fb89aad664d984e28091da20f03d3bf783f42d8b5f6c6d51b0b5",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}

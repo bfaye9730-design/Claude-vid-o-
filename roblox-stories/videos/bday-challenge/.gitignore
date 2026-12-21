@@ -1,0 +1,6 @@
+snaps/
+cover/frame/
+cover/*/snap/
+assets/audio/*.wav
+vo/vo.wav
+node_modules/
