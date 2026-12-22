@@ -1,18 +1,18 @@
-# Ronaldo Meilleur Buteur De L'Histoire ? C'est une ARNAQUE ?! 😳💀
+# Ronaldo Est Le Joueur Le Plus SURCOTÉ De L'Histoire ?! 😳💀
 
 Langue : français (par défaut, à confirmer). Chiffres au 16 décembre 2026, à revérifier juste avant la voix off.
 
 ## P1
-Ronaldo, meilleur buteur de l'histoire ? Désolé, mais c'est une arnaque. Je vous le prouve en quatre chiffres. Buts en carrière. Ronaldo, neuf cent quatre-vingt-onze. Messi, neuf cent trente-sept. Là, les fans de Ronaldo font la fête. Profitez, ça ne va pas durer.
+Ronaldo est le joueur le plus surcoté de l'histoire. Voilà, c'est dit. Et avant de m'insulter, regardez les chiffres. Neuf cent quatre-vingt-onze buts. Impressionnant, hein ? Sauf que cent quatre-vingt-cinq, c'est des penaltys. Presque un but sur cinq, offert par l'arbitre.
 
 ## P2
-Parce qu'on va parler des penaltys. Ronaldo en a marqué cent quatre-vingt-cinq. Cent quatre-vingt-cinq ! Presque un but sur cinq, tout seul, à onze mètres, ballon arrêté. Messi ? Cent quinze. Et ne rigolez pas trop, les fans de Messi. Votre génie en rate presque un sur quatre. Pour un extraterrestre, c'est la honte.
+On les enlève, pour rigoler ? Ronaldo tombe à huit cent six. Messi, sans ses penaltys, huit cent vingt-deux. Tout ce cinéma pour finir deuxième. Et les coups francs ? La pose, les jambes écartées, le grand souffle. Soixante-cinq buts. Messi, soixante-seize. Même là, il perd.
 
 ## P3
-Maintenant, les coups francs. Le vrai talent. Avec un mur, et un gardien prêt. Ronaldo, soixante-cinq. Messi, soixante-seize. Le roi du coup franc, avec sa pose de cow-boy, il est derrière. Le petit, lui, il ne pose pas. Il marque.
+Mais le pire, c'est la Coupe du monde. Six Coupes du monde. Vous savez combien de buts en match à élimination directe ? Un. Un seul, en vingt ans. Et devinez quoi ? C'était un penalty. On ne peut pas l'inventer. Messi, lui, en a mis sept. Et il a soulevé la coupe.
 
 ## P4
-Et maintenant, le chiffre que les fans de Ronaldo détestent. On enlève les penaltys. Ronaldo, huit cent six buts. Messi, huit cent vingt-deux. Voilà. Sans les penaltys, le meilleur buteur, c'est Messi. Alors, Ronaldo, légende, ou Penaldo ? Allez-y, insultez-moi en commentaires.
+Donc arrêtez avec votre débat. Il n'y a jamais eu de débat. Il y a le meilleur joueur de l'histoire, et il y a un très bon tireur de penaltys. Fans de Ronaldo, je vous attends en commentaires. Mais venez avec des chiffres, pas avec des larmes.
 
 ## Calcul
 991 - 185 = 806 ; 937 - 115 = 822 (penaltys hors séances de tirs au but)
@@ -24,3 +24,6 @@ Et maintenant, le chiffre que les fans de Ronaldo détestent. On enlève les pen
 - Penaltys Ronaldo 185 sur 223 : https://www.cr7counter.com/goals/penalties
 - Coups francs Messi 76 : https://sports.yahoo.com/articles/lionel-andr-messi-reaches-76-133000100.html
 - Coups francs 76 / 65 : https://www.messivsronaldo.app/detailed-stats/free-kicks/
+- Ronaldo, 1er but en match à élimination directe de Coupe du monde (penalty contre la Croatie, juillet 2026) : https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/cristiano-ronaldo-ends-his-knockout-stage-world-cup-drought-to-keep-portugal-alive-2026-07-03
+- Portugal éliminé 0-1 par l'Espagne au tour suivant : https://en.wikipedia.org/wiki/Portugal_at_the_FIFA_World_Cup
+- Messi, 7 buts en matchs à élimination directe : https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/players-most-goals-knockout-phase-stage
