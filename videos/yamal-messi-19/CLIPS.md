@@ -14,3 +14,13 @@
 | 0:39 | Messi, à 35 ans | 8. Messi soulève la Coupe du monde 2022 |
 | 0:45 | Finale du Mondial 2026 | 9. Espagne - Argentine 2026, Yamal et Messi, trophée espagnol |
 | 0:54 | Le nouveau roi | 10. Yamal, célébration face caméra |
+
+## Liens testés le 22/12/2026 (la page répond, contenu non visionné)
+1. Yamal au Barça : https://www.youtube.com/watch?v=awgOIAqHsBA (4K sans filigrane), https://www.youtube.com/watch?v=o1lOK5ZdL6Y
+2. Messi jeune : https://www.youtube.com/watch?v=J8QqZeFFXw4 , https://www.youtube.com/watch?v=T-c8-Xy3iqU (720p)
+4. Triplé contre le Real 2007 : https://www.youtube.com/watch?v=eGwsmrAezbw
+6. Mondial 2006 : https://www.youtube.com/watch?v=xDH3unfS3H4 (FIFA), https://www.youtube.com/watch?v=ZjRDZ4QXuaI
+7. But contre la France 2024 : https://www.youtube.com/watch?v=W_zmVclGZOI
+8. Coupe du monde 2022 : https://www.youtube.com/watch?v=NYNonmiZkD8
+10. Yamal : https://www.youtube.com/watch?v=fO0wLBuEokI
+Non testé jusqu'au bout : 3 (https://www.youtube.com/watch?v=l6TG4NeHvHI), 5 (https://www.youtube.com/watch?v=aNEYJ1m78Y0), 9 (https://www.youtube.com/watch?v=RNLHetAesTs, bloqué dans le pays du serveur)
