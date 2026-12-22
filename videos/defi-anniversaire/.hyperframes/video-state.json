@@ -973,5 +973,16 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "99c11e55-2234-40d6-99c1-449c75590842",
+      "completedAt": 1797936737446,
+      "output": "/home/user/Claude-vid-o-/videos/defi-anniversaire/renders/defi-anniversaire.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
