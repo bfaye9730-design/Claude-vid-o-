@@ -12,7 +12,7 @@ Neuf cent quatre-vingt-onze buts. Dont cent quatre-vingt-cinq penaltys. Et plus 
 Et quand ça compte vraiment ? Six Coupes du monde, un seul but en match éliminatoire. Sur penalty. À quarante et un ans. Il a fallu vingt ans et un arbitre. Messi, sept buts, et la coupe à la maison. Le pire ? Le Portugal a gagné la finale de son seul Euro sans lui. Deux mille seize, il sort blessé au bout de vingt-cinq minutes.
 
 ## P4
-Alors, les fans de Ronaldo, soyez honnêtes. Vous n'aimez pas le football. Vous aimez Ronaldo. Messi est le plus grand, et Ronaldo, c'est son plus grand fan-club. Prouvez-moi le contraire en commentaires. Un seul argument. J'attends.
+Alors, les fans de Ronaldo, soyez honnêtes. Vous n'aimez pas le football. Vous aimez Ronaldo. Messi, c'est le football. Ronaldo, c'est un fan-club. Prouvez-moi le contraire en commentaires. Un seul argument. J'attends.
 
 ## Calcul
 991 - 185 = 806 ; 937 - 115 = 822 (penaltys hors séances de tirs au but)
