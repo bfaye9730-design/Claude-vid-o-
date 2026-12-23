@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>LES MOTS PAYANTS</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 500px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .bub.red .b { background: #e8231f; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.green .b { background: #16a34a; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.gold .b { background: linear-gradient(#ffe066,#f5b81c); color: #5a3a00; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.red .tail, .bub.green .tail, .bub.gold .tail { display: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="54.24" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="54.24" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="54.24" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="54.24" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="54.24" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="54.24" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+        const W = [{"w": "Dans", "s": 0.31, "e": 0.47}, {"w": "ce", "s": 0.47, "e": 0.63}, {"w": "monde,", "s": 0.63, "e": 0.95}, {"w": "chaque", "s": 0.95, "e": 1.27}, {"w": "mot", "s": 1.27, "e": 1.43}, {"w": "coûte", "s": 1.43, "e": 1.75}, {"w": "un", "s": 1.75, "e": 1.91}, {"w": "euro.", "s": 1.91, "e": 2.23}, {"w": "Et", "s": 2.23, "e": 2.39}, {"w": "je", "s": 2.47, "e": 2.63}, {"w": "t'aime", "s": 2.63, "e": 2.95}, {"w": "coûte", "s": 3.03, "e": 3.27}, {"w": "mille", "s": 3.35, "e": 3.59}, {"w": "euros.", "s": 3.67, "e": 3.83}, {"w": "Alors", "s": 4.51, "e": 4.75}, {"w": "les", "s": 4.75, "e": 4.83}, {"w": "gens", "s": 4.83, "e": 4.99}, {"w": "parlent", "s": 4.99, "e": 5.15}, {"w": "peu.", "s": 5.23, "e": 5.47}, {"w": "À", "s": 5.67, "e": 5.75}, {"w": "la", "s": 5.75, "e": 5.91}, {"w": "boulangerie,", "s": 5.91, "e": 6.39}, {"w": "on", "s": 6.39, "e": 6.47}, {"w": "pointe", "s": 6.47, "e": 6.71}, {"w": "la", "s": 6.71, "e": 6.79}, {"w": "baguette", "s": 6.79, "e": 7.03}, {"w": "du", "s": 7.03, "e": 7.19}, {"w": "doigt.", "s": 7.19, "e": 7.35}, {"w": "À", "s": 7.43, "e": 7.51}, {"w": "table,", "s": 7.51, "e": 7.83}, {"w": "les", "s": 7.91, "e": 7.99}, {"w": "familles", "s": 7.99, "e": 8.31}, {"w": "mangent", "s": 8.31, "e": 8.55}, {"w": "en", "s": 8.55, "e": 8.63}, {"w": "silence.", "s": 8.63, "e": 9.11}, {"w": "Les", "s": 9.41, "e": 9.57}, {"w": "riches,", "s": 9.57, "e": 9.89}, {"w": "eux,", "s": 9.89, "e": 10.13}, {"w": "parlent", "s": 10.13, "e": 10.37}, {"w": "toute", "s": 10.37, "e": 10.69}, {"w": "la", "s": 10.69, "e": 10.77}, {"w": "journée,", "s": 10.77, "e": 11.09}, {"w": "juste", "s": 11.17, "e": 11.57}, {"w": "pour", "s": 11.57, "e": 11.65}, {"w": "se", "s": 11.65, "e": 11.81}, {"w": "montrer.", "s": 11.81, "e": 12.13}, {"w": "Tom,", "s": 12.43, "e": 12.67}, {"w": "lui,", "s": 12.75, "e": 13.07}, {"w": "a", "s": 13.15, "e": 13.23}, {"w": "dix", "s": 13.23, "e": 13.55}, {"w": "ans.", "s": 13.55, "e": 13.63}, {"w": "Et", "s": 14.351, "e": 14.431}, {"w": "sa", "s": 14.431, "e": 14.591}, {"w": "maman", "s": 14.591, "e": 14.751}, {"w": "travaille", "s": 14.751, "e": 15.071}, {"w": "la", "s": 15.071, "e": 15.231}, {"w": "nuit", "s": 15.231, "e": 15.471}, {"w": "pour", "s": 15.471, "e": 15.631}, {"w": "qu'il", "s": 15.631, "e": 15.791}, {"w": "puisse", "s": 15.791, "e": 15.951}, {"w": "dire", "s": 15.951, "e": 16.191}, {"w": "bonjour", "s": 16.191, "e": 16.591}, {"w": "à", "s": 16.591, "e": 16.671}, {"w": "la", "s": 16.671, "e": 16.751}, {"w": "maîtresse.", "s": 16.751, "e": 17.151}, {"w": "Chaque", "s": 17.631, "e": 17.791}, {"w": "soir,", "s": 17.791, "e": 18.191}, {"w": "Tom", "s": 18.271, "e": 18.431}, {"w": "ne", "s": 18.431, "e": 18.591}, {"w": "dit", "s": 18.591, "e": 18.671}, {"w": "rien.", "s": 18.671, "e": 18.911}, {"w": "Il", "s": 18.991, "e": 19.151}, {"w": "garde", "s": 19.151, "e": 19.311}, {"w": "ses", "s": 19.311, "e": 19.471}, {"w": "pièces", "s": 19.471, "e": 19.711}, {"w": "dans", "s": 19.711, "e": 19.791}, {"w": "une", "s": 19.791, "e": 19.951}, {"w": "boîte", "s": 19.951, "e": 20.191}, {"w": "à", "s": 20.191, "e": 20.191}, {"w": "chaussures.", "s": 20.191, "e": 20.671}, {"w": "Pas", "s": 20.871, "e": 21.031}, {"w": "de", "s": 21.031, "e": 21.111}, {"w": "bonbons.", "s": 21.111, "e": 21.431}, {"w": "Pas", "s": 21.511, "e": 21.671}, {"w": "de", "s": 21.671, "e": 21.671}, {"w": "jeux.", "s": 21.671, "e": 21.911}, {"w": "Ses", "s": 22.111, "e": 22.271}, {"w": "copains", "s": 22.271, "e": 22.511}, {"w": "se", "s": 22.511, "e": 22.671}, {"w": "moquent", "s": 22.671, "e": 22.991}, {"w": "Le", "s": 22.991, "e": 23.151}, {"w": "muet", "s": 23.151, "e": 23.631}, {"w": "Le", "s": 23.631, "e": 23.791}, {"w": "radin", "s": 23.791, "e": 24.271}, {"w": "Tom", "s": 24.651, "e": 24.811}, {"w": "serre", "s": 24.811, "e": 25.131}, {"w": "les", "s": 25.131, "e": 25.211}, {"w": "dents.", "s": 25.211, "e": 25.371}, {"w": "Il", "s": 25.451, "e": 25.611}, {"w": "continue", "s": 25.611, "e": 25.931}, {"w": "de", "s": 25.931, "e": 26.011}, {"w": "compter.", "s": 26.011, "e": 26.411}, {"w": "Le", "s": 27.61, "e": 27.77}, {"w": "jour", "s": 27.77, "e": 27.93}, {"w": "de", "s": 27.93, "e": 28.01}, {"w": "l'anniversaire", "s": 28.01, "e": 28.49}, {"w": "de", "s": 28.49, "e": 28.57}, {"w": "sa", "s": 28.57, "e": 28.65}, {"w": "maman,", "s": 28.65, "e": 28.97}, {"w": "Tom", "s": 29.05, "e": 29.29}, {"w": "vide", "s": 29.29, "e": 29.53}, {"w": "sa", "s": 29.53, "e": 29.69}, {"w": "boîte", "s": 29.69, "e": 29.85}, {"w": "sur", "s": 29.85, "e": 30.01}, {"w": "la", "s": 30.01, "e": 30.17}, {"w": "table.", "s": 30.17, "e": 30.49}, {"w": "Neuf", "s": 30.49, "e": 30.81}, {"w": "cent", "s": 30.81, "e": 31.05}, {"w": "quatre-", "s": 31.05, "e": 31.29}, {"w": "vingt-", "s": 31.29, "e": 31.37}, {"w": "dix-", "s": 31.37, "e": 31.61}, {"w": "neuf", "s": 31.61, "e": 31.77}, {"w": "euros.", "s": 31.77, "e": 32.01}, {"w": "Il", "s": 32.51, "e": 32.67}, {"w": "manque", "s": 32.67, "e": 32.99}, {"w": "un", "s": 33.07, "e": 33.23}, {"w": "euro.", "s": 33.23, "e": 33.47}, {"w": "Sa", "s": 34.15, "e": 34.31}, {"w": "maman", "s": 34.31, "e": 34.47}, {"w": "le", "s": 34.47, "e": 34.55}, {"w": "regarde,", "s": 34.55, "e": 35.03}, {"w": "fatiguée.", "s": 35.03, "e": 35.59}, {"w": "Alors", "s": 35.99, "e": 36.23}, {"w": "elle", "s": 36.23, "e": 36.31}, {"w": "sort", "s": 36.31, "e": 36.55}, {"w": "sa", "s": 36.55, "e": 36.71}, {"w": "dernière", "s": 36.71, "e": 37.03}, {"w": "pièce", "s": 37.03, "e": 37.27}, {"w": "de", "s": 37.27, "e": 37.27}, {"w": "sa", "s": 37.35, "e": 37.51}, {"w": "poche,", "s": 37.51, "e": 37.83}, {"w": "et", "s": 37.91, "e": 37.91}, {"w": "elle", "s": 37.91, "e": 38.07}, {"w": "la", "s": 38.07, "e": 38.15}, {"w": "pose", "s": 38.15, "e": 38.39}, {"w": "sur", "s": 38.39, "e": 38.63}, {"w": "le", "s": 38.63, "e": 38.71}, {"w": "tas.", "s": 38.71, "e": 38.95}, {"w": "Tom", "s": 39.55, "e": 39.87}, {"w": "ouvre", "s": 39.95, "e": 40.19}, {"w": "la", "s": 40.19, "e": 40.27}, {"w": "bouche.", "s": 40.27, "e": 40.75}, {"w": "Je", "s": 41.55, "e": 41.79}, {"w": "t'aime,", "s": 41.79, "e": 42.03}, {"w": "maman.", "s": 42.19, "e": 42.27}, {"w": "Et", "s": 43.94, "e": 44.02}, {"w": "pour", "s": 44.02, "e": 44.18}, {"w": "la", "s": 44.18, "e": 44.26}, {"w": "première", "s": 44.26, "e": 44.66}, {"w": "fois,", "s": 44.66, "e": 44.9}, {"w": "la", "s": 44.98, "e": 45.14}, {"w": "ville", "s": 45.14, "e": 45.38}, {"w": "entière", "s": 45.38, "e": 45.86}, {"w": "a", "s": 45.94, "e": 46.02}, {"w": "entendu", "s": 46.02, "e": 46.42}, {"w": "un", "s": 46.42, "e": 46.5}, {"w": "silence", "s": 46.5, "e": 46.98}, {"w": "qui", "s": 46.98, "e": 47.14}, {"w": "valait", "s": 47.14, "e": 47.38}, {"w": "mille", "s": 47.46, "e": 47.78}, {"w": "euros.", "s": 47.78, "e": 48.02}, {"w": "Et", "s": 48.72, "e": 48.8}, {"w": "toi,", "s": 48.8, "e": 49.12}, {"w": "à", "s": 49.12, "e": 49.28}, {"w": "qui", "s": 49.28, "e": 49.36}, {"w": "tu", "s": 49.36, "e": 49.44}, {"w": "le", "s": 49.44, "e": 49.52}, {"w": "dirais", "s": 49.52, "e": 49.84}, {"w": "Écris-", "s": 50.14, "e": 50.38}, {"w": "le", "s": 50.38, "e": 50.46}, {"w": "en", "s": 50.46, "e": 50.54}, {"w": "commentaire…", "s": 50.54, "e": 51.1}, {"w": "ici,", "s": 51.1, "e": 51.5}, {"w": "c'est", "s": 51.5, "e": 51.66}, {"w": "gratuit.", "s": 51.66, "e": 52.06}, {"w": "Abonne-", "s": 52.44, "e": 52.68}, {"w": "toi", "s": 52.68, "e": 52.84}, {"w": "pour", "s": 52.84, "e": 52.92}, {"w": "la", "s": 52.92, "e": 53.0}, {"w": "suite.", "s": 53.0, "e": 53.4}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 54.24 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

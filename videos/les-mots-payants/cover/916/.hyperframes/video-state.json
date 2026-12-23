@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "23b2c6c9-93d6-47d1-9b0f-f2a55f08e967",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/23b2c6c9-93d6-47d1-9b0f-f2a55f08e967/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "3fbad8489659367710301cd4787db49ba95114ed77810d7b9be49641299296aa",
+      "content": "/root/.cache/hyperframes/history/23b2c6c9-93d6-47d1-9b0f-f2a55f08e967/blobs/3f/3fbad8489659367710301cd4787db49ba95114ed77810d7b9be49641299296aa"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/23b2c6c9-93d6-47d1-9b0f-f2a55f08e967/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "61231cfea8dfda7e1d2f41661513c0747a3ddc287013529e99b1f7c20dd87018",
+      "content": "/root/.cache/hyperframes/history/23b2c6c9-93d6-47d1-9b0f-f2a55f08e967/blobs/61/61231cfea8dfda7e1d2f41661513c0747a3ddc287013529e99b1f7c20dd87018"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "173dcb81-2d44-4f58-8542-1ed1d7a89803-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "173dcb81-2d44-4f58-8542-1ed1d7a89803-0",
+        "image": "/home/user/Claude-vid-o-/videos/les-mots-payants/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797985106732,
+        "contentHash": "188ac3c59ebd9498ffec518c84be57da19a5ef7dafa9816e9538a3754bc84923",
+        "revision": null,
+        "inputFingerprint": "6e09fb01a2d55a436742af22004b2369336295dc4d4f667fe91cfef472d6bd72",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
