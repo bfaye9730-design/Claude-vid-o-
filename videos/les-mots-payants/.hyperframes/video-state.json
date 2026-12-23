@@ -904,5 +904,16 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "861d9d7b-6927-45d1-8a2f-c899f30d77e7",
+      "completedAt": 1797990636336,
+      "output": "/home/user/Claude-vid-o-/videos/les-mots-payants/renders/les-mots-payants.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
