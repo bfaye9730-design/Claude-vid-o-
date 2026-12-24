@@ -1,43 +1,27 @@
 {
   "version": 1,
-  "historyId": "2775acbb-b508-44f3-b3df-2160b9313dc5",
-  "currentRevision": "755afd4b-c560-4101-8c74-344e597663c6",
+  "historyId": "6241e719-3415-4503-995a-fc969b6fe280",
+  "currentRevision": null,
   "pendingChanges": false,
   "files": {
     "assets/Montserrat.ttf": {
       "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
-      "content": "/root/.cache/hyperframes/history/2775acbb-b508-44f3-b3df-2160b9313dc5/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
-    },
-    "assets/bg.png": {
-      "hash": "6f68843a4f0aa025aadcde2b4f9f350caab8dfb51f971a80de484b8456d2fda6",
-      "content": "/root/.cache/hyperframes/history/2775acbb-b508-44f3-b3df-2160b9313dc5/blobs/6f/6f68843a4f0aa025aadcde2b4f9f350caab8dfb51f971a80de484b8456d2fda6"
+      "content": "/root/.cache/hyperframes/history/6241e719-3415-4503-995a-fc969b6fe280/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
     },
     "assets/gsap.min.js": {
       "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
-      "content": "/root/.cache/hyperframes/history/2775acbb-b508-44f3-b3df-2160b9313dc5/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+      "content": "/root/.cache/hyperframes/history/6241e719-3415-4503-995a-fc969b6fe280/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
     },
     "index.html": {
-      "hash": "07c7409fa1e786c9fc2aa16729658f50c1b8f1714283989af14d53a278836600",
-      "content": "/root/.cache/hyperframes/history/2775acbb-b508-44f3-b3df-2160b9313dc5/blobs/07/07c7409fa1e786c9fc2aa16729658f50c1b8f1714283989af14d53a278836600"
+      "hash": "523b568dd096d26756535cf2996914edaa07d646d0a5898a723e0ff51227f545",
+      "content": "/root/.cache/hyperframes/history/6241e719-3415-4503-995a-fc969b6fe280/blobs/52/523b568dd096d26756535cf2996914edaa07d646d0a5898a723e0ff51227f545"
+    },
+    "assets/bg.png": {
+      "hash": "2ef6465b630b6acd18529bc7a7ed2360398c6caf42e5699d225109ff4ee6c34a",
+      "content": "/root/.cache/hyperframes/history/6241e719-3415-4503-995a-fc969b6fe280/blobs/2e/2ef6465b630b6acd18529bc7a7ed2360398c6caf42e5699d225109ff4ee6c34a"
     }
   },
-  "revisions": {
-    "755afd4b-c560-4101-8c74-344e597663c6": {
-      "actor": {
-        "kind": "outside",
-        "name": "Outside"
-      },
-      "label": "Changed outside the app",
-      "startedAt": 1797934184930,
-      "endedAt": 1797934184931,
-      "files": {
-        "index.html": {
-          "before": "/root/.cache/hyperframes/history/2775acbb-b508-44f3-b3df-2160b9313dc5/blobs/dd/dd8b8bdcd45fb86815ba5de1a5d0c46ed15c23c60e9f693e6b028d526313ccc8",
-          "after": "/root/.cache/hyperframes/history/2775acbb-b508-44f3-b3df-2160b9313dc5/blobs/07/07c7409fa1e786c9fc2aa16729658f50c1b8f1714283989af14d53a278836600"
-        }
-      }
-    }
-  },
+  "revisions": {},
   "checks": {
     "latest": null,
     "revisions": {},
@@ -46,14 +30,14 @@
   "snapshots": {
     "latest": {
       "revision": null,
-      "id": "940f15f8-8970-4683-b350-357b1cdc271d-0"
+      "id": "62d65260-2135-4c93-87fc-a5f5ca075e19-0"
     },
     "revisions": {},
     "unversioned": [
       {
         "scope": "full",
-        "id": "940f15f8-8970-4683-b350-357b1cdc271d-0",
-        "image": "/home/user/Claude-vid-o-/videos/defi-anniversaire/cover/34/snap/frame-00-at-0.5s.png",
+        "id": "62d65260-2135-4c93-87fc-a5f5ca075e19-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-desafio-aniversario/cover/34/snap/frame-00-at-0.5s.png",
         "time": 0.5,
         "metadata": {
           "width": 1080,
@@ -63,10 +47,10 @@
           "warnings": [],
           "partial": false
         },
-        "createdAt": 1797934186745,
-        "contentHash": "af83d4e9e59e71593c7bd9d6a10b5cdd9405d619ae792a28c19e148a1bd35cc7",
+        "createdAt": 1798118995531,
+        "contentHash": "10053439e496c4be2de62e35dcd5e13a72af19125b3d0d0d3caeac94dbd8f719",
         "revision": null,
-        "inputFingerprint": "624d66d1ac934bb1732d535c8f26a3f7f3f5e7ac175418bfd57d04f4aef76804",
+        "inputFingerprint": "f9282dea35a8fe20faebc6fe321d492ed286da5773b18f42b65811187a3f9a76",
         "inputScope": "local-project-files",
         "attribution": "inputs-changed"
       }

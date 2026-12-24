@@ -1007,5 +1007,18 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "645e18a7-8e40-4f21-bbd6-ac52082510be",
+      "completedAt": 1798118603412,
+      "output": "/home/user/Claude-vid-o-/videos/br-desafio-mes/renders/br-desafio-mes.mp4",
+      "status": "completed",
+      "revision": "99473307-1644-4ea0-a194-2b0e4cd3e80e"
+    },
+    "retainedRevisions": [
+      "99473307-1644-4ea0-a194-2b0e4cd3e80e"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }

@@ -1154,5 +1154,18 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "d569fb64-6972-4bf5-8a98-f9f80e0cacdd",
+      "completedAt": 1798118895661,
+      "output": "/home/user/Claude-vid-o-/videos/br-desafio-aniversario/renders/br-desafio-aniversario.mp4",
+      "status": "completed",
+      "revision": "33fac98e-d0f9-44ca-b686-3aacd96a1d98"
+    },
+    "retainedRevisions": [
+      "33fac98e-d0f9-44ca-b686-3aacd96a1d98"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
