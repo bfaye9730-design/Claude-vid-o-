@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>誕生日チャレンジ</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.woff2") format("woff2"); font-weight: 100 900; }
+    </style>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 1660px; text-align: center; font-weight: 900; font-size: 70px; line-height: 1.2;
+         color: #fff; -webkit-text-stroke: 12px #1a1a1a; paint-order: stroke fill; text-shadow: 0 6px 14px rgba(0,0,0,0.45); }
+      #hook { position: absolute; left: 50%; top: 250px; width: 1000px; text-align: center; transform-origin: 50% 50%; font-weight: 900; font-size: 92px; line-height: 1.18; color: #fff;
+         -webkit-text-stroke: 16px #1a1a1a; paint-order: stroke fill; text-shadow: 0 8px 18px rgba(0,0,0,0.5); }
+      #hook b { color: #ffe14d; font-size: 118px; }
+      #cta { position: absolute; left: 50%; top: 1360px; width: 1000px; text-align: center; transform-origin: 50% 50%; opacity: 0; }
+      #cta .c1 { display: inline-block; background: #e52b2b; color: #fff; font-weight: 900; font-size: 66px; padding: 22px 46px; border-radius: 60px; box-shadow: 0 10px 0 #9c1414, 0 16px 30px rgba(0,0,0,0.35); }
+      #cta .c2 { margin-top: 34px; color: #fff; font-weight: 900; font-size: 60px; -webkit-text-stroke: 12px #1a1a1a; paint-order: stroke fill; }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .xb { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.2" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="44.2" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="44.2" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="44.2" data-track-index="2"><div id="cap"></div><div id="hook"></div><div id="cta"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="44.2" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="44.2" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "誕生日を当てたら、即アウト！", "c": [0.15, 0.15, 0.15, 0.745, 0.758, 0.758, 0.81, 0.81, 0.81, 1.07, 1.49, 1.49, 1.49, 1.49], "s": 0.15, "e": 1.91}, {"k": "d1", "t": "3月3日！10月21日！6月14日！", "c": [1.91, 2.11, 2.29, 2.49, 2.49, 2.75, 2.75, 3.11, 3.27, 3.27, 3.69, 3.69, 4.09, 4.43, 4.69, 4.69, 4.99, 4.99], "s": 1.91, "e": 5.43}, {"k": "k1", "t": "いたっ！まだまだいくよ！", "c": [5.43, 5.43, 5.43, 5.43, 6.05, 6.05, 6.05, 6.05, 6.05, 6.05, 6.05, 6.05], "s": 5.43, "e": 7.07}, {"k": "sub", "t": "チャンネル登録してない人も、アウト！", "c": [7.07, 7.07, 7.07, 7.07, 7.07, 7.31, 7.31, 7.59, 7.59, 7.59, 7.59, 7.99, 8.13, 8.13, 8.31, 8.31, 8.31, 8.31], "s": 7.07, "e": 8.93}, {"k": "life", "t": "でも特別に、ライフ1つと、3秒あげる！", "c": [8.93, 8.93, 9.13, 9.13, 9.45, 9.45, 9.73, 9.73, 9.73, 10.29, 10.45, 10.45, 10.45, 10.73, 11.05, 11.283, 11.283, 11.283, 11.283], "s": 8.93, "e": 11.737}, {"k": "cnt", "t": "いち！に！さん！", "c": [11.737, 11.737, 11.737, 12.23, 12.23, 12.477, 12.477, 12.477], "s": 11.737, "e": 12.97}, {"k": "thx", "t": "ありがとう！", "c": [12.97, 12.97, 12.97, 12.97, 12.97, 12.97], "s": 12.97, "e": 14.11}, {"k": "d2", "t": "4月8日！12月25日！8月30日！", "c": [14.11, 14.35, 14.55, 14.75, 14.75, 14.93, 14.93, 15.37, 15.61, 15.61, 16.09, 16.09, 16.41, 16.87, 17.17, 17.17, 17.41, 17.41], "s": 14.11, "e": 18.01}, {"k": "k2", "t": "オッケー、次！", "c": [18.01, 18.01, 18.01, 18.01, 18.01, 18.73, 18.73], "s": 18.01, "e": 19.47}, {"k": "bat", "t": "スマホの充電を見て。最後の数字が7なら、アウト！", "c": [19.47, 19.47, 19.47, 19.87, 19.99, 19.99, 20.25, 20.39, 20.39, 20.39, 21.05, 21.05, 21.27, 21.39, 21.39, 21.79, 21.91, 22.11, 22.11, 22.11, 22.33, 22.33, 22.33, 22.33], "s": 19.47, "e": 22.87}, {"k": "d3", "t": "1月1日！5月19日！11月11日！", "c": [22.87, 23.17, 23.37, 23.63, 23.63, 23.99, 24.35, 24.59, 24.59, 24.89, 24.89, 25.27, 25.27, 25.75, 26.07, 26.07, 26.43, 26.43], "s": 22.87, "e": 26.83}, {"k": "alive", "t": "まだ生きてる？", "c": [26.83, 26.83, 27.395, 27.395, 27.67, 27.67, 27.67], "s": 26.83, "e": 27.897}, {"k": "share", "t": "共有ボタンを押して。最初のアプリがLINEなら、アウト！", "c": [27.897, 27.897, 28.63, 28.63, 28.63, 28.93, 29.03, 29.03, 29.17, 29.17, 29.55, 29.55, 30.07, 30.15, 30.15, 30.15, 30.39, 30.478, 30.478, 30.478, 30.478, 30.83, 30.83, 30.83, 30.97, 30.97, 30.97, 30.97], "s": 27.897, "e": 31.64}, {"k": "leg", "t": "生き残ったら、伝説！", "c": [31.64, 31.64, 31.64, 31.64, 32.31, 32.31, 32.31, 32.51, 32.51, 32.51], "s": 31.64, "e": 32.97}, {"k": "friend", "t": "この動画を親友に送って。誕生日を当てたら、ラーメンおごりね！", "c": [32.97, 32.97, 33.57, 33.57, 33.79, 33.975, 33.975, 34.545, 34.56, 34.56, 34.79, 34.79, 34.99, 34.99, 34.99, 35.825, 35.838, 35.838, 35.93, 35.93, 35.93, 36.17, 36.17, 36.17, 36.17, 36.73, 36.73, 36.73, 36.73, 36.73], "s": 32.97, "e": 37.11}, {"k": "cmt", "t": "コメントに誕生日を書いて。次回、当ててみせる！", "c": [37.11, 37.11, 37.11, 37.11, 37.69, 37.81, 37.81, 37.81, 38.27, 38.35, 38.35, 38.52, 38.52, 38.785, 38.785, 38.785, 39.32, 39.32, 39.59, 39.59, 39.59, 39.59, 39.59], "s": 37.11, "e": 40.01}, {"k": "cta", "t": "チャンネル登録して、次も挑戦してね！", "c": [40.01, 40.01, 40.01, 40.01, 40.01, 40.39, 40.39, 40.73, 40.73, 40.73, 40.93, 41.43, 41.57, 41.57, 41.95, 41.95, 41.95, 41.95], "s": 40.01, "e": 44.2}], DUR: 44.2, THEME: 1 };
+     window.__hf = window.__hf || {};
+     window.__hf.buildReady = window.__hf.buildReady || {};
+     window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+     const tl = gsap.timeline({ paused: true });
+     tl.set({}, {}, window.EP.DUR);
+     window.__timelines = window.__timelines || {};
+     window.__timelines["main"] = tl;
+   </script>
+   <script type="module" src="assets/ep.js"></script>
+ </body>
+</html>

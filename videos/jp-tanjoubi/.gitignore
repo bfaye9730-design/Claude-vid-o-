@@ -1,0 +1,7 @@
+snaps/
+**/snaps/
+renders/work-*/
+renders/.*
+.hyperframes/
+**/.hyperframes/
+vo/*.wav

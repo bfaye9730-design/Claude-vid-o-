@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>干支チャレンジ</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.woff2") format("woff2"); font-weight: 100 900; }
+    </style>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 1660px; text-align: center; font-weight: 900; font-size: 70px; line-height: 1.2;
+         color: #fff; -webkit-text-stroke: 12px #1a1a1a; paint-order: stroke fill; text-shadow: 0 6px 14px rgba(0,0,0,0.45); }
+      #hook { position: absolute; left: 50%; top: 250px; width: 1000px; text-align: center; transform-origin: 50% 50%; font-weight: 900; font-size: 92px; line-height: 1.18; color: #fff;
+         -webkit-text-stroke: 16px #1a1a1a; paint-order: stroke fill; text-shadow: 0 8px 18px rgba(0,0,0,0.5); }
+      #hook b { color: #ffe14d; font-size: 118px; }
+      #cta { position: absolute; left: 50%; top: 1360px; width: 1000px; text-align: center; transform-origin: 50% 50%; opacity: 0; }
+      #cta .c1 { display: inline-block; background: #e52b2b; color: #fff; font-weight: 900; font-size: 66px; padding: 22px 46px; border-radius: 60px; box-shadow: 0 10px 0 #9c1414, 0 16px 30px rgba(0,0,0,0.35); }
+      #cta .c2 { margin-top: 34px; color: #fff; font-weight: 900; font-size: 60px; -webkit-text-stroke: 12px #1a1a1a; paint-order: stroke fill; }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .xb { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.85" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="35.85" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="35.85" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="35.85" data-track-index="2"><div id="cap"></div><div id="hook"></div><div id="cta"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="35.85" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="35.85" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "あなたの干支を当てたら、即アウト！", "c": [0.15, 0.15, 0.15, 0.15, 0.57, 0.57, 0.77, 0.86, 0.86, 1.01, 1.01, 1.01, 1.39, 1.61, 1.61, 1.61, 1.61], "s": 0.15, "e": 2.13}, {"k": "d1", "t": "辰年！午年！寅年！", "c": [2.13, 2.13, 2.13, 2.83, 2.83, 2.83, 3.43, 3.43, 3.43], "s": 2.13, "e": 4.03}, {"k": "k1", "t": "いたっ！まだまだいくよ！", "c": [4.03, 4.03, 4.03, 4.03, 4.41, 4.41, 4.41, 4.41, 4.41, 4.41, 4.41, 4.41], "s": 4.03, "e": 5.35}, {"k": "sub", "t": "チャンネル登録してない人も、アウト！", "c": [5.35, 5.35, 5.35, 5.35, 5.35, 5.57, 5.57, 5.87, 5.87, 5.87, 5.87, 6.29, 6.47, 6.47, 6.65, 6.65, 6.65, 6.65], "s": 5.35, "e": 7.19}, {"k": "life", "t": "でも特別に、ライフ1つと、3秒あげる！", "c": [7.19, 7.19, 7.41, 7.41, 7.75, 7.75, 8.21, 8.21, 8.21, 8.47, 8.63, 8.63, 8.63, 8.93, 9.23, 9.48, 9.48, 9.48, 9.48], "s": 7.19, "e": 9.903}, {"k": "cnt", "t": "いち！に！さん！", "c": [9.903, 9.903, 9.903, 10.37, 10.37, 10.603, 10.603, 10.603], "s": 9.903, "e": 11.07}, {"k": "thx", "t": "ありがとう！", "c": [11.07, 11.07, 11.07, 11.07, 11.07, 11.07], "s": 11.07, "e": 11.87}, {"k": "d2", "t": "卯年！巳年！申年！", "c": [11.87, 11.87, 11.87, 12.41, 12.41, 12.41, 13.65, 13.65, 13.65], "s": 11.87, "e": 14.25}, {"k": "k2", "t": "次！", "c": [14.25, 14.25], "s": 14.25, "e": 14.45}, {"k": "bat", "t": "冬生まれの人は、アウト！", "c": [14.45, 14.845, 14.845, 14.845, 15.13, 15.23, 15.35, 15.35, 15.55, 15.55, 15.55, 15.55], "s": 14.45, "e": 16.05}, {"k": "d3", "t": "子年！酉年！亥年！", "c": [16.05, 16.05, 16.05, 16.91, 16.91, 16.91, 17.59, 17.59, 17.59], "s": 16.05, "e": 18.21}, {"k": "alive", "t": "まだ生きてる？", "c": [18.21, 18.21, 18.535, 18.535, 18.73, 18.73, 18.73], "s": 18.21, "e": 18.917}, {"k": "share", "t": "共有ボタンを押して。最初のアプリがLINEなら、アウト！", "c": [18.917, 18.917, 19.45, 19.45, 19.45, 19.77, 19.89, 19.89, 20.06, 20.06, 20.15, 20.15, 20.65, 20.75, 20.75, 20.75, 20.99, 21.082, 21.082, 21.082, 21.082, 21.45, 21.45, 21.45, 21.73, 21.73, 21.73, 21.73], "s": 18.917, "e": 22.41}, {"k": "leg", "t": "丑年、未年、戌年…生き残ったら、伝説！", "c": [22.41, 22.41, 22.41, 23.07, 23.07, 23.07, 23.81, 23.81, 23.81, 24.5, 24.5, 24.5, 24.5, 25.23, 25.23, 25.23, 25.71, 25.71, 25.71], "s": 22.41, "e": 26.05}, {"k": "friend", "t": "この動画を友達に送って。干支を当てたら、ラーメンおごりね！", "c": [26.05, 26.05, 26.43, 26.43, 26.67, 26.83, 26.83, 27.15, 27.243, 27.243, 27.55, 27.55, 27.67, 27.67, 27.67, 28.17, 28.17, 28.33, 28.33, 28.33, 28.75, 28.75, 28.75, 28.75, 29.13, 29.13, 29.13, 29.13, 29.13], "s": 26.05, "e": 29.55}, {"k": "cmt", "t": "コメントに干支と誕生日を書いて！", "c": [29.55, 29.55, 29.55, 29.55, 29.55, 29.55, 29.55, 29.55, 29.55, 29.55, 29.55, 29.55, 30.09, 30.09, 30.09, 30.09], "s": 29.55, "e": 31.57}, {"k": "cta", "t": "チャンネル登録して、次も挑戦してね！", "c": [31.57, 31.57, 31.57, 31.57, 31.57, 31.95, 31.95, 32.29, 32.29, 32.29, 32.81, 32.97, 33.13, 33.13, 33.51, 33.51, 33.51, 33.51], "s": 31.57, "e": 35.85}], DUR: 35.85, THEME: 3 };
+     window.__hf = window.__hf || {};
+     window.__hf.buildReady = window.__hf.buildReady || {};
+     window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+     const tl = gsap.timeline({ paused: true });
+     tl.set({}, {}, window.EP.DUR);
+     window.__timelines = window.__timelines || {};
+     window.__timelines["main"] = tl;
+   </script>
+   <script type="module" src="assets/ep.js"></script>
+ </body>
+</html>
