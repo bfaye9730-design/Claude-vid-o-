@@ -999,5 +999,18 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "21754cc6-21fc-4efe-8cb5-672b1130e581",
+      "completedAt": 1798127236242,
+      "output": "/home/user/Claude-vid-o-/videos/br-desafio-dia/renders/br-desafio-dia.mp4",
+      "status": "completed",
+      "revision": "819f067d-ce07-47d7-aba2-6abe6cdcb827"
+    },
+    "retainedRevisions": [
+      "819f067d-ce07-47d7-aba2-6abe6cdcb827"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }

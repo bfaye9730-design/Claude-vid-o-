@@ -999,5 +999,18 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "0e3adccc-a30f-416d-8901-d8f4dabd9722",
+      "completedAt": 1798127244630,
+      "output": "/home/user/Claude-vid-o-/videos/br-desafio-mae/renders/br-desafio-mae.mp4",
+      "status": "completed",
+      "revision": "bba43d38-1872-453a-92b9-df6fe760e941"
+    },
+    "retainedRevisions": [
+      "bba43d38-1872-453a-92b9-df6fe760e941"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
