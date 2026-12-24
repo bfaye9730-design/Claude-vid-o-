@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>残りの言葉</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.7" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.7" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.7" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.7" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.7" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.7" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この世界では、一生で話せる言葉の数が、手首に表示される。", "c": [0.15, 0.15, 0.35, 0.35, 0.55, 0.55, 0.55, 0.89, 0.89, 1.43, 1.57, 1.57, 1.91, 2.015, 2.015, 2.33, 2.45, 2.59, 2.59, 2.95, 2.95, 3.85, 4.05, 4.05, 4.05, 4.55, 4.55, 4.55], "s": 0.15, "e": 4.73}, {"k": "ex1", "t": "先生は、テストのために言葉を節約する。", "c": [4.73, 4.73, 5.67, 5.67, 6.57, 6.57, 6.57, 7.03, 7.03, 7.03, 7.03, 7.515, 7.515, 7.95, 8.057, 8.057, 8.49, 8.49, 8.49], "s": 4.73, "e": 8.75}, {"k": "ex2", "t": "ユーチューバーは、二十歳で言葉がなくなる。", "c": [8.75, 8.75, 8.75, 8.75, 8.75, 8.75, 8.75, 9.47, 9.47, 9.61, 9.61, 9.61, 9.61, 10.2, 10.2, 10.65, 10.65, 10.65, 10.65, 10.65, 10.65], "s": 8.75, "e": 11.91}, {"k": "intro", "t": "サクラは、おばあちゃんと二人で暮らしていた。", "c": [11.91, 11.91, 11.91, 12.23, 12.23, 12.55, 12.55, 12.55, 12.55, 12.55, 12.55, 12.55, 13.785, 13.785, 14.13, 14.25, 14.25, 14.25, 14.56, 14.56, 14.56, 14.56], "s": 11.91, "e": 15.59}, {"k": "never", "t": "おばあちゃんは、まったく話さなかった。", "c": [15.59, 15.59, 15.59, 15.59, 15.59, 15.59, 15.59, 15.59, 16.47, 16.47, 16.47, 16.47, 17.03, 17.03, 17.41, 17.41, 17.41, 17.41, 17.41], "s": 15.59, "e": 17.77}, {"k": "t1", "t": "「おやすみ」も言わない。", "c": [17.77, 17.77, 17.77, 17.77, 17.77, 17.77, 18.45, 18.58, 18.58, 18.83, 18.83, 18.83], "s": 17.77, "e": 19.61}, {"k": "t2", "t": "賞をとっても、「すごいね」も言わない。", "c": [19.61, 20.03, 20.03, 20.03, 20.03, 20.03, 20.03, 20.03, 20.59, 20.59, 20.59, 20.59, 20.59, 21.31, 21.45, 21.45, 21.71, 21.71, 21.71], "s": 19.61, "e": 22.45}, {"k": "t3", "t": "誕生日にも、ただうなずくだけ。", "c": [22.45, 22.45, 22.45, 23.09, 23.09, 23.09, 23.51, 23.51, 23.51, 23.51, 23.51, 23.51, 23.51, 23.51, 23.51], "s": 22.45, "e": 26.07}, {"k": "cry", "t": "「おばあちゃんは、私のこと、好きじゃないんだ」サクラは泣いた。", "c": [26.07, 26.07, 26.07, 26.07, 26.07, 26.07, 26.07, 26.07, 26.07, 27.01, 28.01, 28.01, 28.01, 28.01, 28.605, 28.605, 28.95, 28.95, 28.95, 28.95, 28.95, 28.95, 28.95, 30.19, 30.19, 30.19, 30.55, 30.74, 30.74, 31.09, 31.09], "s": 26.07, "e": 31.25}, {"k": "laugh", "t": "友達は笑った。「言葉がもったいないんでしょ」", "c": [31.25, 31.25, 32.31, 32.47, 32.47, 32.86, 32.86, 32.86, 33.152, 33.152, 34.03, 34.03, 34.03, 34.03, 34.03, 34.03, 34.03, 34.03, 34.03, 34.03, 34.03, 34.03], "s": 31.25, "e": 35.65}, {"k": "box", "t": "その夜、サクラは古い箱を見つけた。", "c": [35.65, 35.65, 36.01, 36.01, 36.21, 36.21, 36.21, 37.37, 37.523, 37.523, 37.97, 38.19, 38.31, 38.31, 38.55, 38.55, 38.55], "s": 35.65, "e": 38.83}, {"k": "paper", "t": "病院の書類。", "c": [38.83, 38.83, 39.37, 39.47, 39.47, 39.47], "s": 38.83, "e": 39.87}, {"k": "zero", "t": "サクラは生まれたとき、手首の数字が、ゼロだった。", "c": [39.87, 39.87, 39.87, 40.31, 40.47, 40.47, 40.47, 40.8, 40.8, 40.8, 40.8, 41.69, 41.69, 42.19, 42.317, 42.317, 42.73, 42.73, 42.89, 42.89, 43.41, 43.41, 43.41, 43.41], "s": 39.87, "e": 43.87}, {"k": "gave", "t": "おばあちゃんの言葉が、全部、サクラに移されていた。", "c": [43.87, 43.87, 43.87, 43.87, 43.87, 43.87, 43.87, 45.09, 45.09, 45.45, 45.45, 45.77, 45.77, 45.77, 46.71, 46.71, 46.71, 47.29, 47.41, 47.41, 47.81, 47.81, 47.81, 47.81, 47.81], "s": 43.87, "e": 48.73}, {"k": "gzero", "t": "おばあちゃんの数字は、十年前から、ゼロだった。", "c": [48.73, 48.73, 48.73, 48.73, 48.73, 48.73, 48.73, 49.523, 49.523, 49.89, 49.89, 50.09, 50.09, 50.09, 50.67, 50.67, 50.67, 51.29, 51.29, 51.67, 51.67, 51.67, 51.67], "s": 48.73, "e": 52.99}, {"k": "hosp", "t": "病院のベッドで、おばあちゃんは、サクラの手をにぎった。", "c": [52.99, 52.99, 53.53, 53.65, 53.65, 53.65, 53.91, 53.91, 54.05, 54.05, 54.05, 54.05, 54.05, 54.05, 54.05, 54.05, 54.85, 54.85, 54.85, 55.29, 55.47, 55.63, 55.63, 55.63, 55.63, 55.63, 55.63], "s": 52.99, "e": 56.21}, {"k": "one", "t": "サクラの数字が、一つ減った。", "c": [56.21, 56.21, 56.21, 56.63, 56.743, 56.743, 57.13, 57.13, 57.263, 57.263, 57.74, 57.74, 58.08, 58.08], "s": 56.21, "e": 58.21}, {"k": "love", "t": "「だいすき」", "c": [58.21, 58.21, 58.21, 58.21, 58.21, 58.21], "s": 58.21, "e": 58.81}], DUR: 59.7 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

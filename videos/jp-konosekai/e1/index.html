@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>光るお弁当</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.69" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.69" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.69" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.69" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.69" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.69" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この世界では、お弁当は、込められた愛の分だけ光る。", "c": [0.15, 0.15, 0.31, 0.31, 0.51, 0.51, 0.51, 0.83, 1.55, 1.55, 1.83, 1.83, 2.03, 2.03, 2.79, 2.79, 2.79, 3.13, 3.25, 3.41, 3.57, 3.57, 3.79, 3.79, 3.79], "s": 0.15, "e": 4.49}, {"k": "ex1", "t": "コンビニ弁当は、まったく光らない。", "c": [4.49, 4.49, 4.49, 4.49, 5.01, 5.01, 5.33, 5.33, 5.57, 5.57, 5.57, 5.57, 6.53, 6.53, 6.85, 6.85, 6.85], "s": 4.49, "e": 7.07}, {"k": "ex2", "t": "新婚さんのお弁当は、まぶしすぎて見えない。", "c": [7.07, 7.07, 7.79, 7.79, 7.79, 7.79, 8.21, 8.21, 8.49, 8.49, 8.79, 8.79, 8.79, 8.79, 8.79, 8.79, 9.96, 9.96, 10.23, 10.23, 10.23], "s": 7.07, "e": 10.51}, {"k": "intro", "t": "ハルトのお弁当は、毎日クラスで一番光っていた。", "c": [10.51, 10.51, 10.51, 11.11, 11.11, 11.33, 11.33, 11.61, 11.61, 11.87, 11.87, 12.81, 12.81, 12.81, 13.21, 13.31, 13.31, 13.71, 13.71, 14.02, 14.02, 14.02, 14.02], "s": 10.51, "e": 14.35}, {"k": "mama", "t": "「ママが作ってくれるんだ！」", "c": [14.35, 14.35, 14.35, 15.05, 15.155, 15.155, 15.44, 15.44, 15.44, 15.44, 15.44, 15.44, 15.44, 15.44], "s": 14.35, "e": 16.01}, {"k": "far", "t": "ママは遠くで働いている、とパパは言った。", "c": [16.01, 16.01, 16.85, 16.97, 16.97, 17.35, 17.425, 17.425, 17.78, 17.78, 17.78, 17.78, 18.11, 18.75, 18.75, 19.05, 19.17, 19.17, 19.17, 19.17], "s": 16.01, "e": 19.51}, {"k": "quiet", "t": "パパは無口だった。", "c": [19.51, 19.51, 20.25, 20.37, 20.37, 20.67, 20.67, 20.67, 20.67], "s": 19.51, "e": 21.17}, {"k": "three", "t": "「おはよう」も、「おかえり」も、「好き」も言わない。", "c": [21.17, 21.17, 21.17, 21.17, 21.17, 21.17, 21.97, 21.97, 21.97, 22.19, 22.19, 22.19, 22.19, 22.19, 23.11, 23.11, 23.11, 23.52, 23.52, 23.52, 24.03, 24.15, 24.15, 24.41, 24.41, 24.41], "s": 21.17, "e": 24.71}, {"k": "shout", "t": "ある夜、ハルトは叫んだ。「ママは愛してくれるのに、パパは何もしない！」", "c": [24.71, 24.71, 25.85, 25.85, 26.03, 26.03, 26.03, 26.59, 26.697, 26.697, 27.04, 27.04, 27.04, 27.51, 27.51, 27.93, 28.14, 28.14, 28.29, 28.29, 28.29, 28.29, 28.29, 28.29, 28.29, 28.91, 28.91, 29.63, 29.77, 29.77, 30.02, 30.02, 30.02, 30.02, 30.02], "s": 24.71, "e": 30.37}, {"k": "silent", "t": "パパは、何も言わなかった。", "c": [30.37, 30.37, 30.85, 30.85, 31.03, 31.03, 31.44, 31.44, 31.71, 31.71, 31.71, 31.71, 31.71], "s": 30.37, "e": 32.05}, {"k": "four", "t": "朝の四時、台所の音で目が覚めた。", "c": [32.05, 32.43, 32.43, 32.43, 32.43, 32.93, 32.93, 33.37, 33.59, 33.75, 33.91, 34.09, 34.21, 34.21, 34.45, 34.45], "s": 32.05, "e": 34.59}, {"k": "papa", "t": "パパがいた。", "c": [34.59, 34.59, 35.31, 35.31, 35.31, 35.31], "s": 34.59, "e": 35.65}, {"k": "apron", "t": "ママのエプロンをつけて、お弁当を作っていた。", "c": [35.65, 35.65, 36.43, 36.53, 36.53, 36.53, 36.53, 36.89, 36.89, 36.89, 36.89, 36.89, 37.67, 37.99, 37.99, 38.27, 38.39, 38.39, 38.7, 38.7, 38.7, 38.7], "s": 35.65, "e": 39.03}, {"k": "glow", "t": "その手の中で、お弁当がまぶしく光っていた。", "c": [39.03, 39.03, 39.79, 39.79, 40.05, 40.21, 40.21, 40.39, 40.71, 40.71, 40.99, 40.99, 40.99, 40.99, 40.99, 41.57, 41.57, 41.9, 41.9, 41.9, 41.9], "s": 39.03, "e": 42.23}, {"k": "letters", "t": "ゴミ箱には、「ママより」と書いた手紙の練習が、山ほど。", "c": [42.23, 42.23, 42.97, 43.17, 43.17, 43.17, 43.17, 43.37, 43.37, 44.27, 44.27, 44.27, 44.47, 44.59, 44.59, 44.82, 44.97, 44.97, 45.23, 45.37, 45.37, 45.71, 45.71, 45.93, 46.25, 46.25, 46.25], "s": 42.23, "e": 46.51}, {"k": "dead", "t": "ママは三年前に、亡くなっていた。", "c": [46.51, 46.51, 47.27, 47.397, 47.397, 47.397, 47.87, 47.87, 48.16, 48.16, 48.57, 48.57, 48.57, 48.57, 48.57, 48.57], "s": 46.51, "e": 49.11}, {"k": "open", "t": "次の日、ハルトはお弁当を開けて、小さく言った。", "c": [49.11, 49.11, 50.47, 50.47, 50.67, 50.67, 50.67, 51.43, 51.43, 51.67, 51.67, 51.97, 52.043, 52.043, 52.29, 52.29, 52.68, 52.68, 52.68, 53.44, 53.44, 53.44, 53.44], "s": 49.11, "e": 53.83}, {"k": "itad", "t": "「いただきます、パパ」", "c": [53.83, 53.83, 53.83, 53.83, 53.83, 53.83, 53.83, 53.83, 54.81, 54.81, 54.81], "s": 53.83, "e": 55.61}, {"k": "end", "t": "お弁当は、今までで一番、まぶしく光った。", "c": [55.61, 55.81, 55.81, 56.11, 56.11, 56.33, 56.33, 56.33, 57.19, 57.35, 57.35, 57.35, 57.79, 57.79, 57.79, 57.79, 58.37, 58.37, 58.72, 58.72], "s": 55.61, "e": 59.32}], DUR: 59.69 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

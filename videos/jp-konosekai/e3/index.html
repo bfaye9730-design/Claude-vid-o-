@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>雨のお姉ちゃん</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.69" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.69" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.69" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.69" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.69" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.69" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この世界では、誰かを守るたびに、自分の上にだけ雨が降る。", "c": [0.15, 0.15, 0.35, 0.35, 0.57, 0.57, 0.57, 0.89, 0.89, 1.91, 2.01, 2.01, 2.39, 2.39, 2.39, 2.39, 3.01, 3.01, 3.69, 3.83, 3.83, 4.13, 4.13, 4.31, 4.59, 4.76, 4.76, 4.76], "s": 0.15, "e": 5.43}, {"k": "ex1", "t": "消防士さんは、一年中びしょぬれ。", "c": [5.43, 5.43, 5.43, 6.01, 6.01, 6.01, 6.01, 6.39, 6.39, 6.39, 7.57, 7.57, 7.57, 7.57, 7.57, 7.57], "s": 5.43, "e": 8.23}, {"k": "ex2", "t": "政治家は、いつもカラカラだ。", "c": [8.23, 8.23, 8.23, 9.13, 9.13, 9.37, 9.37, 9.37, 10.23, 10.23, 10.23, 10.23, 10.67, 10.67], "s": 8.23, "e": 10.93}, {"k": "intro", "t": "ユキのお姉ちゃん、メイは、いつも濡れていた。", "c": [10.93, 10.93, 11.65, 11.65, 11.96, 11.96, 11.96, 11.96, 11.96, 12.31, 12.31, 12.73, 12.73, 12.91, 12.91, 12.91, 13.85, 13.85, 14.06, 14.06, 14.06, 14.06], "s": 10.93, "e": 14.39}, {"k": "cold", "t": "いつも、かぜをひいていた。", "c": [14.39, 14.39, 14.39, 14.39, 14.99, 14.99, 14.99, 14.99, 14.99, 14.99, 14.99, 14.99, 14.99], "s": 14.39, "e": 16.03}, {"k": "umb0", "t": "でも、傘は一度もささなかった。", "c": [16.03, 16.03, 16.03, 16.89, 17.65, 17.89, 17.89, 18.25, 18.25, 18.25, 18.25, 18.25, 18.25, 18.25, 18.25], "s": 16.03, "e": 18.99}, {"k": "t1", "t": "文化祭にも来ない。", "c": [18.99, 18.99, 18.99, 19.61, 19.61, 19.91, 19.91, 19.91, 19.91], "s": 18.99, "e": 20.29}, {"k": "t2", "t": "卒業式にも来ない。", "c": [20.29, 20.29, 20.29, 21.37, 21.37, 21.65, 21.65, 21.65, 21.65], "s": 20.29, "e": 22.41}, {"k": "t3", "t": "ユキの誕生日にも、遅れて来た。", "c": [22.41, 22.41, 22.75, 22.87, 22.87, 22.87, 23.35, 23.35, 23.35, 23.623, 23.623, 24.01, 24.09, 24.09, 24.09], "s": 22.41, "e": 25.41}, {"k": "shame", "t": "「お姉ちゃん、はずかしいよ！いつもびしょぬれで！」", "c": [25.41, 25.41, 25.78, 25.78, 25.78, 25.78, 25.78, 26.05, 26.05, 26.05, 26.05, 26.05, 26.05, 26.05, 26.89, 26.89, 26.89, 26.89, 26.89, 26.89, 26.89, 26.89, 26.89, 26.89, 26.89], "s": 25.41, "e": 28.05}, {"k": "smile", "t": "メイは、笑ってごまかした。", "c": [28.05, 28.05, 28.81, 28.81, 28.99, 28.99, 29.4, 29.4, 29.4, 29.4, 29.4, 29.4, 29.4], "s": 28.05, "e": 30.05}, {"k": "ok", "t": "「大丈夫、ただの雨だよ」", "c": [30.05, 30.05, 30.05, 30.05, 30.05, 31.61, 31.61, 31.61, 32.13, 32.31, 32.31, 32.31], "s": 30.05, "e": 32.71}, {"k": "note", "t": "その夜、ユキはメイの部屋で、ノートを見つけた。", "c": [32.71, 32.71, 33.33, 33.33, 33.55, 33.55, 34.45, 34.59, 34.59, 34.83, 34.96, 34.96, 35.19, 35.19, 35.37, 35.37, 35.37, 35.87, 35.98, 35.98, 36.19, 36.19, 36.19], "s": 32.71, "e": 36.47}, {"k": "list", "t": "「ユキのいじめっ子と話す。ユキの給食費を払う。ユキの代わりに怒られる」", "c": [36.47, 36.47, 36.47, 37.25, 37.25, 37.25, 37.25, 37.25, 37.87, 37.91, 37.95, 37.95, 37.95, 38.47, 38.47, 38.87, 38.99, 38.99, 39.39, 39.61, 39.723, 39.723, 39.723, 40.35, 40.35, 40.85, 41.0, 41.0, 41.0, 41.33, 41.47, 41.47, 41.91, 41.91, 41.91], "s": 36.47, "e": 42.75}, {"k": "all", "t": "全部、ユキのことだった。", "c": [42.75, 42.75, 42.75, 43.07, 43.07, 43.51, 43.51, 43.51, 43.51, 43.51, 43.51, 43.51], "s": 42.75, "e": 44.21}, {"k": "drops", "t": "雨のひと粒ひと粒が、ユキを守った回数だった。", "c": [44.21, 44.85, 44.85, 44.85, 45.25, 45.47, 45.47, 45.71, 45.91, 45.91, 46.09, 46.09, 46.55, 46.65, 46.65, 47.0, 47.15, 47.15, 47.59, 47.59, 47.59, 47.59], "s": 44.21, "e": 48.09}, {"k": "never", "t": "メイは、一度も言わなかった。", "c": [48.09, 48.09, 48.75, 48.75, 48.91, 48.91, 49.45, 49.58, 49.58, 49.79, 49.79, 49.79, 49.79, 49.79], "s": 48.09, "e": 50.33}, {"k": "umb", "t": "次の日、ユキは初めて、メイに傘をさしかけた。", "c": [50.33, 50.33, 51.73, 51.73, 51.95, 51.95, 52.71, 52.85, 52.85, 52.85, 52.85, 53.37, 53.37, 53.81, 53.91, 54.17, 54.17, 54.17, 54.17, 54.17, 54.17, 54.17], "s": 50.33, "e": 54.93}, {"k": "end", "t": "すると、ユキの頭の上に、やさしい雨が降り始めた。", "c": [54.93, 54.93, 54.93, 54.93, 55.53, 55.53, 56.27, 56.39, 56.61, 56.83, 56.83, 56.83, 57.19, 57.19, 57.19, 57.19, 57.85, 58.03, 58.19, 58.19, 58.41, 58.41, 58.73, 58.73], "s": 54.93, "e": 59.33}], DUR: 59.69 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

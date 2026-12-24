@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>思い出の値段</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.68" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.68" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.68" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.68" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.68" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.68" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この世界では、お金の代わりに、思い出で支払う。", "c": [0.15, 0.15, 0.35, 0.35, 0.53, 0.53, 0.53, 0.87, 1.61, 1.77, 1.93, 1.93, 1.93, 2.27, 2.27, 2.45, 2.45, 2.45, 3.39, 3.51, 3.51, 3.51, 3.51], "s": 0.15, "e": 4.19}, {"k": "ex1", "t": "ラーメン一杯は、おやつの思い出ひとつ。", "c": [4.19, 4.19, 4.19, 4.19, 4.87, 4.87, 5.17, 5.17, 5.51, 5.51, 5.51, 5.51, 6.45, 6.45, 6.45, 6.823, 6.823, 6.823, 6.823], "s": 4.19, "e": 7.35}, {"k": "ex2", "t": "車を買うと、中学校の三年間が消える。", "c": [7.35, 7.65, 7.8, 7.8, 8.05, 8.05, 8.27, 8.27, 8.27, 9.29, 9.43, 9.43, 9.85, 10.01, 10.21, 10.21, 10.54, 10.54], "s": 7.35, "e": 10.75}, {"k": "intro", "t": "レンのお母さんは、なんでも忘れる人だった。", "c": [10.75, 10.75, 11.01, 11.01, 11.177, 11.177, 11.177, 11.53, 11.53, 11.77, 11.77, 11.77, 11.77, 12.743, 12.743, 13.09, 13.21, 13.39, 13.39, 13.39, 13.39], "s": 10.75, "e": 13.91}, {"k": "t1", "t": "レンの誕生日を忘れた。", "c": [13.91, 13.91, 14.59, 14.69, 14.69, 14.69, 15.504, 15.526, 15.526, 15.71, 15.71], "s": 13.91, "e": 15.85}, {"k": "t2", "t": "初めてのゴールを忘れた。", "c": [15.85, 15.85, 15.85, 16.87, 17.03, 17.03, 17.03, 17.33, 17.457, 17.457, 17.86, 17.86], "s": 15.85, "e": 18.305}, {"k": "t3", "t": "好きな色まで、忘れた。", "c": [18.305, 18.305, 18.89, 19.01, 19.17, 19.17, 19.17, 19.47, 19.47, 20.01, 20.01], "s": 18.305, "e": 20.57}, {"k": "cold2", "t": "レンは、お母さんは冷たい人だと思った。", "c": [20.57, 20.57, 21.01, 21.01, 21.17, 21.45, 21.45, 21.45, 22.25, 22.377, 22.377, 22.377, 22.87, 23.07, 23.07, 23.33, 23.33, 23.33, 23.33], "s": 20.57, "e": 24.81}, {"k": "door", "t": "「僕のことなんて、どうでもいいんだ！」レンはドアを閉めた。", "c": [24.81, 24.81, 25.17, 25.17, 25.17, 25.17, 25.17, 25.17, 25.17, 25.91, 25.91, 25.91, 25.91, 25.91, 25.91, 25.91, 25.91, 25.91, 25.91, 27.51, 27.51, 27.73, 27.87, 27.87, 28.19, 28.33, 28.33, 28.57, 28.57], "s": 24.81, "e": 28.85}, {"k": "drawer", "t": "その夜、レンは引き出しで、古いレシートを見つけた。", "c": [28.85, 28.85, 29.47, 29.47, 29.67, 29.67, 30.53, 30.63, 30.63, 30.63, 30.63, 31.03, 31.03, 31.33, 31.33, 32.09, 32.09, 32.09, 32.09, 32.51, 32.62, 32.62, 32.83, 32.83, 32.83], "s": 28.85, "e": 33.09}, {"k": "hosp", "t": "病院のレシート。レンが五歳のときの、手術代。", "c": [33.09, 33.09, 34.05, 34.19, 34.19, 34.19, 34.19, 34.19, 35.03, 35.03, 35.45, 35.55, 35.55, 35.87, 35.87, 35.87, 35.87, 35.87, 36.483, 36.483, 37.25, 37.25], "s": 33.09, "e": 37.51}, {"k": "pay", "t": "支払い。レンが生まれた日の思い出。", "c": [37.51, 37.51, 37.51, 37.51, 38.71, 38.71, 39.31, 39.43, 39.43, 39.43, 39.71, 39.79, 39.95, 40.09, 40.09, 40.09, 40.09], "s": 37.51, "e": 40.91}, {"k": "walk", "t": "初めて歩いた日の思い出。", "c": [40.91, 40.91, 40.91, 41.517, 41.517, 41.86, 41.95, 42.13, 42.25, 42.25, 42.25, 42.25], "s": 40.91, "e": 42.73}, {"k": "mama", "t": "初めて「ママ」と呼ばれた日の思い出。", "c": [42.73, 42.73, 42.73, 42.73, 43.81, 43.81, 43.81, 43.99, 44.12, 44.12, 44.37, 44.37, 44.51, 44.71, 44.83, 44.83, 44.83, 44.83], "s": 42.73, "e": 46.45}, {"k": "all", "t": "全部、レンのために、払っていた。", "c": [46.45, 46.45, 46.45, 46.77, 46.77, 47.19, 47.19, 47.19, 47.19, 47.19, 47.63, 47.63, 48.03, 48.03, 48.03, 48.03], "s": 46.45, "e": 49.17}, {"k": "tell", "t": "レンは、お母さんの手をにぎって、話し始めた。「僕が生まれた日はね……」", "c": [49.17, 49.17, 49.83, 49.83, 49.99, 50.257, 50.257, 50.257, 50.99, 51.13, 51.27, 51.27, 51.27, 51.27, 51.27, 51.27, 52.27, 52.27, 52.606, 52.606, 53.07, 53.07, 53.07, 53.23, 53.95, 54.12, 54.12, 54.12, 54.47, 54.53, 54.69, 54.69, 54.69, 54.69, 54.69], "s": 49.17, "e": 54.95}, {"k": "end", "t": "お母さんは、初めて聞くように、笑って泣いた。", "c": [54.95, 55.23, 55.23, 55.23, 56.03, 56.03, 56.21, 56.21, 56.21, 56.815, 56.815, 57.11, 57.11, 57.11, 57.11, 57.33, 57.33, 58.29, 58.46, 58.46, 58.72, 58.72], "s": 54.95, "e": 59.32}], DUR: 59.68 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>
