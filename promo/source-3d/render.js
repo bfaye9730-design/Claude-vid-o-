@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const w=fs.readFileSync('words.txt','utf8').trim().split(/\s+/).map(Number);const ts=process.argv[2]=='-t'?process.argv[3].split(',').map(Number):null;const[k,P]=ts?[0,1]:process.argv.slice(2).map(Number);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));await p.goto('file://'+__dirname+'/page.html');console.log(await p.evaluate(w=>init(w),w));
+if(ts){let i=0;for(const t of ts){const a=Date.now();await p.evaluate(t=>render(t),t);await p.screenshot({path:`s/${String(i++).padStart(2,'0')}.jpg`,type:'jpeg'});if(i<4)console.log(Date.now()-a)}}
+else for(let i=k;i<56*30;i+=P){const f=`f/${String(i).padStart(5,'0')}.jpg`;if(fs.existsSync(f))continue;await p.evaluate(t=>render(t),i/30);await p.screenshot({path:f+'.tmp',type:'jpeg',quality:93});fs.renameSync(f+'.tmp',f)}
+await b.close()})()
