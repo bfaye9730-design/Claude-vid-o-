@@ -36,14 +36,16 @@ while t < DUR:
     add(mus, pluck(mel[k % 16], 0.22, 0.22), t + (b / 2 if k % 2 else 0))
     k += 1; t += b
 # --- sfx
-def cue(word, n=1):
-    norm = lambda s: "".join(c for c in __import__("unicodedata").normalize("NFD", s) if c.isalnum() or c == "'").lower()
+CFG = json.load(open("cfg.json"))
+def cue(tok, n=1, after=None):
+    i0 = 0
+    if after: i0 = [w["w"] for w in W].index(after) + 1
     c = 0
-    for w in W:
-        if norm(w["w"]) == word:
+    for w in W[i0:]:
+        if w["w"] == tok:
             c += 1
             if c == n: return w["s"] + OFF, w["e"] + OFF
-    raise SystemExit("cue " + word)
+    raise SystemExit("cue " + tok)
 def buzzer():
     t = tt(0.55); s = np.sign(np.sin(2 * np.pi * 110 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 116 * t)) * 0.5; return s * 0.35 * np.minimum(1, (0.55 - t) * 20)
 def ding(m=88):
@@ -59,16 +61,16 @@ def fanfare(t0):
         add(fx, pluck(m, d + 0.3, 0.6) + pluck(m - 12, d + 0.3, 0.3), t0 + i * 0.14)
     for i in range(40): add(fx, pop() * 0.4, t0 + 0.3 + rng.random() * 1.2)
 for n in (1, 2, 3, 4):
-    s, e = cue("elimine", n); add(fx, buzzer(), e - 0.05, 0.9 if n != 2 else 0.0)
-for w in ("mars", "octobre", "juillet", "avril", "decembre", "aout", "janvier", "mai", "novembre"):
-    s, e = cue(w); add(fx, whoosh(), s - 0.25, 0.5); add(fx, pop(), s, 0.6)
-for w, n in (("un", 2), ("deux", 1), ("trois", 3)):
-    s, e = cue(w, n); add(fx, tick(), s); add(fx, tick(), s + 0.03, 0.5)
-s, e = cue("merci"); add(fx, ding(), s - 0.05)
-s, e = cue("aie"); add(fx, buzzer() * 0.6, s)
-s, e = cue("legende"); fanfare(s - 0.1)
-s, e = cue("partager"); add(fx, pop(), s + 0.1)
-s, e = cue("commentaire"); add(fx, ding(84) * 0.6, s)
+    s, e = cue("eliminado!", n); add(fx, buzzer(), e - 0.05, 0.9 if n != 2 else 0.0)
+for g in CFG["G"]:
+    s, e = cue(g[0], g[1]); add(fx, whoosh(), s - 0.25, 0.5); add(fx, pop(), e, 0.6)
+for w in ("Um!", "Dois!", "Três!"):
+    s, e = cue(w); add(fx, tick(), s); add(fx, tick(), s + 0.03, 0.5)
+s, e = cue("Valeu!"); add(fx, ding(), s - 0.05)
+s, e = cue("Ai!"); add(fx, buzzer() * 0.6, s)
+s, e = cue("lenda!"); fanfare(s - 0.1)
+s, e = cue(*CFG["reward"][:3]); add(fx, pop(), s + 0.1)
+s, e = cue("comentários,"); add(fx, ding(84) * 0.6, s)
 mus *= 0.11 / (np.max(np.abs(mus)) + 1e-9) * 4
 fade = np.ones(N); i0 = int((DUR - 1.2) * SR); fade[i0:] = np.linspace(1, 0, N - i0); mus *= fade
 y = mus * 0.25 + fx * 0.55

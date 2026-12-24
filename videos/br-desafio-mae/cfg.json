@@ -1,0 +1,171 @@
+{
+ "title": "O DESAFIO DA MÃE",
+ "pill": "DESAFIO DA MÃE",
+ "screen": [
+  "O DESAFIO",
+  "DA MÃE",
+  "💐"
+ ],
+ "theme": {
+  "bg": "#3a0717",
+  "floor": "#ffd6e0",
+  "ray1": "rgba(255,255,255,0.2)",
+  "ray2": "rgba(255,80,120,0.12)",
+  "ring": "rgba(230,40,90,0.35)",
+  "wall": [
+   "#ff5f8f",
+   "#d6245a"
+  ],
+  "star": "rgba(255,255,255,0.9)",
+  "pod": "#ffffff",
+  "host": "#ff4f7b",
+  "scr": [
+   "#ffd1dc",
+   "#ff2d6b"
+  ],
+  "balloons": [
+   "#ff2d6b",
+   "#ff9ec0",
+   "#ffffff",
+   "#ffd1dc",
+   "#ff6f91",
+   "#ffe066"
+  ],
+  "card": [
+   "#ff5c8a",
+   "#e0245a",
+   "#9e0f3a"
+  ],
+  "border": "#ffffff"
+ },
+ "intro": [
+  "MÃE ❤️",
+  "?",
+  "o aniversário da sua mãe…"
+ ],
+ "G": [
+  [
+   "maio!",
+   1,
+   "MAIO",
+   "8",
+   "8 de maio"
+  ],
+  [
+   "fevereiro!",
+   1,
+   "FEVEREIRO",
+   "14",
+   "14 de fevereiro"
+  ],
+  [
+   "setembro!",
+   1,
+   "SETEMBRO",
+   "20",
+   "20 de setembro"
+  ],
+  [
+   "julho!",
+   1,
+   "JULHO",
+   "2",
+   "2 de julho"
+  ],
+  [
+   "novembro!",
+   1,
+   "NOVEMBRO",
+   "16",
+   "16 de novembro"
+  ],
+  [
+   "abril!",
+   1,
+   "ABRIL",
+   "9",
+   "9 de abril"
+  ],
+  [
+   "janeiro!",
+   1,
+   "JANEIRO",
+   "13",
+   "13 de janeiro"
+  ],
+  [
+   "agosto!",
+   1,
+   "AGOSTO",
+   "27",
+   "27 de agosto"
+  ],
+  [
+   "outubro!",
+   1,
+   "OUTUBRO",
+   "5",
+   "5 de outubro"
+  ]
+ ],
+ "t1": {
+  "start": [
+   "Se",
+   1,
+   "lá."
+  ],
+  "steps": [
+   [
+    "@start",
+    0,
+    "<div class=\"emo\" style=\"font-size:220px\">🛏️</div>",
+    "tá deitado? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   3
+  ],
+  "n": 4
+ },
+ "t2": {
+  "start": [
+   "Olha",
+   1
+  ],
+  "steps": [
+   [
+    "Olha",
+    1,
+    "<div class=\"phone\"><div class=\"emo\" style=\"font-size:90px;margin-bottom:20px\">🕐</div><div class=\"pct\" style=\"font-size:110px\">14:3?</div></div>",
+    "olha a hora!"
+   ],
+   [
+    "par,",
+    1,
+    "<div class=\"phone\"><div class=\"emo\" style=\"font-size:90px;margin-bottom:20px\">🕐</div><div class=\"pct\" style=\"font-size:110px\">14:3<b>8</b></div></div>",
+    "termina em par? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   4
+  ],
+  "n": 3
+ },
+ "friend": [
+  "💐",
+  "manda pra sua mãe!"
+ ],
+ "reward": [
+  "Se",
+  1,
+  "mãe.",
+  "<div class=\"emo\" style=\"font-size:220px\">🤗</div>",
+  "ela te deve um abraço!"
+ ],
+ "comment": [
+  "💐",
+  "minha mãe faz aniversário dia "
+ ]
+}

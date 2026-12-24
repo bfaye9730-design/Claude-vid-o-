@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>O DESAFIO DO DIA</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 500px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .bub.red .b { background: #e8231f; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.green .b { background: #16a34a; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.red .tail, .bub.green .tail { display: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.5" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="48.5" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="48.5" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="48.5" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="48.5" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="48.5" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.CFG = {
+ "title": "O DESAFIO DO DIA",
+ "pill": "DESAFIO DO DIA",
+ "screen": [
+  "O DESAFIO",
+  "DO DIA",
+  "🗓️"
+ ],
+ "theme": {
+  "bg": "#0b1030",
+  "floor": "#1a1f5c",
+  "ray1": "rgba(255,255,255,0.05)",
+  "ray2": "rgba(80,110,255,0.10)",
+  "ring": "rgba(245,184,28,0.35)",
+  "wall": [
+   "#232a7a",
+   "#151a52"
+  ],
+  "star": "rgba(255,210,80,0.85)",
+  "pod": "#d7263d",
+  "host": "#f5b81c",
+  "scr": [
+   "#3fb6e0",
+   "#5a1fd1"
+  ],
+  "balloons": [
+   "#ff4f9a",
+   "#ffd23f",
+   "#3fb6e0",
+   "#7be05a",
+   "#b48ae0",
+   "#ff7a3d"
+  ],
+  "card": [
+   "#3b5bff",
+   "#2433b8",
+   "#141a6b"
+  ],
+  "border": "#f5b81c"
+ },
+ "intro": [
+  "DIA",
+  "?",
+  "se eu adivinhar o seu dia…"
+ ],
+ "G": [
+  [
+   "sete!",
+   1,
+   "DIA",
+   7,
+   "dia 7"
+  ],
+  [
+   "quinze!",
+   1,
+   "DIA",
+   15,
+   "dia 15"
+  ],
+  [
+   "dois!",
+   1,
+   "DIA",
+   22,
+   "dia 22"
+  ],
+  [
+   "três!",
+   1,
+   "DIA",
+   3,
+   "dia 3"
+  ],
+  [
+   "dezoito!",
+   1,
+   "DIA",
+   18,
+   "dia 18"
+  ],
+  [
+   "trinta!",
+   1,
+   "DIA",
+   30,
+   "dia 30"
+  ],
+  [
+   "primeiro!",
+   1,
+   "DIA",
+   1,
+   "dia 1"
+  ],
+  [
+   "doze!",
+   1,
+   "DIA",
+   12,
+   "dia 12"
+  ],
+  [
+   "oito!",
+   1,
+   "DIA",
+   28,
+   "dia 28"
+  ]
+ ],
+ "t1": {
+  "start": [
+   "Olha",
+   1
+  ],
+  "steps": [
+   [
+    "Olha",
+    1,
+    "<div class=\"phone\"><div class=\"batt\"><i style=\"width:70%;background:#34d058\"></i></div><div class=\"pct\">??%</div></div>",
+    "sua bateria?"
+   ],
+   [
+    "cinquenta,",
+    1,
+    "<div class=\"phone\"><div class=\"batt\"><i style=\"width:38%;background:#ff3b3b\"></i></div><div class=\"pct\"><b>38</b>%</div></div>",
+    "abaixo de 50%? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   3
+  ],
+  "n": 4
+ },
+ "t2": {
+  "start": [
+   "Aperta",
+   1
+  ],
+  "steps": [
+   [
+    "Aperta",
+    1,
+    "<div class=\"phone\" style=\"justify-content:flex-start;padding-top:80px\"><div class=\"emo\" style=\"font-size:120px\">📤</div><div class=\"share\">\n <div class=\"app\"><i style=\"background:#25d366\"></i>WhatsApp</div><div class=\"app\"><i style=\"background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)\"></i>Insta</div>\n <div class=\"app\"><i style=\"background:#111\"></i>TikTok</div><div class=\"app\"><i style=\"background:#3b82f6\"></i>SMS</div></div></div>",
+    "aperta em compartilhar!"
+   ],
+   [
+    "WhatsApp",
+    1,
+    "<div class=\"phone\" style=\"justify-content:flex-start;padding-top:80px\"><div class=\"emo\" style=\"font-size:120px\">📤</div><div class=\"share\">\n <div class=\"app\"><i class=\"ring\" style=\"background:#25d366\"></i>WhatsApp</div><div class=\"app\"><i style=\"background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)\"></i>Insta</div>\n <div class=\"app\"><i style=\"background:#111\"></i>TikTok</div><div class=\"app\"><i style=\"background:#3b82f6\"></i>SMS</div></div></div>",
+    "WhatsApp primeiro? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   4
+  ],
+  "n": 3
+ },
+ "friend": [
+  "📲",
+  "manda pro seu melhor amigo!"
+ ],
+ "reward": [
+  "Se",
+  1,
+  "amigo.",
+  "<div class=\"emo\" style=\"font-size:220px\">🍗</div>",
+  "ele te paga uma coxinha!"
+ ],
+ "comment": [
+  "🎂",
+  "meu aniversário é dia "
+ ]
+};
+      window.EP = (function () {
+        const W = [{"w": "Se", "s": 0.15, "e": 0.49}, {"w": "eu", "s": 0.49, "e": 0.61}, {"w": "adivinhar", "s": 0.61, "e": 0.97}, {"w": "o", "s": 0.97, "e": 1.05}, {"w": "dia", "s": 1.05, "e": 1.21}, {"w": "do", "s": 1.21, "e": 1.33}, {"w": "seu", "s": 1.33, "e": 1.43}, {"w": "aniversário,", "s": 1.43, "e": 1.93}, {"w": "você", "s": 2.11, "e": 2.31}, {"w": "tá", "s": 2.31, "e": 2.49}, {"w": "eliminado!", "s": 2.49, "e": 2.99}, {"w": "Dia", "s": 3.87, "e": 3.95}, {"w": "sete!", "s": 3.95, "e": 4.25}, {"w": "Dia", "s": 4.95, "e": 5.09}, {"w": "quinze!", "s": 5.09, "e": 5.39}, {"w": "Dia", "s": 6.07, "e": 6.23}, {"w": "vinte", "s": 6.23, "e": 6.357}, {"w": "e", "s": 6.357, "e": 6.483}, {"w": "dois!", "s": 6.483, "e": 6.61}, {"w": "Ai!", "s": 7.35, "e": 7.55}, {"w": "Continua!", "s": 7.75, "e": 7.97}, {"w": "Se", "s": 8.72, "e": 8.82}, {"w": "você", "s": 8.82, "e": 9.02}, {"w": "não", "s": 9.02, "e": 9.16}, {"w": "é", "s": 9.16, "e": 9.26}, {"w": "inscrito,", "s": 9.26, "e": 9.56}, {"w": "tá", "s": 9.78, "e": 9.86}, {"w": "eliminado!", "s": 9.86, "e": 10.36}, {"w": "Mas", "s": 10.5, "e": 10.66}, {"w": "eu", "s": 10.66, "e": 10.78}, {"w": "te", "s": 10.78, "e": 10.86}, {"w": "dou", "s": 10.86, "e": 10.98}, {"w": "uma", "s": 10.98, "e": 11.1}, {"w": "vida", "s": 11.1, "e": 11.28}, {"w": "extra,", "s": 11.28, "e": 11.6}, {"w": "e", "s": 11.6, "e": 11.9}, {"w": "três", "s": 11.9, "e": 12.12}, {"w": "segundos", "s": 12.12, "e": 12.42}, {"w": "pra", "s": 12.42, "e": 12.64}, {"w": "se", "s": 12.64, "e": 12.76}, {"w": "inscrever!", "s": 12.76, "e": 13.12}, {"w": "Um!", "s": 13.81, "e": 14.21}, {"w": "Dois!", "s": 14.96, "e": 15.36}, {"w": "Três!", "s": 16.11, "e": 16.51}, {"w": "Valeu!", "s": 17.32, "e": 17.62}, {"w": "Dia", "s": 18.29, "e": 18.41}, {"w": "três!", "s": 18.41, "e": 18.67}, {"w": "Dia", "s": 19.35, "e": 19.49}, {"w": "dezoito!", "s": 19.49, "e": 19.83}, {"w": "Dia", "s": 20.53, "e": 20.67}, {"w": "trinta!", "s": 20.67, "e": 20.95}, {"w": "Beleza,", "s": 21.87, "e": 22.31}, {"w": "vamos", "s": 22.53, "e": 22.63}, {"w": "lá.", "s": 22.63, "e": 22.85}, {"w": "Olha", "s": 23.35, "e": 23.49}, {"w": "a", "s": 23.49, "e": 23.55}, {"w": "bateria", "s": 23.55, "e": 23.83}, {"w": "do", "s": 23.83, "e": 23.93}, {"w": "seu", "s": 23.93, "e": 24.07}, {"w": "celular.", "s": 24.07, "e": 24.39}, {"w": "Se", "s": 24.67, "e": 24.77}, {"w": "tá", "s": 24.77, "e": 24.91}, {"w": "abaixo", "s": 24.91, "e": 25.19}, {"w": "de", "s": 25.19, "e": 25.31}, {"w": "cinquenta,", "s": 25.56, "e": 25.82}, {"w": "eliminado!", "s": 26.16, "e": 26.68}, {"w": "Dia", "s": 27.46, "e": 27.56}, {"w": "primeiro!", "s": 27.56, "e": 27.74}, {"w": "Dia", "s": 28.48, "e": 28.7}, {"w": "doze!", "s": 28.7, "e": 28.94}, {"w": "Dia", "s": 29.6, "e": 29.78}, {"w": "vinte", "s": 29.78, "e": 29.9}, {"w": "e", "s": 29.9, "e": 30.02}, {"w": "oito!", "s": 30.02, "e": 30.14}, {"w": "Ainda", "s": 30.88, "e": 31.02}, {"w": "vivo?", "s": 31.02, "e": 31.32}, {"w": "Aperta", "s": 32.08, "e": 32.44}, {"w": "em", "s": 32.44, "e": 32.52}, {"w": "compartilhar!", "s": 32.52, "e": 33.02}, {"w": "Se", "s": 33.24, "e": 33.38}, {"w": "o", "s": 33.38, "e": 33.38}, {"w": "WhatsApp", "s": 33.63, "e": 33.91}, {"w": "é", "s": 33.91, "e": 34.17}, {"w": "o", "s": 34.17, "e": 34.21}, {"w": "primeiro,", "s": 34.21, "e": 34.41}, {"w": "eliminado!", "s": 34.73, "e": 35.19}, {"w": "Se", "s": 36.0, "e": 36.1}, {"w": "você", "s": 36.1, "e": 36.3}, {"w": "sobreviveu,", "s": 36.3, "e": 36.92}, {"w": "você", "s": 37.06, "e": 37.26}, {"w": "é", "s": 37.26, "e": 37.38}, {"w": "uma", "s": 37.38, "e": 37.46}, {"w": "lenda!", "s": 37.46, "e": 37.76}, {"w": "Agora", "s": 38.56, "e": 38.98}, {"w": "manda", "s": 38.98, "e": 39.36}, {"w": "esse", "s": 39.36, "e": 39.5}, {"w": "vídeo", "s": 39.5, "e": 39.72}, {"w": "pro", "s": 39.72, "e": 39.84}, {"w": "seu", "s": 39.84, "e": 40.0}, {"w": "melhor", "s": 40.0, "e": 40.24}, {"w": "amigo.", "s": 40.24, "e": 40.54}, {"w": "Se", "s": 41.3, "e": 41.58}, {"w": "eu", "s": 41.58, "e": 41.66}, {"w": "adivinhar", "s": 41.66, "e": 42.06}, {"w": "o", "s": 42.06, "e": 42.12}, {"w": "dia", "s": 42.12, "e": 42.26}, {"w": "dele,", "s": 42.26, "e": 42.52}, {"w": "ele", "s": 42.72, "e": 42.8}, {"w": "te", "s": 42.8, "e": 42.92}, {"w": "paga", "s": 42.92, "e": 43.16}, {"w": "uma", "s": 43.16, "e": 43.24}, {"w": "coxinha!", "s": 43.24, "e": 43.68}, {"w": "Escreve", "s": 44.33, "e": 44.67}, {"w": "o", "s": 44.67, "e": 44.73}, {"w": "dia", "s": 44.73, "e": 44.87}, {"w": "do", "s": 44.87, "e": 44.97}, {"w": "seu", "s": 44.97, "e": 45.09}, {"w": "aniversário", "s": 45.09, "e": 45.57}, {"w": "nos", "s": 45.57, "e": 45.65}, {"w": "comentários,", "s": 45.65, "e": 46.09}, {"w": "e", "s": 46.09, "e": 46.41}, {"w": "eu", "s": 46.41, "e": 46.51}, {"w": "tento", "s": 46.51, "e": 46.73}, {"w": "adivinhar", "s": 46.73, "e": 47.07}, {"w": "no", "s": 47.07, "e": 47.17}, {"w": "próximo!", "s": 47.17, "e": 47.41}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 48.5 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

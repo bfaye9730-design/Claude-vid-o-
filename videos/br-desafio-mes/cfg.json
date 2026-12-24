@@ -1,0 +1,167 @@
+{
+ "title": "O DESAFIO DO MÊS",
+ "pill": "DESAFIO DO MÊS",
+ "screen": [
+  "O DESAFIO",
+  "DO MÊS",
+  "🎈"
+ ],
+ "theme": {
+  "bg": "#04220f",
+  "floor": "#0f5c2e",
+  "ray1": "rgba(255,223,0,0.10)",
+  "ray2": "rgba(255,255,255,0.06)",
+  "ring": "rgba(255,223,0,0.4)",
+  "wall": [
+   "#0f8a3c",
+   "#075a26"
+  ],
+  "star": "rgba(255,223,0,0.9)",
+  "pod": "#1e4fd8",
+  "host": "#ffd400",
+  "scr": [
+   "#ffd400",
+   "#0f8a3c"
+  ],
+  "balloons": [
+   "#ffd400",
+   "#13a849",
+   "#1e4fd8",
+   "#ffffff",
+   "#ffe866",
+   "#3fd47a"
+  ],
+  "card": [
+   "#22b35a",
+   "#0f7a37",
+   "#06451e"
+  ],
+  "border": "#ffd400"
+ },
+ "intro": [
+  "SEU MÊS",
+  "?",
+  "se eu adivinhar seu mês…"
+ ],
+ "G": [
+  [
+   "Janeiro!",
+   1,
+   "JANEIRO",
+   "01",
+   "janeiro"
+  ],
+  [
+   "Julho!",
+   1,
+   "JULHO",
+   "07",
+   "julho"
+  ],
+  [
+   "Dezembro!",
+   1,
+   "DEZEMBRO",
+   "12",
+   "dezembro"
+  ],
+  [
+   "Março!",
+   1,
+   "MARÇO",
+   "03",
+   "março"
+  ],
+  [
+   "Outubro!",
+   1,
+   "OUTUBRO",
+   "10",
+   "outubro"
+  ],
+  [
+   "Maio!",
+   1,
+   "MAIO",
+   "05",
+   "maio"
+  ],
+  [
+   "Agosto!",
+   1,
+   "AGOSTO",
+   "08",
+   "agosto"
+  ],
+  [
+   "Fevereiro!",
+   1,
+   "FEVEREIRO",
+   "02",
+   "fevereiro"
+  ],
+  [
+   "Novembro!",
+   1,
+   "NOVEMBRO",
+   "11",
+   "novembro"
+  ]
+ ],
+ "t1": {
+  "start": [
+   "Se",
+   1,
+   "lá."
+  ],
+  "steps": [
+   [
+    "@start",
+    0,
+    "<div class=\"emo\" style=\"font-size:220px\">🧀</div>",
+    "comeu pão de queijo? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   3
+  ],
+  "n": 4
+ },
+ "t2": {
+  "start": [
+   "Se",
+   1,
+   "vivo?"
+  ],
+  "steps": [
+   [
+    "@start",
+    0,
+    "<div class=\"emo\" style=\"font-size:220px\">🧦</div>",
+    "tá de meia? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   4
+  ],
+  "n": 3
+ },
+ "friend": [
+  "💌",
+  "manda pro seu crush!"
+ ],
+ "reward": [
+  "Se",
+  1,
+  "crush.",
+  "<div class=\"emo\" style=\"font-size:220px\">💘</div>",
+  "vocês combinam!"
+ ],
+ "comment": [
+  "🎈",
+  "eu nasci em "
+ ],
+ "legend_extra": "abril, junho ou setembro"
+}

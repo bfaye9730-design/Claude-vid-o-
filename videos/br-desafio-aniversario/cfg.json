@@ -1,0 +1,171 @@
+{
+ "title": "O DESAFIO DO ANIVERSÁRIO",
+ "pill": "DESAFIO DO ANIVERSÁRIO",
+ "screen": [
+  "O DESAFIO DO",
+  "ANIVERSÁRIO",
+  "🎂"
+ ],
+ "theme": {
+  "bg": "#2a0b3d",
+  "floor": "#f2c4e6",
+  "ray1": "rgba(255,255,255,0.18)",
+  "ray2": "rgba(214,90,200,0.14)",
+  "ring": "rgba(255,255,255,0.45)",
+  "wall": [
+   "#c04de0",
+   "#8a2bd1"
+  ],
+  "star": "rgba(255,255,255,0.9)",
+  "pod": "#ff7a1a",
+  "host": "#5fe0c0",
+  "scr": [
+   "#ffb347",
+   "#ff4fa3"
+  ],
+  "balloons": [
+   "#ff9ec7",
+   "#ffe066",
+   "#8fd3ff",
+   "#b6f09c",
+   "#d6a8ff",
+   "#ffffff"
+  ],
+  "card": [
+   "#ff8a2a",
+   "#e8461f",
+   "#b8230f"
+  ],
+  "border": "#ffd23f"
+ },
+ "intro": [
+  "SEU ANIVERSÁRIO",
+  "?",
+  "se eu adivinhar seu aniversário…"
+ ],
+ "G": [
+  [
+   "março!",
+   1,
+   "MARÇO",
+   "7",
+   "7 de março"
+  ],
+  [
+   "outubro!",
+   1,
+   "OUTUBRO",
+   "21",
+   "21 de outubro"
+  ],
+  [
+   "junho!",
+   1,
+   "JUNHO",
+   "12",
+   "12 de junho"
+  ],
+  [
+   "abril!",
+   1,
+   "ABRIL",
+   "1",
+   "1º de abril"
+  ],
+  [
+   "dezembro!",
+   1,
+   "DEZEMBRO",
+   "25",
+   "25 de dezembro"
+  ],
+  [
+   "agosto!",
+   1,
+   "AGOSTO",
+   "30",
+   "30 de agosto"
+  ],
+  [
+   "janeiro!",
+   1,
+   "JANEIRO",
+   "1",
+   "1º de janeiro"
+  ],
+  [
+   "maio!",
+   1,
+   "MAIO",
+   "19",
+   "19 de maio"
+  ],
+  [
+   "novembro!",
+   1,
+   "NOVEMBRO",
+   "11",
+   "11 de novembro"
+  ]
+ ],
+ "t1": {
+  "start": [
+   "Olha",
+   1
+  ],
+  "steps": [
+   [
+    "Olha",
+    1,
+    "<div class=\"phone\"><div class=\"batt\"><i style=\"width:60%;background:#34d058\"></i></div><div class=\"pct\">6?%</div></div>",
+    "sua bateria?"
+   ],
+   [
+    "sete,",
+    1,
+    "<div class=\"phone\"><div class=\"batt\"><i style=\"width:67%;background:#34d058\"></i></div><div class=\"pct\">6<b>7</b>%</div></div>",
+    "termina em 7? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   3
+  ],
+  "n": 4
+ },
+ "t2": {
+  "start": [
+   "Se",
+   1,
+   "vivo?"
+  ],
+  "steps": [
+   [
+    "@start",
+    0,
+    "<div class=\"emo\" style=\"font-size:220px\">🚽</div>",
+    "no banheiro? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   4
+  ],
+  "n": 3
+ },
+ "friend": [
+  "📲",
+  "manda pro seu melhor amigo!"
+ ],
+ "reward": [
+  "Se",
+  1,
+  "amigo.",
+  "<div class=\"emo\" style=\"font-size:190px\">🍇🥣</div>",
+  "ele te paga um açaí!"
+ ],
+ "comment": [
+  "🎂",
+  "meu aniversário é dia "
+ ]
+}

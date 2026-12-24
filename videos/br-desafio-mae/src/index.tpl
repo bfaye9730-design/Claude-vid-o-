@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-resolution="portrait">
+<html lang="pt-BR" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
@@ -39,6 +39,7 @@
       <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="__DUR__" data-track-index="10" data-volume="1"></audio>
     </div>
     <script>
+      window.CFG = __CFG__;
       window.EP = (function () {
         const W = __WORDS__;
         // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>O DESAFIO DO ANIVERSÁRIO</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 500px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .bub.red .b { background: #e8231f; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.green .b { background: #16a34a; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.red .tail, .bub.green .tail { display: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.12" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="48.12" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="48.12" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="48.12" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="48.12" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="48.12" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.CFG = {
+ "title": "O DESAFIO DO ANIVERSÁRIO",
+ "pill": "DESAFIO DO ANIVERSÁRIO",
+ "screen": [
+  "O DESAFIO DO",
+  "ANIVERSÁRIO",
+  "🎂"
+ ],
+ "theme": {
+  "bg": "#2a0b3d",
+  "floor": "#f2c4e6",
+  "ray1": "rgba(255,255,255,0.18)",
+  "ray2": "rgba(214,90,200,0.14)",
+  "ring": "rgba(255,255,255,0.45)",
+  "wall": [
+   "#c04de0",
+   "#8a2bd1"
+  ],
+  "star": "rgba(255,255,255,0.9)",
+  "pod": "#ff7a1a",
+  "host": "#5fe0c0",
+  "scr": [
+   "#ffb347",
+   "#ff4fa3"
+  ],
+  "balloons": [
+   "#ff9ec7",
+   "#ffe066",
+   "#8fd3ff",
+   "#b6f09c",
+   "#d6a8ff",
+   "#ffffff"
+  ],
+  "card": [
+   "#ff8a2a",
+   "#e8461f",
+   "#b8230f"
+  ],
+  "border": "#ffd23f"
+ },
+ "intro": [
+  "SEU ANIVERSÁRIO",
+  "?",
+  "se eu adivinhar seu aniversário…"
+ ],
+ "G": [
+  [
+   "março!",
+   1,
+   "MARÇO",
+   "7",
+   "7 de março"
+  ],
+  [
+   "outubro!",
+   1,
+   "OUTUBRO",
+   "21",
+   "21 de outubro"
+  ],
+  [
+   "junho!",
+   1,
+   "JUNHO",
+   "12",
+   "12 de junho"
+  ],
+  [
+   "abril!",
+   1,
+   "ABRIL",
+   "1",
+   "1º de abril"
+  ],
+  [
+   "dezembro!",
+   1,
+   "DEZEMBRO",
+   "25",
+   "25 de dezembro"
+  ],
+  [
+   "agosto!",
+   1,
+   "AGOSTO",
+   "30",
+   "30 de agosto"
+  ],
+  [
+   "janeiro!",
+   1,
+   "JANEIRO",
+   "1",
+   "1º de janeiro"
+  ],
+  [
+   "maio!",
+   1,
+   "MAIO",
+   "19",
+   "19 de maio"
+  ],
+  [
+   "novembro!",
+   1,
+   "NOVEMBRO",
+   "11",
+   "11 de novembro"
+  ]
+ ],
+ "t1": {
+  "start": [
+   "Olha",
+   1
+  ],
+  "steps": [
+   [
+    "Olha",
+    1,
+    "<div class=\"phone\"><div class=\"batt\"><i style=\"width:60%;background:#34d058\"></i></div><div class=\"pct\">6?%</div></div>",
+    "sua bateria?"
+   ],
+   [
+    "sete,",
+    1,
+    "<div class=\"phone\"><div class=\"batt\"><i style=\"width:67%;background:#34d058\"></i></div><div class=\"pct\">6<b>7</b>%</div></div>",
+    "termina em 7? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   3
+  ],
+  "n": 4
+ },
+ "t2": {
+  "start": [
+   "Se",
+   1,
+   "vivo?"
+  ],
+  "steps": [
+   [
+    "@start",
+    0,
+    "<div class=\"emo\" style=\"font-size:220px\">🚽</div>",
+    "no banheiro? eliminado!"
+   ]
+  ],
+  "elim": [
+   "eliminado!",
+   4
+  ],
+  "n": 3
+ },
+ "friend": [
+  "📲",
+  "manda pro seu melhor amigo!"
+ ],
+ "reward": [
+  "Se",
+  1,
+  "amigo.",
+  "<div class=\"emo\" style=\"font-size:190px\">🍇🥣</div>",
+  "ele te paga um açaí!"
+ ],
+ "comment": [
+  "🎂",
+  "meu aniversário é dia "
+ ]
+};
+      window.EP = (function () {
+        const W = [{"w": "Se", "s": 0.15, "e": 0.53}, {"w": "eu", "s": 0.53, "e": 0.61}, {"w": "adivinhar", "s": 0.61, "e": 0.97}, {"w": "o", "s": 0.97, "e": 1.07}, {"w": "seu", "s": 1.07, "e": 1.15}, {"w": "aniversário,", "s": 1.15, "e": 1.69}, {"w": "você", "s": 1.85, "e": 2.03}, {"w": "tá", "s": 2.03, "e": 2.21}, {"w": "eliminado!", "s": 2.21, "e": 2.73}, {"w": "Sete", "s": 3.41, "e": 3.65}, {"w": "de", "s": 3.65, "e": 3.79}, {"w": "março!", "s": 3.79, "e": 4.11}, {"w": "Vinte", "s": 4.75, "e": 4.803}, {"w": "e", "s": 4.803, "e": 4.857}, {"w": "um", "s": 4.857, "e": 4.91}, {"w": "de", "s": 4.91, "e": 5.19}, {"w": "outubro!", "s": 5.19, "e": 5.49}, {"w": "Doze", "s": 6.31, "e": 6.31}, {"w": "de", "s": 6.31, "e": 6.47}, {"w": "junho!", "s": 6.47, "e": 6.79}, {"w": "Ai!", "s": 7.33, "e": 7.47}, {"w": "Continua!", "s": 7.65, "e": 7.87}, {"w": "Se", "s": 8.64, "e": 8.76}, {"w": "você", "s": 8.76, "e": 8.94}, {"w": "não", "s": 8.94, "e": 9.04}, {"w": "é", "s": 9.04, "e": 9.14}, {"w": "inscrito,", "s": 9.14, "e": 9.46}, {"w": "tá", "s": 9.66, "e": 9.72}, {"w": "eliminado!", "s": 9.72, "e": 10.2}, {"w": "Mas", "s": 10.4, "e": 10.58}, {"w": "eu", "s": 10.58, "e": 10.66}, {"w": "te", "s": 10.66, "e": 10.76}, {"w": "dou", "s": 10.76, "e": 10.88}, {"w": "uma", "s": 10.88, "e": 11.0}, {"w": "vida", "s": 11.0, "e": 11.18}, {"w": "extra,", "s": 11.18, "e": 11.5}, {"w": "e", "s": 11.5, "e": 11.76}, {"w": "três", "s": 11.76, "e": 11.98}, {"w": "segundos", "s": 11.98, "e": 12.3}, {"w": "pra", "s": 12.3, "e": 12.5}, {"w": "se", "s": 12.5, "e": 12.64}, {"w": "inscrever!", "s": 12.64, "e": 13.0}, {"w": "Um!", "s": 13.57, "e": 13.97}, {"w": "Dois!", "s": 14.72, "e": 15.12}, {"w": "Três!", "s": 15.87, "e": 16.27}, {"w": "Valeu!", "s": 16.98, "e": 17.3}, {"w": "Primeiro", "s": 17.89, "e": 18.23}, {"w": "de", "s": 18.23, "e": 18.27}, {"w": "abril!", "s": 18.27, "e": 18.51}, {"w": "Vinte", "s": 19.45, "e": 19.597}, {"w": "e", "s": 19.597, "e": 19.743}, {"w": "cinco", "s": 19.743, "e": 19.89}, {"w": "de", "s": 19.89, "e": 20.15}, {"w": "dezembro!", "s": 20.15, "e": 20.51}, {"w": "Trinta", "s": 21.13, "e": 21.33}, {"w": "de", "s": 21.33, "e": 21.49}, {"w": "agosto!", "s": 21.49, "e": 21.79}, {"w": "Beleza,", "s": 22.47, "e": 22.81}, {"w": "vamos", "s": 23.01, "e": 23.15}, {"w": "lá.", "s": 23.15, "e": 23.37}, {"w": "Olha", "s": 23.95, "e": 24.11}, {"w": "a", "s": 24.11, "e": 24.21}, {"w": "bateria", "s": 24.21, "e": 24.49}, {"w": "do", "s": 24.49, "e": 24.59}, {"w": "seu", "s": 24.59, "e": 24.73}, {"w": "celular.", "s": 24.73, "e": 25.03}, {"w": "Se", "s": 25.35, "e": 25.47}, {"w": "termina", "s": 25.47, "e": 25.77}, {"w": "em", "s": 25.77, "e": 25.85}, {"w": "sete,", "s": 26.1, "e": 26.32}, {"w": "eliminado!", "s": 26.64, "e": 27.06}, {"w": "Primeiro", "s": 27.76, "e": 28.12}, {"w": "de", "s": 28.12, "e": 28.18}, {"w": "janeiro!", "s": 28.18, "e": 28.54}, {"w": "Dezenove", "s": 29.16, "e": 29.38}, {"w": "de", "s": 29.38, "e": 29.64}, {"w": "maio!", "s": 29.64, "e": 29.9}, {"w": "Onze", "s": 30.5, "e": 30.64}, {"w": "de", "s": 30.64, "e": 30.78}, {"w": "novembro!", "s": 30.78, "e": 31.16}, {"w": "Ainda", "s": 31.78, "e": 31.92}, {"w": "vivo?", "s": 31.92, "e": 32.18}, {"w": "Se", "s": 33.0, "e": 33.1}, {"w": "você", "s": 33.1, "e": 33.28}, {"w": "tá", "s": 33.28, "e": 33.42}, {"w": "vendo", "s": 33.42, "e": 33.56}, {"w": "isso", "s": 33.56, "e": 33.78}, {"w": "no", "s": 33.78, "e": 33.88}, {"w": "banheiro,", "s": 33.88, "e": 34.18}, {"w": "eliminado!", "s": 34.36, "e": 34.78}, {"w": "Se", "s": 35.59, "e": 35.73}, {"w": "você", "s": 35.73, "e": 35.93}, {"w": "sobreviveu,", "s": 35.93, "e": 36.49}, {"w": "você", "s": 36.49, "e": 36.87}, {"w": "é", "s": 36.87, "e": 37.01}, {"w": "uma", "s": 37.01, "e": 37.11}, {"w": "lenda!", "s": 37.11, "e": 37.47}, {"w": "Agora", "s": 38.71, "e": 38.99}, {"w": "manda", "s": 38.99, "e": 39.31}, {"w": "esse", "s": 39.31, "e": 39.43}, {"w": "vídeo", "s": 39.43, "e": 39.67}, {"w": "pro", "s": 39.67, "e": 39.79}, {"w": "seu", "s": 39.79, "e": 39.93}, {"w": "melhor", "s": 39.93, "e": 40.15}, {"w": "amigo.", "s": 40.15, "e": 40.43}, {"w": "Se", "s": 41.01, "e": 41.11}, {"w": "eu", "s": 41.11, "e": 41.19}, {"w": "adivinhar", "s": 41.19, "e": 41.57}, {"w": "o", "s": 41.57, "e": 41.65}, {"w": "aniversário", "s": 41.65, "e": 42.09}, {"w": "dele,", "s": 42.09, "e": 42.31}, {"w": "ele", "s": 42.53, "e": 42.63}, {"w": "te", "s": 42.63, "e": 42.75}, {"w": "paga", "s": 42.75, "e": 42.99}, {"w": "um", "s": 42.99, "e": 43.11}, {"w": "açaí!", "s": 43.11, "e": 43.49}, {"w": "Escreve", "s": 44.12, "e": 44.5}, {"w": "o", "s": 44.5, "e": 44.58}, {"w": "seu", "s": 44.58, "e": 44.66}, {"w": "aniversário", "s": 44.66, "e": 45.14}, {"w": "nos", "s": 45.14, "e": 45.24}, {"w": "comentários,", "s": 45.24, "e": 45.64}, {"w": "e", "s": 45.64, "e": 46.0}, {"w": "eu", "s": 46.0, "e": 46.1}, {"w": "tento", "s": 46.1, "e": 46.32}, {"w": "adivinhar", "s": 46.32, "e": 46.66}, {"w": "no", "s": 46.66, "e": 46.74}, {"w": "próximo!", "s": 46.74, "e": 47.0}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 48.12 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>
