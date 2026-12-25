@@ -1625,5 +1625,18 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "4016b217-b9ab-45e1-9a9e-c0750cd9d35a",
+      "completedAt": 1798208931016,
+      "output": "/home/user/Claude-vid-o-/videos/br-horas-de-presente/renders/br-horas-de-presente.mp4",
+      "status": "completed",
+      "revision": "b63dfcbd-727a-4ce1-991e-084023e314dd"
+    },
+    "retainedRevisions": [
+      "b63dfcbd-727a-4ce1-991e-084023e314dd"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
