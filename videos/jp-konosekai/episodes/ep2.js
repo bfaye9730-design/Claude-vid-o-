@@ -75,10 +75,10 @@ function hooksBuild() {
     const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.4, 6, 10), sm("#f6d3b5")); arm.rotation.z = Math.PI / 2; arm.position.set(0.55, 0.45, -0.2); P.baby.add(arm);
     P.babyCnt = new THREE.SpriteMaterial({ map: cntTex("0", true), transparent: true, depthWrite: false, toneMapped: false });
     const bc = new THREE.Sprite(P.babyCnt); bc.scale.set(1.0, 0.5, 1); bc.position.set(0.62, 1.0, -0.2); P.baby.add(bc); }
-  P.baby.position.set(-3.2, REF.hmattress + 0.7, -3.4); P.baby.rotation.y = Math.PI;
+  P.baby.position.set(-3.2, REF.hmattress + 0.45, -3.4); P.baby.rotation.y = Math.PI; P.baby.scale.setScalar(0.6);
   P.setBaby = (n, red) => { P.babyCnt.map = cntTex(typeof n === "string" ? n : fmt(n), red); };
   // word particles (grandma -> baby)
-  P.flow = []; for (let i = 0; i < 26; i++) { const s = glowSprite(i % 2 ? "#7df0ff" : "#ffffff", 0.5); s.visible = false; Hs.add(s); P.flow.push(s); }
+  P.flow = []; for (let i = 0; i < 26; i++) { const s = new THREE.Mesh(new THREE.OctahedronGeometry(i % 3 ? 0.12 : 0.18), new THREE.MeshBasicMaterial({ color: i % 2 ? "#7df0ff" : "#ffffff", toneMapped: false })); s.visible = false; Hs.add(s); P.flow.push(s); }
   // letters floating (texts) for the transfer
   P.chars = []; const kana = "ありがとうおやすみすごいねだいすきおめでとう"; for (let i = 0; i < 10; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: cvTex(96, 96, (g, w, h) => { g.fillStyle = "#fff"; g.font = `800 70px ${JF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.shadowColor = "#55e6ff"; g.shadowBlur = 16; g.fillText(kana[i * 2 % kana.length], w / 2, h / 2); }), transparent: true, depthWrite: false })); sp.scale.setScalar(0.55); sp.visible = false; Hs.add(sp); P.chars.push(sp); }
 }
@@ -176,21 +176,21 @@ S(c0(Ls("box")), "house", "night", 42, C("house", [-3.0, 5.0, 4.6], [-7.4, 1.6, 
 // 12 paper — hospital papers
 S(c0(Ls("paper")), "house", "night", 34, C("house", [-5.5, 3.9, 9.9], [-5.6, 0, 8.8], [-5.5, 3.3, 9.6], [-5.6, 0, 8.8]), () => { });
 // 13 zero — at birth, the wrist read 0
-S(c0(Ls("zero")), "hosp", "morning", 40, HC([0.6, 3.0, 1.0], [-3.2, 0.6, -3.4], [0.0, 2.6, 0.0], [-3.2, 0.6, -3.4]), (lt) => {
+S(c0(Ls("zero")), "hosp", "morning", 40, HC([-1.4, 2.2, 0.6], [-3.4, 0.7, -3.2], [-1.7, 2.0, 0.2], [-3.4, 0.7, -3.2]), (lt) => {
   P.baby.visible = true; REF.hblanket.visible = false; P.setBaby("0", true);
-  return [{ pos: V(650 - 3.2, 5.6, -3.4), text: "おぎゃあ！", at: 0.3, size: 38 }];
+  return [{ pos: V(650 - 3.2, REF.hmattress + 1.6, -2.6), text: "おぎゃあ！", at: 0.3, size: 38 }];
 });
-S(c0(k("zero", "手首")), "hosp", "morning", 32, HC([-1.0, 3.0, 0.4], [-3.6, 1.0, -3.3], [-1.4, 2.8, -0.2], [-3.6, 1.0, -3.3]), (lt) => { P.baby.visible = true; REF.hblanket.visible = false; P.setBaby("0", true); });
+S(c0(k("zero", "手首")), "hosp", "morning", 32, HC([-5.8, 2.0, -1.6], [-3.6, 1.0, -3.3], [-5.5, 1.9, -1.8], [-3.6, 1.0, -3.3]), (lt) => { P.baby.visible = true; REF.hblanket.visible = false; P.setBaby("0", true); });
 // 14 gave — all of grandma's words move to sakura
-S(c0(Ls("gave")), "hosp", "morning", 44, HC([-6.4, 3.2, 1.2], [-1.6, 1.0, -3.4], [-6.0, 3.0, 0.6], [-1.6, 1.0, -3.4]), (lt, d) => {
-  P.baby.visible = true; REF.hblanket.visible = false; put(grandmaB, "hosp", 0.4, 0, -3.6, -Math.PI / 2); grandmaB.arms[1].rotation.set(-1.4, 0, 0.3); grandmaB.face({ eyes: "happy", mouth: "smile", tears: 0.4 });
+S(c0(Ls("gave")), "hosp", "morning", 44, HC([-7.4, 4.6, -0.6], [-1.0, 1.0, -3.4], [-7.0, 4.4, -0.9], [-1.0, 1.0, -3.4]), (lt, d) => {
+  P.baby.visible = true; REF.hblanket.visible = false; put(grandmaB, "hosp", 0.6, 0, -3.6, -Math.PI / 2); grandmaB.root.position.y += 1.1; grandmaB.arms[1].rotation.set(-1.4, 0, 0.3); grandmaB.face({ eyes: "happy", mouth: "smile", tears: 0.4 });
   const u = clamp(lt / (d - 0.3), 0, 1); grandmaB.cnt.set(52814 * (1 - u), u > 0.99); P.setBaby(52814 * u);
-  const a = new THREE.Vector3(0, -1.45, 0.6); grandmaB.arms[1].localToWorld(a); a.x -= 650; const b = V(-3.2 - 0.62, REF.hmattress + 1.6, -3.2);
+  const a = new THREE.Vector3(0, -1.45, 0.6); grandmaB.arms[1].localToWorld(a); a.x -= 650; const b = V(-3.57, REF.hmattress + 1.05, -3.28);
   P.flow.forEach((s, i) => { const f = ((lt * 0.9 + i / P.flow.length) % 1); s.visible = u < 0.99; s.position.lerpVectors(a, b, f); s.position.y += Math.sin(f * Math.PI) * 1.2; });
-  P.chars.forEach((s, i) => { const f = ((lt * 0.6 + i / P.chars.length) % 1); s.visible = u < 0.99; s.position.lerpVectors(a, b, f); s.position.y += Math.sin(f * Math.PI) * 1.8 + 0.2; });
+  P.chars.forEach((s, i) => { const f = ((lt * 0.6 + i / P.chars.length) % 1); s.visible = false; s.position.lerpVectors(a, b, f); s.position.y += Math.sin(f * Math.PI) * 1.8 + 0.2; });
 });
-S(c0(k("gave", "サクラに")), "hosp", "morning", 40, HC([-5.0, 2.6, -0.4], [-1.0, 1.8, -3.6], [-4.6, 2.4, -0.9], [-1.0, 1.8, -3.6]), (lt, d) => {
-  P.baby.visible = true; REF.hblanket.visible = false; put(grandmaB, "hosp", 0.4, 0, -3.6, -Math.PI / 2); grandmaB.arms[1].rotation.set(-1.4, 0, 0.3); grandmaB.face({ eyes: "happy", mouth: "smile", tears: 0.4 });
+S(c0(k("gave", "サクラに")), "hosp", "morning", 40, HC([-4.2, 3.4, -1.4], [0.6, 1.2, -3.6], [-3.8, 3.2, -1.6], [0.6, 1.2, -3.6]), (lt, d) => {
+  P.baby.visible = true; REF.hblanket.visible = false; put(grandmaB, "hosp", 0.6, 0, -3.6, -Math.PI / 2); grandmaB.root.position.y += 1.1; grandmaB.arms[1].rotation.set(-1.4, 0, 0.3); grandmaB.face({ eyes: "happy", mouth: "smile", tears: 0.4 });
   const u = clamp(lt / 1.2, 0, 1); grandmaB.cnt.set(Math.round(1200 * (1 - u)), u >= 1);
 });
 // 15 gzero — present: grandma's wrist under the band: 0 for ten years
