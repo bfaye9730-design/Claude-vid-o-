@@ -1760,5 +1760,16 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "0a231c14-da0c-4e38-b03d-47805301f3d1",
+      "completedAt": 1798200759060,
+      "output": "/home/user/Claude-vid-o-/videos/br-abraco-caro/renders/br-abraco-caro.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
