@@ -1,0 +1,8 @@
+snaps/
+renders/
+.hyperframes/
+vo/*.wav
+e*_p*/
+e*/assets/
+cover/e*/
+*.log
