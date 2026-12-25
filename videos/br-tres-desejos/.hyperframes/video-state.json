@@ -1591,5 +1591,18 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "2fa5ddde-f3fb-49d8-b15e-d25253842138",
+      "completedAt": 1798209344042,
+      "output": "/home/user/Claude-vid-o-/videos/br-tres-desejos/renders/br-tres-desejos.mp4",
+      "status": "completed",
+      "revision": "65dd59ff-ba89-413c-8c29-bac9422c2651"
+    },
+    "retainedRevisions": [
+      "65dd59ff-ba89-413c-8c29-bac9422c2651"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
