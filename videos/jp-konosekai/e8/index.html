@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>手のぬくもり</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.69" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.69" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.69" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.69" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.69" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.69" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この世界では、抱きしめると、自分の体温を分けてあげられる。", "c": [0.15, 0.15, 0.33, 0.33, 0.55, 0.55, 0.55, 0.945, 0.945, 1.31, 1.31, 1.31, 1.31, 1.31, 1.73, 1.73, 2.23, 2.317, 2.317, 2.69, 2.85, 2.85, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1], "s": 0.15, "e": 4.05}, {"k": "ex1", "t": "ラーメン屋さんは、お客さんよりあったかい。", "c": [4.05, 4.05, 4.05, 4.05, 4.55, 4.65, 4.65, 4.65, 4.65, 5.03, 5.31, 5.41, 5.41, 5.41, 5.41, 5.41, 5.41, 5.41, 5.41, 5.41, 5.41], "s": 4.05, "e": 6.71}, {"k": "ex2", "t": "冬の恋人たちは、すぐに冷たくなる。", "c": [6.71, 6.99, 7.17, 7.17, 7.51, 7.51, 7.51, 7.51, 7.85, 7.85, 7.85, 8.477, 8.477, 8.477, 8.95, 8.95, 8.95], "s": 6.71, "e": 9.47}, {"k": "intro", "t": "ミオのパパは、いつも手が氷みたいに冷たかった。", "c": [9.47, 9.47, 9.87, 9.99, 9.99, 10.21, 10.21, 10.41, 10.41, 10.41, 10.89, 10.89, 11.19, 11.51, 11.51, 11.51, 11.51, 11.883, 11.883, 11.883, 12.463, 12.463, 12.463], "s": 9.47, "e": 12.77}, {"k": "run", "t": "手をつなごうとすると、ミオは逃げた。", "c": [12.77, 13.25, 13.25, 13.25, 13.25, 13.25, 13.25, 13.25, 13.25, 13.25, 13.25, 14.25, 14.25, 14.67, 14.82, 14.82, 15.09, 15.09], "s": 12.77, "e": 15.27}, {"k": "cold", "t": "「パパの手、つめたい！さわらないで！」", "c": [15.27, 15.27, 15.27, 15.93, 16.03, 16.03, 16.317, 16.317, 16.317, 16.317, 16.317, 17.323, 17.323, 17.323, 17.323, 17.323, 17.323, 17.323, 17.323], "s": 15.27, "e": 18.81}, {"k": "school", "t": "入学式でも、ミオはパパの手をにぎらなかった。", "c": [18.81, 18.81, 18.81, 19.41, 19.41, 19.41, 19.69, 19.69, 20.11, 20.25, 20.25, 20.53, 20.63, 20.79, 20.79, 20.79, 20.79, 20.79, 20.79, 20.79, 20.79, 20.79], "s": 18.81, "e": 21.59}, {"k": "pocket", "t": "パパは、ポケットに手を入れて、笑った。", "c": [21.59, 21.59, 22.35, 22.35, 22.73, 22.73, 22.73, 22.73, 23.41, 23.53, 23.69, 23.81, 23.81, 24.0, 24.0, 24.07, 24.07, 24.66, 24.66], "s": 21.59, "e": 24.87}, {"k": "warm", "t": "ミオは、冬でも、いつもぽかぽかだった。", "c": [24.87, 24.87, 25.53, 25.53, 25.73, 26.39, 26.39, 26.39, 26.67, 26.67, 26.67, 26.67, 26.67, 26.67, 26.67, 26.67, 26.67, 26.67, 26.67], "s": 24.87, "e": 28.91}, {"k": "album", "t": "ある日、ミオは、古いアルバムを見つけた。", "c": [28.91, 28.91, 29.23, 29.23, 29.51, 29.51, 29.87, 29.87, 30.05, 30.05, 30.59, 30.59, 30.59, 30.59, 30.97, 31.08, 31.08, 31.29, 31.29, 31.29], "s": 28.91, "e": 31.51}, {"k": "snow", "t": "雪の日。小さな病院。生まれたばかりのミオ。", "c": [31.51, 31.83, 32.01, 32.01, 32.35, 32.35, 33.11, 33.25, 33.25, 33.25, 33.94, 33.94, 33.94, 34.5, 34.5, 34.5, 34.5, 34.5, 35.01, 35.01, 35.01], "s": 31.51, "e": 35.437}, {"k": "temp", "t": "体温計は、三十四度。", "c": [35.437, 35.437, 35.437, 36.29, 36.29, 36.408, 36.408, 36.995, 36.995, 36.995], "s": 35.437, "e": 37.55}, {"k": "hug", "t": "写真の中のパパは、ミオを一晩中抱きしめていた。", "c": [37.55, 37.55, 38.31, 38.47, 38.47, 38.75, 38.75, 38.99, 38.99, 39.21, 39.21, 39.97, 40.07, 40.07, 40.07, 40.825, 40.825, 40.99, 40.99, 40.99, 40.99, 40.99, 40.99], "s": 37.55, "e": 41.91}, {"k": "since", "t": "その日から、パパの手は、二度とあたたかくならなかった。", "c": [41.91, 41.91, 42.23, 42.39, 42.39, 42.39, 42.59, 42.59, 43.37, 43.47, 43.61, 43.61, 43.85, 43.85, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57, 44.57], "s": 41.91, "e": 46.23}, {"k": "all", "t": "ミオのぬくもりは、ぜんぶ、パパのぬくもりだった。", "c": [46.23, 46.23, 46.65, 46.65, 46.65, 46.65, 46.65, 46.65, 46.65, 47.41, 47.41, 47.41, 47.41, 48.19, 48.19, 49.11, 49.11, 49.11, 49.11, 49.11, 49.11, 49.11, 49.11, 49.11], "s": 46.23, "e": 51.05}, {"k": "hold", "t": "その夜、ミオは、パパの冷たい手を、両手でつつんだ。", "c": [51.05, 51.05, 51.37, 51.37, 51.55, 51.55, 52.03, 52.03, 52.27, 52.27, 52.95, 53.043, 53.043, 53.043, 53.47, 53.63, 53.63, 53.81, 53.81, 54.21, 54.21, 54.21, 54.21, 54.21, 54.21], "s": 51.05, "e": 54.77}, {"k": "turn", "t": "「ミオの番だよ」", "c": [54.77, 54.77, 54.77, 55.17, 55.29, 55.45, 55.45, 55.45], "s": 54.77, "e": 55.79}, {"k": "end", "t": "パパの指先が、少しだけ、あったかくなった。", "c": [55.79, 55.79, 56.49, 56.59, 56.59, 56.97, 56.97, 57.123, 57.123, 57.67, 57.67, 57.67, 57.892, 57.892, 57.892, 57.892, 57.892, 57.892, 57.892, 57.892, 57.892], "s": 55.79, "e": 58.492}], DUR: 59.69 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

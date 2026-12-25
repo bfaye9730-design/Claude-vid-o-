@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>悪い夢の瓶</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.69" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.69" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.69" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.69" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.69" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.69" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この世界では、悪い夢を、他の人に引き取ってもらえる。", "c": [0.15, 0.15, 0.35, 0.35, 0.51, 0.51, 0.51, 0.97, 0.97, 1.77, 1.91, 1.91, 2.17, 2.17, 2.93, 3.05, 3.23, 3.23, 3.23, 3.23, 3.61, 3.61, 3.61, 3.61, 3.61, 3.61], "s": 0.15, "e": 4.11}, {"k": "ex1", "t": "ホラー映画の監督は、毎晩みんなの悪夢を買っている。", "c": [4.11, 4.11, 4.11, 4.85, 4.85, 5.05, 5.17, 5.17, 5.45, 5.45, 5.67, 5.67, 6.53, 6.53, 6.53, 6.53, 7.01, 7.01, 7.35, 7.47, 7.47, 7.68, 7.68, 7.68, 7.68], "s": 4.11, "e": 8.13}, {"k": "ex2", "t": "社長は、悪夢をぜんぶ部下に渡す。", "c": [8.13, 8.13, 8.71, 8.71, 8.91, 8.91, 9.77, 9.77, 9.77, 9.77, 10.13, 10.13, 10.55, 10.67, 10.67, 10.67], "s": 8.13, "e": 11.37}, {"k": "intro", "t": "リクのママは、いつも眠そうだった。", "c": [11.37, 11.37, 11.69, 11.87, 11.87, 12.11, 12.11, 12.38, 12.38, 12.38, 13.077, 13.077, 13.377, 13.377, 13.377, 13.377, 13.377], "s": 11.37, "e": 14.31}, {"k": "t1", "t": "授業参観で、こっくり、こっくり。", "c": [14.31, 14.31, 14.63, 14.63, 14.91, 14.91, 15.21, 15.21, 15.21, 15.21, 15.21, 16.17, 16.17, 16.17, 16.17, 16.17], "s": 14.31, "e": 17.19}, {"k": "t2", "t": "ピアノの発表会でも、寝てしまった。", "c": [17.19, 17.19, 17.19, 17.81, 17.93, 17.93, 17.93, 18.37, 18.37, 18.37, 18.61, 18.61, 19.01, 19.01, 19.01, 19.01, 19.01], "s": 17.19, "e": 19.71}, {"k": "cry", "t": "「ママなんか来なくていい！」リクは泣いた。", "c": [19.71, 19.71, 19.71, 20.13, 20.13, 20.13, 20.413, 20.413, 20.61, 20.61, 20.61, 20.61, 20.61, 20.61, 20.99, 20.99, 21.71, 21.89, 21.89, 22.25, 22.25], "s": 19.71, "e": 22.43}, {"k": "sorry", "t": "ママは、「ごめんね」とだけ言った。", "c": [22.43, 22.43, 23.05, 23.05, 23.05, 23.45, 23.45, 23.45, 23.45, 23.45, 24.17, 24.17, 24.17, 24.56, 24.56, 24.56, 24.56], "s": 22.43, "e": 25.31}, {"k": "never", "t": "リクは、一度も悪い夢を見たことがなかった。", "c": [25.31, 25.31, 25.53, 25.53, 25.79, 25.79, 26.57, 26.657, 26.657, 27.01, 27.13, 27.27, 27.27, 27.53, 27.53, 27.53, 27.53, 27.53, 27.53, 27.53, 27.53], "s": 25.31, "e": 28.19}, {"k": "jars", "t": "ある夜、リクは、ママの部屋でたくさんの瓶を見つけた。", "c": [28.19, 28.19, 29.55, 29.55, 29.71, 29.71, 30.49, 30.49, 30.75, 30.75, 31.49, 31.6, 31.6, 31.79, 31.79, 31.79, 31.79, 31.79, 31.79, 32.47, 32.67, 32.82, 32.82, 33.05, 33.05, 33.05], "s": 28.19, "e": 33.29}, {"k": "smoke", "t": "瓶の中には、黒いけむりと、ラベル。", "c": [33.29, 33.57, 33.71, 33.71, 33.96, 33.96, 34.49, 34.49, 35.03, 35.03, 35.03, 35.03, 35.03, 35.49, 35.49, 35.49, 35.49], "s": 33.29, "e": 36.03}, {"k": "l1", "t": "「リク・七さい・火事の夢」", "c": [36.03, 36.03, 36.03, 36.03, 37.34, 37.493, 37.493, 37.715, 37.86, 37.86, 38.15, 38.27, 38.27], "s": 36.03, "e": 38.99}, {"k": "l2", "t": "「リク・九さい・ひとりぼっちの夢」", "c": [38.99, 38.99, 38.99, 38.99, 39.363, 39.728, 39.728, 39.998, 40.146, 40.146, 40.146, 40.146, 40.146, 40.146, 40.146, 40.99, 40.99], "s": 38.99, "e": 41.19}, {"k": "all", "t": "ママは毎晩、リクの悪い夢を、全部自分で見ていた。", "c": [41.19, 41.19, 41.97, 42.11, 42.11, 42.11, 42.97, 42.97, 43.15, 43.283, 43.283, 43.71, 43.85, 43.85, 44.07, 44.07, 44.47, 44.47, 44.97, 45.07, 45.07, 45.17, 45.17, 45.17], "s": 41.19, "e": 45.53}, {"k": "years", "t": "だから、何年も、ちゃんと眠れていなかった。", "c": [45.53, 45.53, 45.53, 45.53, 46.31, 46.31, 47.21, 47.21, 47.47, 47.47, 47.47, 47.47, 48.183, 48.183, 48.52, 48.52, 48.52, 48.52, 48.52, 48.52, 48.52], "s": 45.53, "e": 49.05}, {"k": "put", "t": "その夜、リクは、ママの枕元に小さな瓶を置いた。", "c": [49.05, 49.05, 50.41, 50.41, 50.61, 50.61, 50.99, 50.99, 51.21, 51.21, 51.61, 51.73, 51.73, 52.13, 52.27, 52.27, 52.71, 52.81, 53.01, 53.16, 53.16, 53.16, 53.16], "s": 49.05, "e": 53.57}, {"k": "mine", "t": "「今日の悪い夢は、ぼくがもらうね」", "c": [53.57, 53.57, 53.57, 54.15, 54.257, 54.257, 54.63, 54.79, 54.79, 54.99, 54.99, 54.99, 54.99, 54.99, 54.99, 54.99, 54.99], "s": 53.57, "e": 55.97}, {"k": "end", "t": "ママは、何年ぶりかに、ぐっすり眠った。", "c": [55.97, 55.97, 56.73, 56.73, 57.05, 57.05, 57.33, 57.33, 57.33, 57.33, 57.33, 57.83, 57.83, 57.83, 57.83, 58.443, 58.443, 58.74, 58.74], "s": 55.97, "e": 59.34}], DUR: 59.69 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>
