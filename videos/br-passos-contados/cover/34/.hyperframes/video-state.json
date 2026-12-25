@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "beb27ed9-c6ab-4d09-a2f3-26fbfc795d0e",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/beb27ed9-c6ab-4d09-a2f3-26fbfc795d0e/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "76c3be2f1b7c3f8c3a9df989235286f8e41b4d3edb073ae36df8decebe6f2cda",
+      "content": "/root/.cache/hyperframes/history/beb27ed9-c6ab-4d09-a2f3-26fbfc795d0e/blobs/76/76c3be2f1b7c3f8c3a9df989235286f8e41b4d3edb073ae36df8decebe6f2cda"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/beb27ed9-c6ab-4d09-a2f3-26fbfc795d0e/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "e4cabc0f6328aa8efe07621289b1149e1eadf119f1c57fa9581567d5416e4bdd",
+      "content": "/root/.cache/hyperframes/history/beb27ed9-c6ab-4d09-a2f3-26fbfc795d0e/blobs/e4/e4cabc0f6328aa8efe07621289b1149e1eadf119f1c57fa9581567d5416e4bdd"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "ad2cb90a-af37-42b9-abf3-1591358da445-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "ad2cb90a-af37-42b9-abf3-1591358da445-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-passos-contados/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798202907051,
+        "contentHash": "99f28875d3c4debb13d91fdcb8b18c63473143688be761ec5a8e8ec5266fde98",
+        "revision": null,
+        "inputFingerprint": "daa21bf4342a64af7da0c094d9ad00cf351a19a0d95ced774c492a0f0cbf4a60",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}

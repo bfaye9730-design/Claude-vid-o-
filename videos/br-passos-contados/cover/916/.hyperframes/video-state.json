@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "fd820b66-37df-4448-b2af-adaa67c9e0c4",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/fd820b66-37df-4448-b2af-adaa67c9e0c4/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "76c3be2f1b7c3f8c3a9df989235286f8e41b4d3edb073ae36df8decebe6f2cda",
+      "content": "/root/.cache/hyperframes/history/fd820b66-37df-4448-b2af-adaa67c9e0c4/blobs/76/76c3be2f1b7c3f8c3a9df989235286f8e41b4d3edb073ae36df8decebe6f2cda"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/fd820b66-37df-4448-b2af-adaa67c9e0c4/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "c964bf7c320afa9d67500f13fee08cbd57865dfc19e3074079d39b2df7742e73",
+      "content": "/root/.cache/hyperframes/history/fd820b66-37df-4448-b2af-adaa67c9e0c4/blobs/c9/c964bf7c320afa9d67500f13fee08cbd57865dfc19e3074079d39b2df7742e73"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "33dcb622-d8f1-41ae-a487-6105e27f0365-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "33dcb622-d8f1-41ae-a487-6105e27f0365-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-passos-contados/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798202910443,
+        "contentHash": "fd8eb450d55355bf94f5fbaaecbc6cd1fbfa4266cfafe61d884b8b91419ee3db",
+        "revision": null,
+        "inputFingerprint": "cad66367b715656667008ad8bc4cf0e5a768b3d9596db024e67b333ebc48a4b7",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}

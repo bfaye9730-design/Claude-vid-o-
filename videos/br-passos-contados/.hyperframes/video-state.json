@@ -1612,5 +1612,16 @@
         "attribution": "inputs-changed"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "fe30ec5c-47d5-4e6a-bae5-daf78f28cbce",
+      "completedAt": 1798202860684,
+      "output": "/home/user/Claude-vid-o-/videos/br-passos-contados/renders/br-passos-contados.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
