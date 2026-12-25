@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:EBG;font-weight:700;src:url(fonts/eb-garamond-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0a1828;position:relative}
+canvas,#fx,#vig{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#cap{position:absolute;top:1352px;width:1080px;text-align:center;font:700 50px Inter;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.8)}
+.b{position:absolute;width:210px;height:210px;margin:-105px;border-radius:50%;background:#f1e9d8;box-shadow:0 14px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;opacity:0}
+.b>svg{width:138px;height:138px}
+.s{position:absolute;right:-26px;bottom:-22px;width:96px;height:96px;border-radius:50%;border:7px solid #fff;color:#fff;font:700 56px/82px Inter;text-align:center;opacity:0}
+.x{background:#e5322d}.v{background:#2fb34a}
+.p{position:absolute;left:540px;top:330px;background:#2b2b2b;border:4px solid #fff;border-radius:50px;color:#fff;font:700 62px Inter;padding:14px 38px;opacity:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ring{position:absolute;width:230px;height:230px;margin:-115px;border:10px solid #ffd23a;border-radius:50%;opacity:0;box-shadow:0 0 24px rgba(0,0,0,.5)}
+#vig{background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.5))}#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style><script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas><canvas id="cv" width="1080" height="1920"></canvas><div id="vig"></div>
+<div id="ring"></div><div id="fx"></div><div id="cap"></div><div id="flash"></div>
+<script type="module">
+import {createGlobe,K} from "./globe.js";
+const OL='stroke="#2a2a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const svg=s=>`<svg viewBox="0 0 100 100">${s}</svg>`;
+const pic={
+ cup:svg(`<path d="M28 14H72V38Q72 60 50 62Q28 60 28 38Z" fill="#f2b632" ${OL}/><path d="M28 22H14Q14 44 32 46M72 22H86Q86 44 68 46" fill="none" ${OL}/><path d="M45 62H55V76H45Z" fill="#f2b632" ${OL}/><rect x="30" y="76" width="40" height="12" rx="3" fill="#7a4a24" ${OL}/>`),
+ vet:svg(`<rect x="14" y="30" width="72" height="54" rx="9" fill="#d8322f" ${OL}/><path d="M36 30V18H64V30" fill="none" ${OL}/><path d="M50 40V74M33 57H67" stroke="#fff" stroke-width="13"/>`),
+ calc:svg(`<rect x="22" y="8" width="56" height="84" rx="9" fill="#2f5fc4" ${OL}/><rect x="31" y="18" width="38" height="17" rx="3" fill="#cfeadb" ${OL}/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${31+c*14}" y="${44+r*14}" width="10" height="10" rx="2" fill="${r==2&&c==2?'#e8741f':'#fff'}"/>`).join('')).join('')}`),
+ heart:svg(`<path d="M50 86C10 58 8 34 24 22C36 14 47 22 50 32C53 22 64 14 76 22C92 34 90 58 50 86Z" fill="#e5322d" ${OL}/><path d="M26 34Q30 27 37 28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`),
+ band:svg(`<g transform="rotate(-35 50 50)"><rect x="6" y="34" width="88" height="32" rx="16" fill="#e9b98a" ${OL}/><rect x="35" y="34" width="30" height="32" fill="#f7dcc0"/><g fill="#a8744a"><circle cx="44" cy="44" r="2.6"/><circle cx="56" cy="44" r="2.6"/><circle cx="44" cy="56" r="2.6"/><circle cx="56" cy="56" r="2.6"/></g></g>`)};
+// badges: pic,x,y,in,out,stamp,stampT,beat
+const B=[["cup",540,420,10.75,11.5],["vet",330,400,24.1,26.4,"x",24.55],["calc",750,400,25.4,26.4,"v",25.75],["heart",240,330,41.2,42.35,0,0,1],["band",800,1130,45.5,47.9],["cup",330,430,55.6,60.5,"x",55.95],["heart",750,430,57.1,60.5,0,0,1]];
+const fx=document.getElementById("fx");
+const bel=B.map(b=>{const d=document.createElement("div");d.className="b";d.style.left=b[1]+"px";d.style.top=b[2]+"px";d.innerHTML=pic[b[0]]+(b[5]?`<div class="s ${b[5]}">${b[5]=="x"?"✕":"✓"}</div>`:"");fx.append(d);return d});
+const pill=document.createElement("div");pill.className="p";fx.append(pill);
+const back=u=>{u=Math.min(1,Math.max(0,u));return 1+3.2*(u-1)**3+2.2*(u-1)**2},cl=u=>Math.min(1,Math.max(0,u));
+const caps=await(await fetch("caps.json")).json();
+// bird / action track in the clip [t,x,y]
+const TR=[[0,.86,.4],[.4,.9,.4],[.6,.6,.33],[.75,.5,.28],[.9,.2,.2],[1,.21,.21],[1.1,.29,.21],[1.2,.39,.21],[1.3,.55,.21],[1.4,.7,.23],[1.5,.8,.24],[1.6,.86,.25],[1.7,.92,.29],[1.8,.95,.32],[2,.97,.36],[2.2,.97,.44],[2.4,.87,.52],[2.6,.73,.51],[3,.51,.52],[3.5,.42,.53],[4,.34,.53],[4.5,.32,.53],[5,.38,.545],[5.5,.43,.56],[6,.49,.56],[7,.52,.55],[8,.54,.54],[9,.56,.54],[9.5,.33,.53],[10,.25,.5],[10.5,.4,.52],[11,.6,.52],[11.5,.68,.52],[12,.66,.52],[12.5,.43,.52],[13,.42,.52],[14,.45,.52],[14.5,.42,.51],[17,.42,.45],[18,.42,.45],[18.1,.75,.45],[19.5,.35,.47],[20,.2,.45],[20.8,.2,.43],[21.2,.22,.42],[21.65,.2,.44],[22.1,.22,.47],[22.5,.3,.49],[22.9,.4,.48],[23.4,.4,.48],[24,.45,.47],[25,.5,.45],[28,.5,.45]];
+const track=t=>{let i=0;while(i<TR.length-2&&t>TR[i+1][0])i++;const a=TR[i],b=TR[i+1],u=cl((t-a[0])/(b[0]-a[0]));return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]};
+const smooth=(t,r)=>{let x=0,y=0,n=0;for(let k=-3;k<=3;k++){const p=track(Math.max(t<18.1?0:18.1,Math.min(t<18.1?18.09:28,t+k*r/3)));x+=p[0];y+=p[1];n++}return[x/n,y/n]};
+// shots: t0,t1,clip a,b,zoom0,zoom1,smooth
+const S=[[0,.5,.8,1.05,1.7,2,.1],[.5,1.05,1.05,1.05,2,2.35,.1],[1.05,4.4,1.05,3,2.1,1.6,.15],
+[11.5,14.3,0,.7,1.35,1.7,.35],[14.3,16.9,.7,1.35,1.6,2.3,.1],[16.9,18.65,1.35,2.9,1.7,1.5,.15],[18.65,20.1,3.9,5.1,1.6,2.4,.3],
+[20.1,23.55,5.1,7.2,1.25,1.4,.4],[23.55,26.4,7.2,9.3,1.3,1.55,.4],[26.4,31.2,10.9,13.9,1.6,1.9,.4,.06],[31.2,34.4,13.9,17,1.02,1.15,.4],[34.4,37.5,7.3,9.2,2.1,2.4,.4],
+[37.5,40.95,11,12.5,2.3,2.7,.4,.065],[40.95,42.35,21,21.7,1.8,1.95,.3],[42.35,44.9,18.6,20.8,1.05,1.2,.4],[44.9,47.9,21.6,23.2,1.45,1.6,.4],[47.9,50.9,23.2,25,1.05,1.2,.4],[50.9,54.7,21.9,23,1.8,2.1,.4]];
+const cx=document.getElementById("cv").getContext("2d");cx.imageSmoothingQuality="high";
+const cache=new Map();const img=async u=>{if(!cache.has(u)){if(cache.size>12)cache.delete(cache.keys().next().value);cache.set(u,await createImageBitmap(await(await fetch(u)).blob()))}return cache.get(u)};
+const pad=n=>String(n).padStart(4,"0");
+const anim={clouds:[[0,0],[4.4,.7],[6.2,.5],[7,0],[54.7,0],[56.5,.4],[58,.7]],"r:tur":[[4.7,0],[5.3,1],[7.35,1],[7.75,0],[55.75,0],[56.05,1]],"l:tur":[[5.5,0],[5.85,1],[6.9,1],[7.2,0]],"l:ist":[[7.5,0],[8,1],[55.6,1],[56,0]]};
+const EP={space:"#0a1828",patches:[{src:"map/world.jpg",w:-180,e:180,s:-90,n:90},{src:"map/ist2.jpg",w:28.25,e:29.45,s:40.62,n:41.42,feather:.06}],
+regions:[{id:"tur",color:"#e8741f",polys:await(await fetch("tur.json")).json(),px:2400,z:3}],
+labels:[{id:"tur",text:"Turquie",lon:34.8,lat:39,h:2.1},{id:"ist",text:"Istanbul",lon:28.93,lat:40.9,h:.062}],arcs:[],
+clouds:{n:26,lon:29,lat:41,dlon:26,dlat:26,r0:.1,r1:.4,size:.2},
+cam:[[4.4,20,30,2.9,0,0],[5.4,33,38,.9,0,4],[6.5,33.8,38.9,.62,0,6],[8,28.98,40.98,.034,0,14],[11.5,29,41.02,.026,-8,26],[11.6,28.98,41,.026,0,20],[54.6,28.98,41,.026,-6,22],[55.6,28.99,41.02,.045,0,14],[56.3,30.5,40.2,.32,0,6],[57.8,30.5,36,1.6,0,2],[60.2,26,28,3,0,0]],anim};
+await document.fonts.load("700 160px EBG");await document.fonts.load("700 50px Inter");
+const globe=await createGlobe({canvas:document.getElementById("gl"),EP});
+const cap=document.getElementById("cap"),flash=document.getElementById("flash"),ring=document.getElementById("ring"),cv=document.getElementById("cv");
+window.at=async t=>{
+ const s=S.find(s=>t>=s[0]&&t<s[1]);cv.style.display=s?"block":"none";document.getElementById("vig").style.opacity=s?1:.35;ring.style.opacity=0;
+ if(s){const u=(t-s[0])/(s[1]-s[0]);let c=s[2]+(s[3]-s[2])*u;const z=s[4]+(s[5]-s[4])*(u*u*(3-2*u));
+  const im=await img(c<3.35?`slow/${pad(1+Math.min(400,Math.round(c*120)))}.jpg`:`clip/${pad(1+Math.min(851,Math.round(c*30)))}.jpg`);
+  let[fx0,fy0]=smooth(c,s[6]);const w=1/z;let X=Math.min(1-w,Math.max(0,fx0-w/2)),Y=Math.min(1-w,Math.max(0,fy0+(s[7]||0)-w*.45));
+  let sx=0,sy=0;for(const h of[.5,16.1]){const d=t-h;if(d>=0&&d<.35){const a=22*(1-d/.35);sx=Math.sin(d*95)*a;sy=Math.cos(d*80)*a}}
+  cx.filter="contrast(1.05) saturate(1.06)";cx.drawImage(im,X*im.width,Y*im.height,w*im.width,w*im.height,-25+sx,-44+sy,1130,2008);
+  if(t>=.5&&t<1.05){const p=track(1.05);ring.style.left=(-25+(p[0]-X)/w*1130)+"px";ring.style.top=(-44+(p[1]-Y)/w*2008)+"px";ring.style.opacity=1;ring.style.transform=`scale(${1.9-.9*back((t-.5)/.22)})`}
+ }else globe.renderAt(t);
+ let f=0;for(const h of[.5,16.1])if(t>=h&&t<h+.18)f=.75*(1-(t-h)/.18);for(const h of[4.4,11.5,54.7])f=Math.max(f,.5*(1-Math.abs(t-h)/.12));flash.style.opacity=Math.max(0,f);
+ B.forEach((b,i)=>{const e=bel[i],a=cl((t-b[3])/.3),o=cl((b[4]-t)/.15);e.style.opacity=t>=b[3]?Math.min(1,a*4)*o:0;
+  const beat=b[7]?1+.1*Math.max(0,Math.sin((t-b[3])*7.5))**4:1;e.style.transform=`scale(${Math.max(0,back(a))*beat}) rotate(${Math.sin(t*2+i)*3}deg)`;
+  if(b[5]){const q=e.lastChild,k=cl((t-b[6])/.25);q.style.opacity=t>=b[6]?1:0;q.style.transform=`scale(${2.2-1.2*k*k})`}});
+ const pt=34.5,pe=37.5;pill.style.opacity=t>=pt&&t<pe?1:0;const sec=Math.round(118*cl((t-pt-.1)/2.5));pill.textContent=`⏱ ${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;pill.style.transform=`translateX(-50%) scale(${Math.max(0,back((t-pt)/.3))})`;
+ const c=caps.find(c=>t>=c[0]&&t<c[1]);cap.textContent=c?c[2]:"";
+};
+window.ready=1;
+</script></body></html>
