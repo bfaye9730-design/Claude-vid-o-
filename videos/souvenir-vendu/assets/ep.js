@@ -454,7 +454,7 @@ S(c("tu", 3) - 0.12, "house", "night", 40, F(ines, { d: 3.6, d1: 2.9, yaw: 0.3, 
 S(c("mere", 3) - 0.25, "house", "night", 38, F(mom, { d: 3.6, d1: 2.9, yaw: 0.15, dy: 0.05, ly: -0.1 }), (lt) => { put(mom, "house", -8.4, 0, 1.6, 0.8); const u = eio(seg(lt, 0.35, 0.5)); mom.neck.rotation.x = u * 0.28; mom.face({ eyes: "sad", mouth: lt > 1 ? "wobble" : "flat", brows: "sad", look: [0, u] }); });
 // --- 5. the night
 const inBC = (lt, z = -8.4) => { put(ines, "house", BC.x, 0, z, PI, 0.8); };
-S(c("nuitla") - 0.3, "house", "night", 46, C("house", [1.8, 6.6, -1.2], [7.0, 3.5, -8.6], [2.4, 6.4, -1.8], [7.4, 3.5, -8.8], 1), (lt) => { const u = seg(lt, 0, 1.25); put(ines, "house", lerp(3.4, 6.3, u), 0, lerp(-5.8, -8.2, u), u < 1 ? 2.26 : PI - 0.5, 0.8); if (u < 1) walk(ines, lt, 0.8); else { idle(ines, lt); ines.arms[1].rotation.x = -1.4 + Math.sin(lt * 9) * 0.15; ines.arms[0].rotation.x = -1.2 - Math.sin(lt * 9) * 0.15; } ines.face({ eyes: "squint", mouth: "flat" }); });
+S(c("nuitla") - 0.3, "house", "night", 46, C("house", [1.8, 6.6, -1.2], [7.0, 3.5, -8.6], [2.4, 6.4, -1.8], [7.4, 3.5, -8.8], 1), (lt) => { const u = seg(lt, 0, 1.25), k = eio(seg(lt, 1.1, 0.35)); put(ines, "house", lerp(4.3, 6.4, u), 0, lerp(-5.8, -8.0, u), lerp(2.4, PI - 0.5, k), 0.8); ines.free = true; walk(ines, Math.min(lt, 1.25), 0.8); for (const m of [...ines.legs, ...ines.arms]) m.rotation.x *= 1 - k; ines.arms[1].rotation.x += k * (-1.35 + Math.sin(lt * 9) * 0.15); ines.arms[0].rotation.x += k * (-1.15 - Math.sin(lt * 9) * 0.15); ines.face({ eyes: "squint", mouth: "flat" }); });
 S(c("derriere") - 0.12, "house", "night", 42, C("house", [6.4, 5.4, -4.6], [7.6, 3.5, -10.6], [6.9, 5.0, -5.8], [7.6, 3.4, -10.6], 1), (lt) => { const u = eio(seg(lt, 0.1, 0.7)); REF.books.position.set(0, -0.2 * u, 0); REF.books.children.forEach((b, i) => { b.position.x += 0; }); REF.books.visible = u < 0.98; REF.books.position.z = 1.5 * u; REF.books.position.y = -2.2 * u * u; BOX.visible = true; BOX.position.set(300 + BC.x, 2.6, BC.z); BOX.scale.setScalar(1); });
 const boxUp = (lt, op) => { put(ines, "house", 7.4, 0, -6.4, 0.1, 0.8); ines.free = true; arms(ines, -1.05, -1.05, 0.05, -0.05); ines.neck.rotation.x = 0.28; BOX.visible = true; BOX.position.copy(loc(ines, 0, 2.05, 2.15)); BOX.rotation.y = 0.1; BOX.userData.lid.rotation.x = -op * 1.9; };
 S(c("boite") - 0.45, "house", "night", 42, L(ines, [1.6, 5.9, 8.0], [0, 3.6, 0.9], [1.4, 5.7, 7.2], [0, 3.6, 0.9], 1.15), (lt) => { boxUp(lt, 0); ines.face({ eyes: "wide", mouth: "o", brows: "up", look: [0, 0.9] }); });
@@ -490,8 +490,8 @@ S(c("ces") - 0.15, "shop", "day", 42, F(mom, { d: 5.0, d1: 4.5, yaw: 0.1, dy: 0.
 S(c("mere", 5) - 0.2, "shop", "day", 42, C("shop", [2.9, 6.0, -8.6], [0.1, 4.6, -1.2], [2.6, 5.9, -8.0], [0.1, 4.7, -1.0], 1), (lt) => { deal(lt); seller.root.visible = false; mom.root.rotation.y = PI - 0.15; CASE.rotation.y = 0; CASE.position.set(600.2, REF.ctTop, -3.0); CASE.rotation.y = PI * 0; mom.root.position.x = 599.6; ines.root.position.x = 602.4; mom.neck.rotation.x = 0.25; mom.face({ eyes: "open", mouth: "flat", look: [0.2, 0.9] }); ines.face({ eyes: "sad", mouth: "wobble", brows: "sad", look: [-0.6, -0.4] }); CASE.children[1].visible = false; });
 const hug = (lt, u) => { put(mom, "shop", 0, 0, 0.8, PI / 2); put(ines, "shop", 1.28, 0, 0.8, -PI / 2, 0.8); mom.free = ines.free = true; arms(mom, lerp(-0.3, -0.92, u), lerp(-0.3, -0.92, u), 0.1 * u, -0.1 * u); arms(ines, lerp(-0.4, -1.15, u), lerp(-0.4, -1.15, u), 0.05, -0.05); mom.neck.rotation.x = 0.14; ines.neck.rotation.set(0, 0.95 * u, 0); mom.neck.rotation.y = -0.45 * u; };
 S(c("puis") - 0.1, "shop", "day", 44, C("shop", [1.8, 5.8, 8.6], [0.6, 4.2, 0.8], [1.4, 5.5, 7.4], [0.6, 4.2, 0.8], 1), (lt) => { hug(lt, eio(seg(lt, 0.1, 0.5))); mom.face({ eyes: "closed", mouth: "smile", tears: 0.5, blush: true }); ines.face({ eyes: "closed", mouth: "smile", tears: 0.6, blush: true }); });
-S(c("repondit") - 0.2, "shop", "day", 40, F(mom, { d: 3.6, d1: 3.0, yaw: 0.15, dy: 0.08, ly: -0.05 }), (lt) => { put(mom, "shop", 0, 0, 1.2, PI); idle(mom, lt, 0.4); const s = lt > 0.6; if (s) talk(mom, lt, { eyes: "happy", mouth: "smile" }, "talk"); else mom.face({ eyes: "open", mouth: "smile" }); return [{ who: mom, text: "Non, merci.", at: c("ceuxla") - c("repondit") + 0.15, size: 56 }]; });
-S(c("sont", 2) - 0.12, "shop", "day", 50, C("shop", [1.0, 6.0, 10.4], [0, 5.2, -1.6], [0.8, 6.1, 10.6], [0, 5.2, -1.2], 1), (lt) => { sell(lt, { eyes: "wide", mouth: "o", brows: "up" }); seller.root.position.x = 600.35; CASE.visible = true; CASE.position.set(603.2, REF.ctTop, -3); const z = -0.9 + lt * 0.9; put(mom, "shop", -1.35, 0, z, 0.03); put(ines, "shop", 1.4, 0, z + 0.2, -0.03, 0.8); walk(mom, lt, 0.6); walk(ines, lt + 0.2, 0.75); newMem(lt, at("shop", 0, 4.15, z)); mom.face({ eyes: "happy", mouth: "smile", blush: true }); ines.face({ eyes: "happy", mouth: "laugh", blush: true }); });
+S(c("repondit") - 0.2, "shop", "day", 40, F(mom, { d: 3.6, d1: 3.0, yaw: 0.15, dy: 0.08, ly: -0.05 }), (lt) => { put(mom, "shop", 0, 0, 1.2, PI); idle(mom, lt, 0.4); const s = lt > 0.3; if (s) talk(mom, lt, { eyes: "happy", mouth: "smile" }, "talk"); else mom.face({ eyes: "open", mouth: "smile" }); return [{ who: mom, text: "Non, merci.", at: 0.3, size: 56 }]; });
+S(c("sont", 2) - 0.12, "shop", "day", 50, C("shop", [1.0, 6.0, 10.4], [0, 5.2, -1.6], [0.8, 6.1, 10.6], [0, 5.2, -1.2], 1), (lt) => { sell(lt, { eyes: "wide", mouth: "o", brows: "up" }); seller.root.position.x = 600.35; CASE.visible = true; CASE.position.set(603.2, REF.ctTop, -3); const z = -0.35 + lt * 0.75; mom.free = ines.free = true; put(mom, "shop", -1.35, 0, z, 0.03); put(ines, "shop", 1.4, 0, z + 0.2, -0.03, 0.8); walk(mom, lt, 0.6); walk(ines, lt + 0.2, 0.75); newMem(lt, at("shop", 0, 4.15, z)); mom.face({ eyes: "happy", mouth: "smile", blush: true }); ines.face({ eyes: "happy", mouth: "laugh", blush: true }); });
 SH.sort((a, b) => a.t - b.t);
 
 // ---------------- captions + bubbles ----------------
@@ -542,6 +542,7 @@ function renderAt(t) {
   key.target.updateMatrixWorld();
   for (const o of ORBS) if (o.visible) o.lookAt(camera.position);
   if (sh.set === "shop") for (const o of SHELF) o.lookAt(camera.position);
+  if (window.__noRender) return; // tools/jumps.cjs: logic only
   composer.render();
   let n = 0, m = 0;
   for (const b of res) {
@@ -563,7 +564,7 @@ function renderAt(t) {
   caption(t);
 }
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
-window.__renderAt = renderAt;
+window.__renderAt = renderAt; window.__pose = () => { let i = 0; while (i < SH.length - 1 && SH[i + 1].t <= lastT) i++; return { i, set: SH[i].set, ch: CH.map((c, k) => (c.root.visible ? [k, ...c.root.position.toArray(), ...c.arms.flatMap((a) => [a.rotation.x, a.rotation.z])] : null)).filter(Boolean) }; };
 (async () => {
   // canvas textures use these fonts: load them first
   await Promise.all([document.fonts.load("900 40px Montserrat", "É0"), document.fonts.load("700 40px Montserrat", "É0"), document.fonts.load("700 40px Caveat", "é")]);
