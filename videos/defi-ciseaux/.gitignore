@@ -1,0 +1,5 @@
+index.html
+vo/raw.wav
+vo/vo.wav
+assets/audio/*.wav
+__pycache__/
