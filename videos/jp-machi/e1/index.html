@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>声の色</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.69" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.69" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.69" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.69" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.69" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.69" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この町では、話した言葉に、色がつく。", "c": [0.15, 0.15, 0.35, 0.59, 0.59, 0.59, 0.85, 0.85, 1.76, 1.882, 1.882, 2.25, 2.25, 2.39, 2.71, 2.71, 2.71, 2.71], "s": 0.15, "e": 3.27}, {"k": "r1", "t": "本当のことは青。うそは赤。", "c": [3.27, 3.27, 3.91, 3.91, 3.91, 3.91, 4.55, 4.55, 4.83, 4.83, 4.83, 5.87, 5.87], "s": 3.27, "e": 6.217}, {"k": "ex1", "t": "「宿題やったよ」と言った子の言葉は、真っ赤。", "c": [6.217, 6.217, 6.217, 7.03, 7.03, 7.03, 7.03, 7.03, 7.59, 7.85, 7.85, 7.85, 8.27, 8.36, 9.143, 9.143, 9.283, 9.283, 9.307, 9.307, 9.307, 9.307], "s": 6.217, "e": 9.95}, {"k": "ex2", "t": "「おいしいよ」と言ったパパの言葉も、ちょっと赤い。", "c": [9.95, 9.95, 9.95, 9.95, 9.95, 9.95, 9.95, 10.743, 11.017, 11.017, 11.017, 11.45, 11.45, 11.67, 11.79, 11.79, 12.15, 12.15, 12.33, 12.33, 12.33, 12.33, 13.03, 13.03, 13.03], "s": 9.95, "e": 13.99}, {"k": "me", "t": "ハルは、生まれつき声が出ない。だからハルには、色がない。", "c": [13.99, 13.99, 14.23, 14.23, 14.49, 14.49, 14.49, 14.49, 14.49, 15.13, 15.35, 15.52, 15.52, 15.8, 15.8, 15.91, 15.91, 15.91, 16.87, 16.87, 16.95, 16.95, 16.95, 17.23, 17.69, 17.69, 17.69, 17.69], "s": 13.99, "e": 18.97}, {"k": "boss", "t": "校長先生の言葉だけは、いつも青だった。", "c": [18.97, 18.97, 18.97, 18.97, 19.81, 19.97, 19.97, 20.45, 20.45, 20.45, 20.45, 20.75, 20.75, 20.75, 21.43, 21.61, 21.61, 21.61, 21.61], "s": 18.97, "e": 22.31}, {"k": "med", "t": "ある日、学校の金メダルが、ぜんぶ消えた。", "c": [22.31, 22.31, 22.73, 22.73, 22.93, 22.93, 23.87, 24.03, 24.21, 24.21, 24.21, 24.55, 24.55, 24.73, 24.73, 24.73, 25.517, 25.517, 25.93, 25.93], "s": 22.31, "e": 26.31}, {"k": "acc", "t": "校長先生は言った。「犯人は、ハルくんです」", "c": [26.31, 26.31, 26.31, 26.31, 26.73, 26.94, 26.94, 26.94, 26.94, 26.94, 27.37, 27.37, 27.89, 27.89, 28.11, 28.11, 28.87, 28.87, 28.87, 28.87, 28.87], "s": 26.31, "e": 29.505}, {"k": "blue", "t": "言葉は、青く光っていた。", "c": [29.505, 29.505, 30.27, 30.27, 30.49, 30.49, 30.99, 30.99, 31.26, 31.26, 31.26, 31.26], "s": 29.505, "e": 31.57}, {"k": "all", "t": "みんながハルを見た。ハルは、何も言えない。", "c": [31.57, 31.57, 31.57, 31.57, 32.21, 32.21, 32.45, 32.59, 32.59, 32.59, 33.25, 33.25, 33.59, 33.59, 33.85, 33.85, 34.3, 34.3, 34.59, 34.59, 34.59], "s": 31.57, "e": 35.75}, {"k": "cough", "t": "でもハルは気づいた。校長先生のせきまで、青く光っている。", "c": [35.75, 35.75, 36.17, 36.17, 36.47, 36.65, 36.65, 36.93, 36.93, 36.93, 37.17, 37.17, 37.17, 37.17, 37.87, 37.87, 37.87, 37.87, 37.87, 37.87, 38.85, 38.85, 39.19, 39.19, 39.5, 39.5, 39.5, 39.5], "s": 35.75, "e": 39.79}, {"k": "tie", "t": "光っていたのは、言葉じゃない。ネクタイだ。", "c": [39.79, 39.79, 40.63, 40.63, 40.63, 40.63, 40.63, 40.63, 41.175, 41.175, 41.73, 41.73, 41.73, 41.73, 41.73, 42.01, 42.01, 42.01, 42.01, 42.63, 42.63], "s": 39.79, "e": 42.75}, {"k": "pull", "t": "ハルは、ネクタイを引っぱった。", "c": [42.75, 42.75, 43.07, 43.07, 43.27, 43.27, 43.27, 43.27, 43.89, 43.99, 43.99, 44.21, 44.21, 44.21, 44.21], "s": 42.75, "e": 44.53}, {"k": "lamp", "t": "中から、小さな青いライトが落ちた。", "c": [44.53, 44.77, 44.77, 44.77, 45.237, 45.237, 45.99, 46.15, 46.15, 46.53, 46.53, 46.53, 46.81, 46.95, 46.95, 47.19, 47.19], "s": 44.53, "e": 47.37}, {"k": "red", "t": "「わ、私は盗んでいない！」言葉は、真っ赤だった。", "c": [47.37, 47.37, 47.37, 48.05, 48.93, 49.063, 49.063, 49.43, 49.43, 49.43, 49.43, 49.43, 49.43, 51.09, 51.09, 51.21, 51.21, 51.23, 51.23, 51.23, 51.45, 51.45, 51.45, 51.45], "s": 47.37, "e": 52.01}, {"k": "bag", "t": "カバンから、メダルがこぼれ落ちた。", "c": [52.01, 52.01, 52.01, 52.63, 52.63, 52.63, 52.81, 52.81, 52.81, 53.81, 53.81, 53.81, 53.81, 54.29, 54.29, 54.53, 54.53], "s": 52.01, "e": 54.67}, {"k": "end", "t": "その日から、校長先生は、一言もしゃべらない。", "c": [54.67, 54.67, 55.45, 55.53, 55.53, 55.53, 55.77, 55.77, 55.77, 55.77, 56.93, 56.93, 57.174, 57.174, 58.15, 58.15, 58.15, 58.15, 58.15, 58.15, 58.15, 58.15], "s": 54.67, "e": 58.75}], DUR: 59.69 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>命の時計</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.68" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.68" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.68" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.68" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.68" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.68" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この町では、みんな手首に、命の時計をつけている。", "c": [0.15, 0.15, 0.33, 0.53, 0.53, 0.53, 0.79, 0.79, 0.79, 1.35, 1.35, 1.65, 1.65, 1.89, 2.21, 2.49, 2.49, 2.85, 2.85, 2.85, 2.85, 2.85, 2.85, 2.85], "s": 0.15, "e": 3.47}, {"k": "r1", "t": "いいことをすると一年ふえる。いじわるをすると一年へる。", "c": [3.47, 3.47, 3.47, 3.47, 3.47, 3.47, 3.47, 3.47, 4.723, 4.723, 5.265, 5.265, 5.265, 5.265, 6.09, 6.09, 6.09, 6.09, 6.09, 6.09, 6.09, 6.09, 6.943, 6.943, 7.465, 7.465, 7.465], "s": 3.47, "e": 8.15}, {"k": "ex1", "t": "席をゆずるおばあちゃんは、百二十歳でも元気。", "c": [8.15, 8.39, 8.39, 8.39, 8.39, 8.39, 8.39, 8.39, 8.39, 8.39, 8.39, 8.39, 8.39, 9.615, 10.29, 10.29, 10.29, 10.59, 10.59, 10.897, 10.897, 10.897], "s": 8.15, "e": 11.41}, {"k": "ex2", "t": "弟のプリンを食べたお兄ちゃんは、今日も一年へった。", "c": [11.41, 11.69, 11.97, 11.97, 11.97, 12.31, 12.41, 12.41, 12.41, 12.73, 12.93, 12.93, 12.93, 12.93, 13.17, 13.17, 13.87, 13.87, 14.03, 14.183, 14.183, 14.715, 14.715, 14.715, 14.715], "s": 11.41, "e": 15.43}, {"k": "me", "t": "メイの時計は、九十九年。", "c": [15.43, 15.43, 15.83, 15.97, 15.97, 16.27, 16.27, 16.51, 16.51, 16.51, 17.23, 17.23], "s": 15.43, "e": 18.29}, {"k": "baker", "t": "でも、町いちばんの意地悪、パン屋のゴウダさんは、三百年。", "c": [18.29, 18.29, 18.29, 19.13, 20.03, 20.03, 20.03, 20.03, 20.03, 20.59, 20.59, 20.59, 20.59, 21.09, 21.09, 21.71, 21.81, 21.95, 21.95, 21.95, 22.21, 22.21, 22.21, 22.21, 22.583, 22.583, 23.45, 23.45], "s": 18.29, "e": 24.07}, {"k": "mean", "t": "子どもをどなっても、ねこを追いはらっても、へらない。", "c": [24.07, 24.07, 24.07, 24.65, 24.65, 24.65, 24.65, 24.65, 24.65, 24.65, 25.67, 25.67, 25.67, 26.16, 26.16, 26.37, 26.37, 26.37, 26.37, 26.37, 26.37, 26.96, 26.96, 26.96, 26.96, 26.96], "s": 24.07, "e": 27.45}, {"k": "watch", "t": "メイは、パン屋を見張った。", "c": [27.45, 27.45, 27.83, 27.83, 28.01, 28.01, 28.79, 28.89, 28.985, 28.985, 28.985, 29.36, 29.36], "s": 27.45, "e": 29.45}, {"k": "change", "t": "おつりを渡すとき、ゴウダさんの指が、客の時計にそっとふれる。", "c": [29.45, 29.45, 29.45, 29.45, 30.53, 30.53, 30.85, 30.85, 30.85, 30.99, 30.99, 30.99, 31.93, 31.93, 31.93, 32.25, 32.37, 32.37, 32.65, 33.27, 33.51, 33.51, 33.85, 33.85, 33.85, 33.85, 33.85, 33.85, 33.85, 33.85], "s": 29.45, "e": 34.77}, {"k": "steal", "t": "そのたびに、客の一年が、ゴウダさんの時計に移った。", "c": [34.77, 34.77, 34.77, 34.77, 34.77, 34.77, 35.89, 36.49, 36.623, 36.623, 37.05, 37.05, 37.29, 37.29, 37.29, 37.75, 37.75, 37.75, 38.15, 38.15, 38.41, 38.49, 38.49, 38.88, 38.88], "s": 34.77, "e": 39.95}, {"k": "plan", "t": "次の日、メイは町じゅうに手袋を配った。", "c": [39.95, 39.95, 40.45, 40.45, 40.65, 40.65, 41.45, 41.61, 41.815, 41.815, 41.815, 41.815, 42.25, 42.25, 42.65, 42.737, 42.737, 43.08, 43.08], "s": 39.95, "e": 43.67}, {"k": "glove", "t": "手袋ごしでは、時間は盗めない。", "c": [43.67, 43.67, 44.09, 44.09, 44.09, 44.09, 44.09, 44.51, 44.51, 45.03, 45.17, 45.17, 45.65, 45.65, 45.65], "s": 43.67, "e": 45.85}, {"k": "drop", "t": "ゴウダさんの時計が、ものすごい速さでへりはじめた。", "c": [45.85, 45.85, 45.85, 46.61, 46.61, 46.61, 46.91, 46.91, 47.21, 47.21, 47.37, 47.37, 47.37, 47.37, 47.37, 48.052, 48.052, 48.51, 48.51, 48.51, 48.51, 48.51, 48.51, 48.51, 48.51], "s": 45.85, "e": 49.333}, {"k": "num", "t": "三百年。百年。十年。", "c": [49.333, 49.333, 50.15, 50.15, 50.51, 50.51, 50.51, 51.51, 51.51, 51.51], "s": 49.333, "e": 52.39}, {"k": "seat", "t": "ゴウダさんはあわてて、おばあちゃんに席をゆずった。", "c": [52.39, 52.39, 52.39, 53.23, 53.23, 53.23, 53.23, 53.23, 53.23, 53.23, 53.23, 54.27, 54.27, 54.27, 54.27, 54.27, 54.27, 54.27, 55.35, 55.53, 55.53, 55.53, 55.53, 55.53, 55.53], "s": 52.39, "e": 56.31}, {"k": "end", "t": "時計は、一年だけふえた。", "c": [56.31, 56.31, 57.07, 57.07, 57.37, 57.37, 58.15, 58.15, 58.15, 58.15, 58.15, 58.15], "s": 56.31, "e": 58.75}], DUR: 59.68 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

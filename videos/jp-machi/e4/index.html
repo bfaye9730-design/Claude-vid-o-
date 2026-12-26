@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>一回の願い</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.69" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.69" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.69" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.69" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.69" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.69" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この町では、一生に一回だけ、願いがかなう。", "c": [0.15, 0.15, 0.35, 0.59, 0.59, 0.59, 0.83, 0.83, 1.97, 2.17, 2.17, 2.51, 2.51, 2.51, 2.79, 2.79, 3.25, 3.25, 3.25, 3.25, 3.25], "s": 0.15, "e": 4.33}, {"k": "r1", "t": "願いは、胸の星。使うと、消える。", "c": [4.33, 4.33, 4.73, 4.73, 5.15, 5.99, 6.17, 6.17, 6.643, 6.643, 7.55, 7.55, 7.79, 7.79, 8.25, 8.25], "s": 4.33, "e": 8.47}, {"k": "ex1", "t": "ケンタは五歳のとき、「アイスを百個ください」と願った。", "c": [8.47, 8.47, 8.47, 9.11, 9.245, 9.245, 9.65, 9.65, 9.65, 9.65, 9.65, 9.99, 9.99, 9.99, 10.57, 10.655, 10.91, 11.03, 11.03, 11.03, 11.03, 11.03, 11.41, 11.57, 11.57, 12.17, 12.17], "s": 8.47, "e": 12.43}, {"k": "ex2", "t": "いま四十歳。後悔している。", "c": [12.43, 12.43, 12.923, 12.923, 12.923, 12.923, 14.204, 14.204, 14.79, 14.79, 14.79, 14.79, 14.79], "s": 12.43, "e": 15.79}, {"k": "me", "t": "ユイは八歳。星は、まだ光っている。", "c": [15.79, 15.79, 16.13, 16.258, 16.258, 16.258, 16.77, 17.55, 17.55, 17.87, 17.87, 18.73, 18.73, 19.12, 19.12, 19.12, 19.12], "s": 15.79, "e": 19.43}, {"k": "man", "t": "ある日、町に、黒いぼうしの男が来た。", "c": [19.43, 19.43, 20.83, 20.83, 21.05, 22.01, 22.01, 22.27, 22.27, 23.25, 23.25, 23.25, 23.25, 23.73, 23.87, 24.06, 24.06, 24.06], "s": 19.43, "e": 24.97}, {"k": "candy", "t": "「星ひとつと、あめひとつ、取りかえよう」", "c": [24.97, 24.97, 25.257, 25.257, 25.257, 25.257, 25.257, 25.95, 25.95, 25.95, 25.95, 25.95, 25.95, 27.24, 27.24, 27.63, 27.63, 27.63, 27.63, 27.63], "s": 24.97, "e": 28.07}, {"k": "kids", "t": "おなかをすかせた子どもたちは、星を売った。", "c": [28.07, 28.07, 28.07, 28.07, 28.07, 28.07, 28.07, 28.07, 29.61, 29.61, 29.61, 29.89, 29.89, 29.89, 29.89, 30.27, 31.15, 31.34, 31.34, 31.65, 31.65], "s": 28.07, "e": 31.77}, {"k": "full", "t": "男の胸は、星でいっぱい。", "c": [31.77, 32.13, 32.37, 32.55, 32.55, 32.79, 33.59, 33.59, 33.59, 33.59, 33.59, 33.59], "s": 31.77, "e": 34.43}, {"k": "king", "t": "男は願った。「この町の王様になりたい」", "c": [34.43, 35.13, 35.25, 35.25, 35.76, 35.76, 35.76, 35.97, 35.97, 36.73, 37.01, 37.17, 37.17, 37.57, 37.57, 37.57, 37.57, 37.57, 37.57], "s": 34.43, "e": 38.11}, {"k": "order", "t": "王様は言った。「残りの星も、ぜんぶよこせ」", "c": [38.11, 38.11, 39.67, 39.85, 39.85, 39.85, 39.85, 39.85, 40.523, 40.523, 41.31, 41.43, 41.67, 41.67, 41.89, 41.89, 41.89, 41.89, 41.89, 41.89, 41.89], "s": 38.11, "e": 43.063}, {"k": "yui", "t": "残ったのは、ユイの星だけ。", "c": [43.063, 43.063, 43.88, 43.88, 43.88, 43.88, 44.23, 44.23, 45.19, 45.33, 45.57, 45.57, 45.57], "s": 43.063, "e": 45.87}, {"k": "wish", "t": "ユイは目をとじて、願った。", "c": [45.87, 45.87, 46.81, 46.95, 47.11, 47.11, 47.11, 47.11, 47.11, 47.59, 47.59, 48.2, 48.2], "s": 45.87, "e": 48.43}, {"k": "say", "t": "「すべての願いが、持ち主に帰りますように」", "c": [48.43, 48.43, 48.43, 48.43, 48.43, 49.49, 49.49, 49.71, 49.71, 50.27, 50.27, 50.27, 51.09, 51.237, 51.237, 51.643, 51.643, 51.643, 51.643, 51.643, 51.643], "s": 48.43, "e": 52.21}, {"k": "fly", "t": "星が、空いっぱいに飛んだ。", "c": [52.21, 53.01, 53.01, 53.36, 53.36, 53.93, 53.93, 53.93, 53.93, 54.38, 54.38, 54.63, 54.63], "s": 52.21, "e": 54.75}, {"k": "end", "t": "男のポケットに残ったのは、あめ一つだけだった。", "c": [54.75, 55.57, 55.83, 55.83, 55.83, 55.83, 56.23, 56.323, 56.323, 56.61, 56.61, 56.61, 56.61, 56.93, 56.93, 57.617, 57.617, 58.27, 58.27, 58.27, 58.27, 58.27, 58.27], "s": 54.75, "e": 58.87}], DUR: 59.69 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

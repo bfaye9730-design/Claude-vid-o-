@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>影の声</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <link rel="stylesheet" href="assets/fonts/mr.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "MR", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* caption: short phrase, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 50px; width: 980px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; line-height: 1.2; color: #fff;
+         -webkit-text-stroke: 7px rgba(20,20,30,0.85); paint-order: stroke fill; text-shadow: 0 0 4px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.55), 0 0 22px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+         box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+         border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.69" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="59.69" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="59.69" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="59.69" data-track-index="2"><div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="59.69" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="59.69" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = { LINES: [{"k": "hook", "t": "この町では、影が、本当の気持ちをしゃべる。", "c": [0.15, 0.15, 0.35, 0.57, 0.57, 0.57, 0.81, 1.21, 1.21, 1.47, 1.47, 2.41, 2.71, 2.71, 2.71, 2.99, 2.99, 2.99, 2.99, 2.99, 2.99], "s": 0.15, "e": 3.98}, {"k": "ex1", "t": "「すてきな服ね」と言う人の影は、「ダサッ」と言う。", "c": [3.98, 3.98, 3.98, 3.98, 3.98, 4.83, 4.97, 4.97, 5.257, 5.543, 5.543, 6.15, 6.33, 6.49, 6.67, 6.67, 6.67, 7.01, 7.01, 7.01, 7.01, 8.255, 8.48, 8.48, 8.48], "s": 3.98, "e": 9.47}, {"k": "ex2", "t": "「テスト、楽しみですね」と言う先生の影は、「早く帰りたい」。", "c": [9.47, 9.47, 9.47, 9.47, 9.47, 10.337, 10.337, 10.337, 11.39, 11.39, 11.39, 11.39, 11.888, 12.146, 12.146, 12.73, 12.73, 12.95, 13.27, 13.47, 13.47, 13.47, 13.843, 13.843, 14.723, 14.723, 15.13, 15.13, 15.13, 15.13], "s": 9.47, "e": 15.83}, {"k": "me", "t": "ソラの影は、いつも「みんな大好き」と言っている。", "c": [15.83, 15.83, 16.23, 16.43, 16.63, 16.63, 16.92, 16.92, 16.92, 16.92, 17.99, 17.99, 17.99, 18.43, 18.43, 18.43, 18.43, 18.93, 19.04, 19.04, 19.04, 19.39, 19.39, 19.39], "s": 15.83, "e": 21.21}, {"k": "mayor", "t": "でも、町長には、影がなかった。", "c": [21.21, 21.21, 21.21, 21.519, 21.519, 22.17, 22.17, 22.17, 22.45, 22.85, 22.85, 22.85, 22.85, 22.85, 22.85], "s": 21.21, "e": 23.527}, {"k": "cloud", "t": "町長が外に出るときは、いつも空がくもる。", "c": [23.527, 23.527, 24.59, 24.75, 24.93, 25.07, 25.07, 25.33, 25.33, 25.33, 25.33, 25.75, 25.75, 25.75, 26.85, 27.11, 27.11, 27.11, 27.11, 27.11], "s": 23.527, "e": 28.15}, {"k": "sun", "t": "この町では、もう三年も、太陽が出ていない。", "c": [28.15, 28.15, 28.55, 28.79, 28.79, 28.79, 29.05, 29.05, 29.837, 29.837, 30.55, 30.55, 30.79, 30.79, 31.27, 31.42, 31.42, 31.71, 31.71, 31.71, 31.71], "s": 28.15, "e": 31.97}, {"k": "see", "t": "ある日ソラは見た。町長が、びんから黒い雲を出すのを。", "c": [31.97, 31.97, 32.89, 32.89, 33.18, 33.27, 33.44, 33.44, 33.44, 33.787, 33.787, 34.85, 34.85, 35.237, 35.237, 35.237, 35.237, 36.33, 36.33, 36.77, 36.97, 37.11, 37.11, 37.43, 37.43, 37.43], "s": 31.97, "e": 37.55}, {"k": "grab", "t": "ソラはびんをうばって、ふたをしめた。", "c": [37.55, 37.55, 38.99, 38.99, 38.99, 38.99, 38.99, 38.99, 38.99, 38.99, 38.99, 40.19, 40.19, 40.19, 40.19, 40.19, 40.19, 40.19], "s": 37.55, "e": 41.937}, {"k": "sunout", "t": "三年ぶりの太陽。", "c": [41.937, 41.937, 42.85, 42.85, 42.85, 43.21, 43.21, 43.21], "s": 41.937, "e": 43.719}, {"k": "shadow", "t": "町長の足もとに、大きな影があらわれた。", "c": [43.719, 43.719, 44.73, 44.87, 45.05, 45.05, 45.05, 45.05, 45.657, 45.657, 46.61, 46.75, 46.99, 46.99, 46.99, 46.99, 46.99, 46.99, 46.99], "s": 43.719, "e": 47.83}, {"k": "shout", "t": "影はさけんだ。「町のお金は、ぜんぶわしの金庫だ！」", "c": [47.83, 48.09, 48.09, 48.09, 48.09, 48.09, 48.09, 48.09, 49.45, 49.85, 49.85, 50.17, 50.33, 50.33, 50.71, 50.71, 50.71, 50.71, 50.71, 50.71, 52.29, 52.29, 52.65, 52.65, 52.65], "s": 47.83, "e": 53.53}, {"k": "all", "t": "町じゅうが、町長を見た。", "c": [53.53, 53.797, 53.797, 53.797, 53.797, 53.797, 54.201, 54.201, 54.87, 55.0, 55.0, 55.0], "s": 53.53, "e": 55.31}, {"k": "end", "t": "町長は今、夜にしか外に出ない。", "c": [55.31, 55.31, 56.39, 56.59, 56.59, 57.35, 57.75, 57.75, 57.75, 58.13, 58.39, 58.55, 58.55, 58.78, 58.78], "s": 55.31, "e": 59.38}], DUR: 59.69 };
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>
