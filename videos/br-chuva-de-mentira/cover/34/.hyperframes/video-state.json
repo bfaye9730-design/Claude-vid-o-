@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "historyId": "30390fa9-9d07-4c96-89e9-bcaa5c7855be",
+  "currentRevision": "dae621b0-7ce3-4298-999c-2b19d6944414",
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "cc0155d3f8f209304151213f4eb2315d92f66ce347d4dcb18d480899df1c96e4",
+      "content": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/cc/cc0155d3f8f209304151213f4eb2315d92f66ce347d4dcb18d480899df1c96e4"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "8d4f65ecb8bc5fdb4604e75f5a232b89e99da9c70941fcfc947c487ad57565f6",
+      "content": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/8d/8d4f65ecb8bc5fdb4604e75f5a232b89e99da9c70941fcfc947c487ad57565f6"
+    }
+  },
+  "revisions": {
+    "dae621b0-7ce3-4298-999c-2b19d6944414": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798253026503,
+      "endedAt": 1798253026512,
+      "files": {
+        "assets/bg.png": {
+          "before": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/4e/4eaf3fccd319c5a792273c5693d8e337187f633f4fd24b3cecd2bb7a95faff6a",
+          "after": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/cc/cc0155d3f8f209304151213f4eb2315d92f66ce347d4dcb18d480899df1c96e4"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/84/84084f974289ae0d99eba22d738b2a03ab7a0b99b70994f9fc4475df780661e0",
+          "after": "/root/.cache/hyperframes/history/30390fa9-9d07-4c96-89e9-bcaa5c7855be/blobs/8d/8d4f65ecb8bc5fdb4604e75f5a232b89e99da9c70941fcfc947c487ad57565f6"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "85f2290c-8a5e-4f63-80b4-c62f489dff74-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "85f2290c-8a5e-4f63-80b4-c62f489dff74-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-chuva-de-mentira/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798253027651,
+        "contentHash": "61319099df98a9154e1e6678d312c5e6b2c1c4610f9d51cf509ad97e5d492025",
+        "revision": null,
+        "inputFingerprint": "a3a91ac75cf262f37137bcc4815475d33d2da0a4525c983d8507448957998480",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
