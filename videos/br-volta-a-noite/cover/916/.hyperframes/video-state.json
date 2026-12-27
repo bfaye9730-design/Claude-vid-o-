@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "6930bfb6-c5f6-4eed-8d61-70b31e035455",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/6930bfb6-c5f6-4eed-8d61-70b31e035455/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "f664ce08f104eb90a5f2e63e2d51a1b335e8387476e2bdc1a1930cfa96d4af74",
+      "content": "/root/.cache/hyperframes/history/6930bfb6-c5f6-4eed-8d61-70b31e035455/blobs/f6/f664ce08f104eb90a5f2e63e2d51a1b335e8387476e2bdc1a1930cfa96d4af74"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/6930bfb6-c5f6-4eed-8d61-70b31e035455/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "e8de499b7b5c75038fd0b36a783c9d7a45b08c40b3d470c34116e16a410112e8",
+      "content": "/root/.cache/hyperframes/history/6930bfb6-c5f6-4eed-8d61-70b31e035455/blobs/e8/e8de499b7b5c75038fd0b36a783c9d7a45b08c40b3d470c34116e16a410112e8"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "9e03b871-1a54-442e-80ef-badc07249c1e-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "9e03b871-1a54-442e-80ef-badc07249c1e-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-volta-a-noite/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798403020034,
+        "contentHash": "266099a9f4cbea70d301b2682d40c8b2992d5ab2f824ed20836535c47050d3dd",
+        "revision": null,
+        "inputFingerprint": "389785181d5d80951fe066fd07c7b063e38528e5b2f37399daaf94dfdff1fa7a",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
