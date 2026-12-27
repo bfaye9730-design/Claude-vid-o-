@@ -453,6 +453,6 @@ export async function start(chars, opt, hooks = {}) {
   ready = true;
   window.addEventListener("hf-seek", (e) => renderAt(e.detail.time + (window.EP.OFF || 0)));
   window.__renderAt = renderAt;
-  renderAt(window.__hfThreeTime || 0);
+  renderAt((window.__hfThreeTime || 0) + (window.EP.OFF || 0));
   window.__sceneReady && window.__sceneReady();
 }
