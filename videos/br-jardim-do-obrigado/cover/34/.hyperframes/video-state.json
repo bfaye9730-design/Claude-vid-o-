@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "historyId": "570409bc-fa68-4cf2-9739-8dbe88347e47",
+  "currentRevision": "06f0bd23-aa17-43e2-bd77-d215e87a6bb0",
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/570409bc-fa68-4cf2-9739-8dbe88347e47/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/570409bc-fa68-4cf2-9739-8dbe88347e47/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "73795bc8a42efd253db6b627d6a625e3a4a982e1298882507257cce382a4097f",
+      "content": "/root/.cache/hyperframes/history/570409bc-fa68-4cf2-9739-8dbe88347e47/blobs/73/73795bc8a42efd253db6b627d6a625e3a4a982e1298882507257cce382a4097f"
+    },
+    "assets/bg.png": {
+      "hash": "e7b75f0926c06e666d8de0049276520e7f2d422828678aff284bd2a1ccdabbf9",
+      "content": "/root/.cache/hyperframes/history/570409bc-fa68-4cf2-9739-8dbe88347e47/blobs/e7/e7b75f0926c06e666d8de0049276520e7f2d422828678aff284bd2a1ccdabbf9"
+    }
+  },
+  "revisions": {
+    "06f0bd23-aa17-43e2-bd77-d215e87a6bb0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798410817821,
+      "endedAt": 1798410817823,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/570409bc-fa68-4cf2-9739-8dbe88347e47/blobs/c9/c92ddbb83bb74014727c8092c4d114a5816e7af145f7495913ffc94e4cc8fccf",
+          "after": "/root/.cache/hyperframes/history/570409bc-fa68-4cf2-9739-8dbe88347e47/blobs/73/73795bc8a42efd253db6b627d6a625e3a4a982e1298882507257cce382a4097f"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "7cd69e55-8642-4538-9219-a69f16b267da-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "7cd69e55-8642-4538-9219-a69f16b267da-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-jardim-do-obrigado/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798410819468,
+        "contentHash": "426db0a9533802dd4ead5946b2d47097256a7a4b097664aee364f87527dfed65",
+        "revision": null,
+        "inputFingerprint": "6ea1e270e15b0eb8987f03244b93ba782d6d6e85b886942e965297bd0d979f5f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
