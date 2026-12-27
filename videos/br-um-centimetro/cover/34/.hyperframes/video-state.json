@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "historyId": "00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5",
+  "currentRevision": "4d4344ed-31c1-4a81-815f-2b78bd23f815",
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "e4a7608680b3c42ddbd3d36584ab72886c00394e5d0998d9b4565ff4ae0eb266",
+      "content": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/e4/e4a7608680b3c42ddbd3d36584ab72886c00394e5d0998d9b4565ff4ae0eb266"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "8a880189d4b31ca6f4808de37b28da1291c2600d9ca366cc0f68752c31a8b43d",
+      "content": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/8a/8a880189d4b31ca6f4808de37b28da1291c2600d9ca366cc0f68752c31a8b43d"
+    }
+  },
+  "revisions": {
+    "a1f887db-a647-4e40-bcaf-f2dbd56d6e09": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798396911007,
+      "endedAt": 1798396911014,
+      "files": {
+        "assets/bg.png": {
+          "before": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/13/13a9967b050d2b0c54ef5f48b16d668fdc34b8d381ca0bc3036f8b50e7a1d186",
+          "after": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/e4/e4a7608680b3c42ddbd3d36584ab72886c00394e5d0998d9b4565ff4ae0eb266"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/0b/0b2c100b4e959131d97ca025ddbe9282f941a3af373c8e6c80dbb5182e6b6442",
+          "after": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/ba/ba29e99079ea51498dfeb95397e7f8ba9797bfa96e1196ec7d543eb6450ce6e5"
+        }
+      }
+    },
+    "4d4344ed-31c1-4a81-815f-2b78bd23f815": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798396917950,
+      "endedAt": 1798396917951,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/ba/ba29e99079ea51498dfeb95397e7f8ba9797bfa96e1196ec7d543eb6450ce6e5",
+          "after": "/root/.cache/hyperframes/history/00ea49f0-b76f-4ae3-bc5a-2f82f7a93fa5/blobs/8a/8a880189d4b31ca6f4808de37b28da1291c2600d9ca366cc0f68752c31a8b43d"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "a4d2c54b-21dc-4582-8523-874b1782dc31-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "a4d2c54b-21dc-4582-8523-874b1782dc31-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-um-centimetro/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798396919017,
+        "contentHash": "51cbf4d2ea9ca51a4aae677e494a45b170f69801f34772fb68b276efed38ed7f",
+        "revision": null,
+        "inputFingerprint": "1389c2172a216d58a79f4ce7e9b8292733f9f7c5aa7dc5a221ad5d20cde64845",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
