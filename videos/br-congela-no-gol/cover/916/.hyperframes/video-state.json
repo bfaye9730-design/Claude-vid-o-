@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "historyId": "a1a42a04-b053-4fe1-83d5-c08069b0dc75",
+  "currentRevision": "913125a9-04ab-4dcb-933f-587286b31c44",
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/a1a42a04-b053-4fe1-83d5-c08069b0dc75/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "70a9aef66407fc5d00efcc300112b3f33b7df357f491502718be244585d3c266",
+      "content": "/root/.cache/hyperframes/history/a1a42a04-b053-4fe1-83d5-c08069b0dc75/blobs/70/70a9aef66407fc5d00efcc300112b3f33b7df357f491502718be244585d3c266"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/a1a42a04-b053-4fe1-83d5-c08069b0dc75/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "a382f254ee20292e02413c20a43c69dc9105a521790a44e02275f65c7f6353da",
+      "content": "/root/.cache/hyperframes/history/a1a42a04-b053-4fe1-83d5-c08069b0dc75/blobs/a3/a382f254ee20292e02413c20a43c69dc9105a521790a44e02275f65c7f6353da"
+    }
+  },
+  "revisions": {
+    "913125a9-04ab-4dcb-933f-587286b31c44": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798416452470,
+      "endedAt": 1798416452470,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/a1a42a04-b053-4fe1-83d5-c08069b0dc75/blobs/d9/d9ab9e439bf878cc0e77a8a2e91fe45affd371478b86bd85c31b8e610a6a2646",
+          "after": "/root/.cache/hyperframes/history/a1a42a04-b053-4fe1-83d5-c08069b0dc75/blobs/a3/a382f254ee20292e02413c20a43c69dc9105a521790a44e02275f65c7f6353da"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "bbd59164-c8f2-4cec-95ce-e4895b2acceb-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "bbd59164-c8f2-4cec-95ce-e4895b2acceb-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-congela-no-gol/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798416453555,
+        "contentHash": "c689db400baddc2459ea38bf43edddec5cc42e5aee632b1bf67f4ec8caa290d4",
+        "revision": null,
+        "inputFingerprint": "1b9d954b8e380aeddb1a1c92f59776a893ddd5235e457064815baf863ed313eb",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
