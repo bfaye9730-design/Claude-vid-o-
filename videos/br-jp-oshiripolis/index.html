@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>OSHIRIPOLIS</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "NotoJP"; src: url("assets/fonts/NotoSansJP.ttf"); font-weight: 100 900; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", "NotoJP", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 500px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .bub.red .b { background: #e8231f; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.green .b { background: #16a34a; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.gold .b { background: linear-gradient(#ffe066,#f5b81c); color: #5a3a00; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.red .tail, .bub.green .tail, .bub.gold .tail { display: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="82.17" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="82.17" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="82.17" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="82.17" data-track-index="2"><div style="position:absolute;opacity:0.01;font-family:NotoJP;font-weight:900;left:0;top:0">四千万人サクラお尻街名前オシリポリス凧</div>
+<div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="82.17" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="82.17" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+        const W = [{"w": "四千万人が,", "s": 0.31, "e": 1.33}, {"w": "サクラのお尻の中に,", "s": 1.35, "e": 2.53}, {"w": "住んでいる。,", "s": 2.55, "e": 3.17}, {"w": "街の名前は,", "s": 3.19, "e": 4.21}, {"w": "オシリポリス！,", "s": 4.23, "e": 5.01}, {"w": "ビルが二千本,", "s": 5.03, "e": 6.13}, {"w": "デパートが三つ,", "s": 6.15, "e": 7.17}, {"w": "そして出口が,", "s": 7.19, "e": 8.05}, {"w": "見つからない地下鉄,", "s": 8.07, "e": 9.49}, {"w": "サクラが,", "s": 9.51, "e": 9.97}, {"w": "ソファに座ると,", "s": 9.99, "e": 10.93}, {"w": "街は真っ暗な,", "s": 10.95, "e": 11.97}, {"w": "夜になる,", "s": 11.99, "e": 13.015}, {"w": "縄跳びをすると,", "s": 13.035, "e": 13.975}, {"w": "ビルがプリンみたいに,", "s": 13.995, "e": 15.175}, {"w": "ぷるぷる揺れる,", "s": 15.195, "e": 16.055}, {"w": "でも一番やばいのは,", "s": 16.075, "e": 17.415}, {"w": "土曜日,", "s": 17.435, "e": 18.055}, {"w": "土曜日、サクラは,", "s": 18.075, "e": 19.175}, {"w": "焼き芋を食べる,", "s": 19.195, "e": 20.135}, {"w": "そして日曜日の朝…,", "s": 20.155, "e": 21.655}, {"w": "風が来る,", "s": 21.675, "e": 22.455}, {"w": "私はハナ,", "s": 22.475, "e": 23.255}, {"w": "おばあちゃんは,", "s": 23.275, "e": 23.975}, {"w": "凧職人,", "s": 23.995, "e": 25.023}, {"w": "風なんて,", "s": 25.043, "e": 25.663}, {"w": "誰も好きじゃない,", "s": 25.683, "e": 26.703}, {"w": "この街で,", "s": 26.723, "e": 27.423}, {"w": "みんな笑う,", "s": 27.443, "e": 28.383}, {"w": "「チヨさん,", "s": 28.403, "e": 28.943}, {"w": "この街じゃ凧は,", "s": 28.963, "e": 29.903}, {"w": "くさい風でしか,", "s": 29.923, "e": 30.703}, {"w": "飛ばないよ！」,", "s": 30.723, "e": 31.503}, {"w": "おばあちゃんの,", "s": 31.523, "e": 32.143}, {"w": "一番大きな凧は,", "s": 32.163, "e": 33.503}, {"w": "サッカー場くらいの,", "s": 33.523, "e": 34.543}, {"w": "大きさ,", "s": 34.563, "e": 35.023}, {"w": "一度も,", "s": 35.043, "e": 35.503}, {"w": "飛んだことがない,", "s": 35.523, "e": 36.693}, {"w": "そして,", "s": 36.713, "e": 37.253}, {"w": "サクラの誕生日,", "s": 37.273, "e": 38.453}, {"w": "焼き芋,", "s": 38.473, "e": 39.173}, {"w": "ゆで卵,", "s": 39.193, "e": 39.893}, {"w": "それに納豆,", "s": 39.913, "e": 40.933}, {"w": "サクラは全部,", "s": 40.953, "e": 41.813}, {"w": "ひとりで食べた,", "s": 41.833, "e": 42.693}, {"w": "日曜日、朝六時,", "s": 42.713, "e": 44.293}, {"w": "地面が揺れた,", "s": 44.313, "e": 45.333}, {"w": "時速三百キロの,", "s": 45.353, "e": 46.453}, {"w": "台風,", "s": 46.473, "e": 47.013}, {"w": "地下鉄が飛んだ,", "s": 47.033, "e": 48.133}, {"w": "市長は,", "s": 48.153, "e": 48.693}, {"w": "パンツ一枚で,", "s": 48.713, "e": 49.493}, {"w": "転がっていった,", "s": 49.513, "e": 50.533}, {"w": "その時,", "s": 50.553, "e": 51.013}, {"w": "わかった,", "s": 51.033, "e": 51.741}, {"w": "この風は,", "s": 51.761, "e": 52.381}, {"w": "誰にも止められない,", "s": 52.401, "e": 53.581}, {"w": "でも,", "s": 53.601, "e": 54.141}, {"w": "一緒に飛ぶことはできる,", "s": 54.161, "e": 55.581}, {"w": "私は大きな凧を,", "s": 55.601, "e": 56.941}, {"w": "街の塔に結んだ,", "s": 56.961, "e": 58.301}, {"w": "でも,", "s": 58.321, "e": 58.701}, {"w": "上がらなかった,", "s": 58.721, "e": 59.581}, {"w": "おばあちゃんが,", "s": 59.601, "e": 60.141}, {"w": "一緒に走ってくれた,", "s": 60.161, "e": 61.341}, {"w": "二人で引っ張った,", "s": 61.361, "e": 62.461}, {"w": "凧は上がって…,", "s": 62.481, "e": 63.661}, {"w": "上がって…,", "s": 63.681, "e": 64.593}, {"w": "街ごと,", "s": 64.613, "e": 65.233}, {"w": "しっかりつなぎとめた,", "s": 65.253, "e": 66.353}, {"w": "糸にぶら下がった市長が,", "s": 66.373, "e": 67.793}, {"w": "おばあちゃんを見て,", "s": 67.813, "e": 68.753}, {"w": "ひとことだけ言った,", "s": 68.773, "e": 69.873}, {"w": "「ごめんなさい」,", "s": 69.893, "e": 70.673}, {"w": "今、オシリポリスには,", "s": 70.693, "e": 72.033}, {"w": "世界一の凧祭りがある,", "s": 72.053, "e": 73.713}, {"w": "毎週日曜日,", "s": 73.733, "e": 74.833}, {"w": "そしてサクラは言う,", "s": 74.853, "e": 76.714}, {"w": "「ゆで卵のせいだよ」,", "s": 76.734, "e": 77.754}, {"w": "笑ったら,", "s": 77.774, "e": 78.394}, {"w": "チャンネル登録してね！,", "s": 78.414, "e": 79.514}, {"w": "明日は別の街の話,", "s": 79.534, "e": 81.29}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 82.17 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>
