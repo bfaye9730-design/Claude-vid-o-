@@ -27,6 +27,12 @@ else:
         for i in range(8): ding(T["ex1"]["s"] + .15 + i * .27, .045, 2350 + (i % 3) * 210)
         e = T["end"]["c"][T["end"]["t"].index("鳴")]
         for d, g in [(0.05, .17), (.75, .12), (1.35, .14), (2.2, .10), (3.0, .12)]: ding(e + d, g, 2350 + int(d * 10) % 3 * 90)
+    if n == 5:  # iron shoes: dull metal clang (low inharmonic partials + a noise click)
+        rng = np.random.default_rng(5); x = np.arange(int(.7 * SR)) / SR
+        cl = sum(a * np.sin(2 * np.pi * f * x) * np.exp(-x * d) for f, a, d in [(196, 1, 11), (437, .7, 9), (713, .5, 12), (1187, .35, 16), (1930, .22, 22), (2870, .12, 30)]) + rng.normal(0, .8, len(x)) * np.exp(-x * 90)
+        def clang(t, g): k = int(t * SR); e = min(len(fx), k + len(cl)); fx[k:e] += (cl[:e - k] * g).astype("float32")
+        a = T["intro"]["c"][T["intro"]["t"].index("鉄")]
+        for t, g in [(a + .28, .11), (a + .87, .09), (T["t1"]["s"] + .2, .07), (T["t1"]["c"][T["t1"]["t"].index("ガ")], .10), (T["t2"]["s"] + .2, .07), (T["t2"]["c"][T["t2"]["t"].index("ガ")], .10), (T["t3"]["s"] + .2, .08), (T["t3"]["s"] + .56, .08), (T["t3"]["s"] + .92, .08), (T["but"]["s"] + .9, .12)]: clang(t, g)
     fp = f"{R}/vo/fx{n}.wav"
     with wave.open(fp, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(fx, -1, 1) * 32767).astype("<i2").tobytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{R}/vo/p{n}.wav", "-i", pf, "-i", fp, "-filter_complex",

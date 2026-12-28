@@ -71,7 +71,7 @@ export function glowSprite(color, size) { const s = new THREE.Sprite(new THREE.S
 
 // ---------------- sets ----------------
 export const SETS = {}, REF = {};
-export const X = { street: 0, class: 100, house: 300, bed: 500, hosp: 650, shop: 800, plaza: 1000, yard: 1200, heaven: 1400 };
+export const X = { street: 0, class: 100, house: 300, bed: 500, hosp: 650, shop: 800, plaza: 1000, yard: 1200, heaven: 1400, lib: 1600, field: 1800 };
 export function addSet(name, x) { const g = new THREE.Group(); g.position.x = x; scene.add(g); g.updateMatrixWorld(true); g.userData.x = x; g.userData.solids = []; g.userData.lamps = []; SETS[name] = g; X[name] = x; return g; }
 export function lamp(set, x, y, z, color, power, dist = 34, modes = ["night"]) { const l = new THREE.PointLight(color, 0, dist, 1.4); l.position.set(x, y, z); set.add(l); set.userData.lamps.push({ l, power, modes }); return l; }
 function pendant(set, x, z, h, shadeColor = "#fff2cc") {
@@ -348,7 +348,7 @@ export function lightPreset(setName, mode) {
   setMode(mode);
   for (const k in SETS) for (const L of SETS[k].userData.lamps) L.l.intensity = k === setName && L.modes.includes(mode) ? L.power * (mode === "night" ? 0.3 : 1) : 0;
   if (REF.clock) REF.clock.material.map = mode === "night" ? CLOCK.night : CLOCK.day;
-  if (["street", "plaza", "yard", "heaven"].includes(setName)) {
+  if (["street", "plaza", "yard", "heaven", "field"].includes(setName)) {
     const SK = SETS[setName].userData.sky; if (SK) SK.material.color.set(mode === "night" ? "#2a3466" : mode === "morning" ? "#ffd9b8" : "#ffffff");
     if (setName === "street") REF.sky.material.color.set(mode === "night" ? "#2a3466" : mode === "morning" ? "#ffd9b8" : "#ffffff");
     hemi.color.set(mode === "night" ? "#7f8fc8" : "#dff1ff"); hemi.groundColor.set("#7aa860"); hemi.intensity = mode === "night" ? 0.6 : 1.3;
