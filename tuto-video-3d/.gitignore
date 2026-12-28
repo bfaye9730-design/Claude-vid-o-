@@ -1,0 +1,5 @@
+rendu/
+test/
+*.blend
+__pycache__/
+sfx.wav

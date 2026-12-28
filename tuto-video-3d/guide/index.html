@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recette vidéo 3D</title>
+<meta name="claude:search" content="Guide en français pour fabriquer une vidéo verticale 3D narrée où un décor se construit problème après problème. Contient une démo de 16 secondes, l'analyse chronologique d'une vidéo modèle, un script à trous à copier, les réglages d'animation et les étapes Blender. Page orange, bleu lac et blanc. Tutoriel, storytelling TikTok, animation Blender.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2229);--ink:light-dark(#10252b,#eef6f6);--lac:light-dark(#0d5c70,#0f4a5a);--or:#e8641b;--doux:light-dark(#ffe9d6,#17363f);--jaune:#ffd12d;--lien:light-dark(#b8450a,#ffa268)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:900;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;font-weight:900;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 4px}p{margin:0 0 14px;max-width:66ch}
+.lac{background:var(--lac);color:#fff}.doux{background:var(--doux)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,5vw,70px);align-items:center}
+video{width:100%;max-width:370px;aspect-ratio:9/16;border-radius:20px;display:block;margin:auto;background:#07303b}
+.hero p{font-size:18px}.gros{font-weight:900;font-size:clamp(22px,2.8vw,30px);line-height:1.25;color:var(--jaune);margin:22px 0}
+ol,ul{margin:0;padding:0;list-style:none}
+.tl{display:grid;gap:8px;margin-top:24px}
+.tl li{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1.1fr);gap:8px;align-items:stretch}
+.tl b{font-variant-numeric:tabular-nums;align-self:center}.tl span{padding:9px 13px;border-radius:10px}
+.pb{background:var(--doux)}.so{background:var(--lac);color:#fff;font-weight:500}
+.et{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px 22px;margin-top:26px}
+.et img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px}
+pre{background:#0b2a33;color:#f1f8f8;padding:18px;border-radius:14px;font:15px/1.6 ui-monospace,Menlo,monospace;margin:0 0 16px;white-space:pre-wrap}
+button{font:700 16px Rubik,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--or);color:#1b0a00;cursor:pointer;margin:0 0 12px}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 34px;margin:24px 0 0}dt{font-weight:700;font-size:18px}dd{margin:2px 0 0}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px 48px}
+small{font-size:14px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:42px minmax(0,1fr)}.tl .so{grid-column:2}.tl li{margin-bottom:8px}}
+</style></head><body>
+<section class="band lac"><div class="in hero"><div>
+<h1>Chaque solution crée le problème suivant</h1>
+<p>C'est tout le secret de la vidéo que tu m'as envoyée. Un bonhomme veut juste garer sa voiture en montagne ; 104 secondes plus tard, il a une villa avec piscine.</p>
+<p class="gros">Problème → objet qui tombe du ciel → nouveau problème</p>
+<p>La démo ci-contre applique la même recette à une autre histoire. Elle est entièrement fabriquée par deux petits scripts : décor, personnage, animation, sous-titres et bruitages. Il n'y a pas encore de voix off.</p>
+</div><video src="demo.mp4" poster="poster.jpg" controls playsinline loop preload="metadata" aria-label="Démo : une tente au bord d'un lac devient une maison"></video></div></section>
+
+<section class="band"><div class="in"><h2>14 problèmes en 104 secondes</h2>
+<p>Soit un rebondissement toutes les 7 secondes environ. Le spectateur n'a jamais le temps de décrocher : il attend toujours la prochaine réparation.</p>
+<ol class="tl" id="tl"></ol></div></section>
+
+<section class="band doux"><div class="in"><div class="deux"><div><h2>Écris le script d'abord</h2>
+<p>Tout le reste en dépend. Vise 15 à 20 secondes pour ta première vidéo : 3 problèmes suffisent.</p>
+<p><b>Parle à « tu », au présent.</b> Une action par phrase, 4 à 10 mots.</p>
+<p><b>Commence par « Si tu… ».</b> La situation est comprise en 3 secondes, sans introduction.</p>
+<p><b>Alterne « Mais » et « Alors ».</b> Si tu peux les remplacer par « et puis », la phrase est inutile.</p>
+<p><b>Termine en revenant au départ.</b> « Et dire que tu voulais juste te garer » fait rire et donne envie de revoir le début.</p></div>
+<div><pre id="sc">Si tu [action simple] [lieu],
+t'as [avantage un peu absurde].
+Mais dès que [imprévu],
+[conséquence visible à l'écran].
+Alors tu [construis / poses / creuses] [objet].
+Mais [l'objet] [nouveau problème].
+Tu [solution plus grosse], [objet], [objet].
+Et dire que tu voulais juste [action simple].</pre><button data-c="sc" id="b1">Copier le script à trous</button></div></div></div></section>
+
+<section class="band"><div class="in"><h2>Fabrique les images en quatre passes</h2>
+<p>Le rendu de l'original fait très fortement penser à Blender, un logiciel 3D gratuit. Rien n'y est filmé, et la cohérence du décor pendant 104 secondes fait penser à de la vraie 3D plutôt qu'à une vidéo générée par IA.</p>
+<ol class="et">
+<li><img src="i1.jpg" alt="La tente et le personnage au bord du lac"><h3>Un seul décor</h3>Sol, arbres, montagnes, ciel. Il sert pour toute la vidéo. Ajoute un personnage simple, reconnaissable à sa silhouette et à une couleur vive.</li>
+<li><img src="i2.jpg" alt="Le personnage dans l'eau sous la pluie"><h3>Le problème, en vrai</h3>Il doit se comprendre sans le son : la pluie tombe, l'eau monte, la lumière devient grise, les bras se lèvent.</li>
+<li><img src="i3.jpg" alt="Le toit tombe sur les murs"><h3>La solution tombe du ciel</h3>Chaque pièce chute en un tiers de seconde, s'arrête net et rebondit à peine. Décale les pièces entre elles pour créer une cascade.</li>
+<li><img src="i4.jpg" alt="Plan large de la maison finie au coucher du soleil"><h3>Le plan large final</h3>La caméra recule et montre tout le chemin parcouru. Le personnage est assis, content.</li></ol></div></section>
+
+<section class="band lac"><div class="in"><h2>Les réglages qui donnent ce style</h2><dl>
+<div><dt>Format</dt><dd>Vertical 9:16, 30 images par seconde. L'original reçu est en 720 × 1280 ; exporte en 1080 × 1920.</dd></div>
+<div><dt>Caméra</dt><dd>Un déplacement rapide de 0,4 s à chaque idée, puis une dérive très lente. Active le flou de mouvement.</dd></div>
+<div><dt>Coupes</dt><dd>Peu nombreuses : au moins 14 dans l'original. La continuité vient de la caméra qui bouge.</dd></div>
+<div><dt>Sous-titres</dt><dd>2 à 4 mots à la fois, police très grasse blanche, contour noir épais. Le mot important en jaune. Placés vers 70 % de la hauteur.</dd></div>
+<div><dt>Voix</dt><dd>Débit rapide, presque sans silence : aucune pause ne dépasse 0,75 s dans l'original.</dd></div>
+<div><dt>Volume</dt><dd>−14 LUFS, mesuré sur l'original. C'est un niveau courant pour les réseaux.</dd></div>
+<div><dt>Bruitages</dt><dd>Un choc grave à chaque impact, un souffle à chaque mouvement de caméra. Cale-les à l'image près.</dd></div>
+<div><dt>Lumière</dt><dd>Grand soleil par défaut. Pluie, coucher de soleil et nuit servent à relancer l'attention.</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in deux"><div><h2>Refais-la avec les scripts</h2>
+<p>Le dossier <code>tuto-video-3d</code> de ton dépôt contient tout. Il faut Python 3.13 et ffmpeg ; Blender s'installe avec la première ligne.</p>
+<pre id="cm">pip install bpy pillow numpy
+python scene.py --test 1 5 12
+python scene.py
+python montage.py</pre><button data-c="cm" id="b2">Copier les commandes</button></div>
+<div><p><b>scenario.py</b> contient les textes et l'instant où chaque objet touche le sol. Commence par là.</p>
+<p><b>scene.py --test</b> rend quelques images seulement. Vérifie toujours le cadrage avant le rendu complet.</p>
+<p><b>scene.py --blend</b> enregistre la scène pour l'ouvrir et la modifier à la main dans Blender.</p>
+<p><b>montage.py</b> ajoute les sous-titres et les bruitages. Dépose un fichier <code>voix.mp3</code> à côté et il le mélange tout seul.</p>
+<p>L'ordre qui évite de tout refaire : script, voix, minutage calé sur la voix, images de test, rendu, montage.</p></div></div></section>
+
+<section class="band doux"><div class="in"><h2>Pour atteindre le niveau de l'original</h2><div class="deux">
+<div><p><b>Des modèles plus détaillés.</b> Voiture, pelleteuse, mobilier : cherche des modèles gratuits sur Poly Haven, BlenderKit ou Sketchfab, et vérifie la licence de chacun.</p>
+<p><b>Une carte graphique.</b> Ma démo est calculée sans, en basse définition puis agrandie. Avec une carte graphique, tu peux rendre en pleine définition.</p></div>
+<div><p><b>Un univers à toi.</b> Reprends la structure, pas le script, ni le bonhomme façon jouet à briques, ni la voiture. Un personnage original te protège et fait ta marque.</p>
+<p><b>D'autres départs possibles.</b> « Si tu poses un hamac entre deux arbres… », « Si tu vends des beignets sur la plage… », « Si tu gares ton bateau en ville… »</p></div></div></div></section>
+<script>{
+const d=[["0:04","Le frein lâche","Creuser, poser une dalle"],["0:10","La boue recouvre le capot","Mur en béton"],["0:16","L'eau passe par les joints","Tuyau percé, puis garage et terrasse"],["0:31","Pas d'ombre","Couvrir la moitié de la terrasse"],["0:35","Le vent","Fermer les côtés"],["0:38","Les planches cachent la vue","Baie vitrée, canapé, table"],["0:46","Pas de cuisine","Cuisine, douche, buanderie, débarras"],["0:56","La fenêtre donne sur du béton","Découper la dalle, planter un arbre"],["1:02","La piscine fuit sur la voiture","L'encastrer dans la roche"],["1:07","Trop serrés entre amis","Agrandir sur poutres, barbecue, feu"],["1:18","Le salon est trempé","Douche dehors"],["1:22","Une marche ratée la nuit","Éclairer l'escalier"],["1:29","Pas de chambre","La poser sur le toit"],["1:32","La musique fait sauter le lit","Tourner la chambre, ajouter un balcon"]];
+document.getElementById('tl').innerHTML=d.map(([t,p,s])=>`<li><b>${t}</b><span class="pb">${p}</span><span class="so">${s}</span></li>`).join('');
+document.querySelectorAll('button').forEach(b=>{const l=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copié'}catch{b.textContent='Sélectionne le texte à la main'}setTimeout(()=>b.textContent=l,1800)}})
+}</script></body></html>
