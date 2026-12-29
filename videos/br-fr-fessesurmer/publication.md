@@ -1,30 +1,30 @@
-# BUMBUMLÂNDIA — textos de publicação
+# FESSE-SUR-MER — textes de publication
 
 ## TikTok
 
-**Título**
-40 milhões de pessoas moram no cu da Larissa 😳🏖️ (e no sábado ela deu um mergulho…)
+**Titre**
+40 millions de personnes vivent dans les fesses de Chloé 😳🏖️ (et samedi, elle a fait un plongeon…)
 
 **Hashtags (5)**
-#historia #engracado #roblox #fyp #brasil
+#histoire #drole #roblox #pourtoi #fyp
 
-**Comentário fixado**
-Qual cidade vocês querem amanhã? 👇 A melhor ideia vira o próximo vídeo! 🏙️
+**Commentaire épinglé**
+Quelle ville vous voulez demain ? 👇 La meilleure idée devient la prochaine vidéo ! 🏙️
 
 ## YouTube
 
-**Título**
-40 milhões de pessoas moram dentro da Larissa 🏖️ e ela deu um mergulho de bunda… 😱 #shorts
+**Titre**
+40 millions de personnes vivent dans les fesses de Chloé 🏖️ et elle a fait un plongeon… 😱 #shorts
 
-**Descrição**
-Dentro da Larissa existe uma cidade de praia com 40 milhões de pessoas: Bumbumlândia.
-Tem praia, tem porto e um farol que ninguém sabe pra que serve.
-Mas no sábado a Larissa deu um mergulho de bunda… e veio o tsunami! 🌊
-O Davi, filho de pescador, salvou a cidade com um barco de mil garrafas pet. ♻️🚤
+**Description**
+Dans les fesses de Chloé, il y a une ville de bord de mer avec 40 millions d'habitants : Fesse-sur-Mer.
+Une plage, un port, et un phare dont personne ne sait à quoi il sert.
+Mais samedi, Chloé a fait un plongeon sur les fesses… et le tsunami est arrivé ! 🌊
+Lucas, fils de pêcheur, a sauvé la ville avec un bateau de mille bouteilles plastique. ♻️🚤
 
-🔔 Se inscreve: amanhã tem outra cidade!
+🔔 Abonne-toi : demain, une autre ville !
 
-#shorts #historia #engracado #roblox #brasil
+#shorts #histoire #drole #roblox #animation
 
 **Tags**
-historia, engraçado, roblox, shorts, brasil, animação, cidade, tsunami, barco, garrafa pet, farol, bumbumlândia
+histoire, drôle, roblox, shorts, animation, ville, tsunami, bateau, bouteilles plastique, phare, fesse-sur-mer, français
