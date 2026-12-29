@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>KETSULAND</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/vendor/three/build/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "NotoJP"; src: url("assets/fonts/NotoSansJP.ttf"); font-weight: 100 900; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Montserrat", "NotoJP", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      #gl { display: block; width: 1080px; height: 1920px; }
+      /* SailorBlox caption: 2-4 lowercase words, rounded bold white, soft shadow, upper third */
+      #cap { position: absolute; left: 60px; width: 960px; top: 500px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.15;
+        color: #fff; letter-spacing: 0.01em; text-shadow: 0 0 3px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6), 0 0 18px rgba(0,0,0,0.35); }
+      /* Roblox chat bubble */
+      .bub { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; opacity: 0; }
+      .bub .b { background: rgba(255,255,255,0.96); color: #111; font-weight: 800; border-radius: 34px; padding: 22px 36px; text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.25); white-space: nowrap; }
+      .bub .tail { position: absolute; left: 50%; bottom: -22px; margin-left: -20px; width: 0; height: 0; border-left: 20px solid transparent;
+        border-right: 20px solid transparent; border-top: 24px solid rgba(255,255,255,0.96); }
+      .bub.red .b { background: #e8231f; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.green .b { background: #16a34a; color: #fff; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.gold .b { background: linear-gradient(#ffe066,#f5b81c); color: #5a3a00; border: 6px solid #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+      .bub.red .tail, .bub.green .tail, .bub.gold .tail { display: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.17" data-width="1080" data-height="1920">
+      <div id="world" class="clip" data-start="0" data-duration="65.17" data-track-index="0"><canvas id="gl" width="1080" height="1920"></canvas></div>
+      <div id="bubbles" class="clip" data-start="0" data-duration="65.17" data-track-index="1"></div>
+      <div id="caps" class="clip" data-start="0" data-duration="65.17" data-track-index="2"><div style="position:absolute;opacity:0.01;font-family:NotoJP;font-weight:900;left:0;top:0">四千万人サクラお尻街名前オシリポリス凧</div>
+<div id="cap"></div></div>
+      <div id="fx" class="clip" data-start="0" data-duration="65.17" data-track-index="3"><div id="flash"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="65.17" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.EP = (function () {
+        const W = [{"w": "四千万人が,", "s": 0.31, "e": 1.27}, {"w": "ユイのお尻の中に住んでいる。,", "s": 1.35, "e": 3.03}, {"w": "街の名前は,", "s": 3.03, "e": 3.91}, {"w": "ケツランド。,", "s": 3.99, "e": 4.63}, {"w": "温泉が百個,", "s": 4.63, "e": 5.59}, {"w": "ラーメン屋が五百軒,", "s": 5.67, "e": 6.87}, {"w": "そしてなぜかペンギンが一羽いる。,", "s": 6.95, "e": 8.79}, {"w": "ユイがお風呂に入ると,", "s": 8.87, "e": 10.07}, {"w": "街は春になる。,", "s": 10.23, "e": 11.35}, {"w": "アイスを食べると,", "s": 11.35, "e": 12.31}, {"w": "雪が降る。,", "s": 12.47, "e": 13.27}, {"w": "でも,", "s": 13.466, "e": 13.946}, {"w": "一番やばいのは冬。,", "s": 14.186, "e": 15.466}, {"w": "冬,", "s": 15.626, "e": 15.946}, {"w": "ユイは雪の上に座る。,", "s": 16.186, "e": 17.626}, {"w": "何時間も。,", "s": 17.706, "e": 18.426}, {"w": "僕はレン。,", "s": 18.506, "e": 19.226}, {"w": "おじいちゃんは温泉の番人。,", "s": 19.306, "e": 20.826}, {"w": "でも,", "s": 20.986, "e": 21.306}, {"w": "みんなに笑われてた。,", "s": 21.466, "e": 22.586}, {"w": "レン,", "s": 22.666, "e": 23.066}, {"w": "温泉なんてもう古いよ！,", "s": 23.146, "e": 24.826}, {"w": "誰も来ないよ！,", "s": 24.906, "e": 25.866}, {"w": "そして一月の朝……,", "s": 25.946, "e": 27.226}, {"w": "ユイが雪だるまを作り始めた。,", "s": 27.534, "e": 29.294}, {"w": "三時間,", "s": 29.294, "e": 29.934}, {"w": "雪の上に座ったまま。,", "s": 30.094, "e": 31.534}, {"w": "街が凍った。,", "s": 31.614, "e": 32.654}, {"w": "ビルが氷に,", "s": 32.734, "e": 33.614}, {"w": "電車がつららに,", "s": 33.774, "e": 34.814}, {"w": "ラーメンがアイスに。,", "s": 34.894, "e": 36.014}, {"w": "市長はパンツ一枚で,", "s": 36.174, "e": 37.614}, {"w": "氷の中に閉じ込められた。,", "s": 37.774, "e": 39.374}, {"w": "僕は思い出した。,", "s": 39.534, "e": 40.654}, {"w": "おじいちゃんの一番大きな温泉,", "s": 40.893, "e": 42.733}, {"w": "龍の湯。,", "s": 42.893, "e": 43.453}, {"w": "でも,", "s": 43.613, "e": 43.933}, {"w": "栓が凍って開かない。,", "s": 44.093, "e": 45.373}, {"w": "二人でハンマーを振った。,", "s": 45.453, "e": 46.733}, {"w": "カン！,", "s": 46.893, "e": 47.133}, {"w": "カン！,", "s": 47.293, "e": 47.533}, {"w": "バーン！,", "s": 47.613, "e": 48.013}, {"w": "お湯が噴き出した。,", "s": 48.173, "e": 49.053}, {"w": "街中に湯気が広がって,", "s": 49.053, "e": 50.573}, {"w": "氷がとけていく。,", "s": 50.733, "e": 51.693}, {"w": "市長も,", "s": 51.853, "e": 52.413}, {"w": "ぽかぽかで出てきた。,", "s": 52.413, "e": 53.373}, {"w": "レンくん,", "s": 53.914, "e": 54.394}, {"w": "ごめんなさい。,", "s": 54.474, "e": 55.114}, {"w": "今,", "s": 55.194, "e": 55.514}, {"w": "ケツランドは世界一の温泉の街。,", "s": 55.674, "e": 57.914}, {"w": "ペンギンも毎日入ってる。,", "s": 57.994, "e": 59.434}, {"w": "ユイは言った。,", "s": 59.514, "e": 60.234}, {"w": "ちょっと寒かっただけ。,", "s": 60.314, "e": 61.514}, {"w": "チャンネル登録してね。,", "s": 61.514, "e": 62.554}, {"w": "明日は,", "s": 62.634, "e": 63.194}, {"w": "別の街の話。,", "s": 63.194, "e": 64.394}];
+        // accents removed so cue("deja") matches "déjà" (FR/ES/PT...). cue words: lowercase, no accents, no punctuation.
+        const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’]/g, "'").replace(/[^a-z0-9']/gi, "").toLowerCase();
+        function cue(word, n) { n = n || 1; let k = 0; for (const w of W) if (norm(w.w) === word && ++k === n) return w.s; throw new Error("cue " + word + " " + n); }
+        return { W, cue, DUR: 65.17 };
+      })();
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["sb-3d"] = new Promise((r) => (window.__sceneReady = r));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, window.EP.DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/ep.js"></script>
+  </body>
+</html>

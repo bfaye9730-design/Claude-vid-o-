@@ -635,9 +635,9 @@ function wristCam(ch, d = 1.6, up = 0.5, side = 0) { return (u) => { const p = V
 const BALL = prop(new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 16), sm("#fff", { roughness: 0.4, map: cvTex(256, 128, (g, w, h) => { g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.fillStyle = "#111"; for (let i = 0; i < 10; i++) { const x = (i % 5) * 52 + 20 + (i > 4 ? 26 : 0), y = i > 4 ? 90 : 36; g.beginPath(); for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; g.lineTo(x + Math.cos(a) * 13, y + Math.sin(a) * 13); } g.fill(); } }) })));
 function handPos(ch, i) { ch.root.updateMatrixWorld(true); return ch.arms[i].localToWorld(V(0, -1.9, 0.1)); }
 function sitGround(ch, set, x, z, ry, s = 1) { put(ch, set, x, (0.47 - 2) * s + 0.35 * s, z, ry, s); ch.legs[0].rotation.x = ch.legs[1].rotation.x = -Math.PI / 2; }
-// ===== OSHIRIPOLIS (日本語版) — a whole city lives inside Sakura; Saturday sweet potatoes bring Sunday's typhoon =====
+// ===== KETSULAND (日本語版) — a snowy onsen town inside Yui; she sits in the snow, the city freezes, the Dragon Bath saves it =====
 const KEEP_CASE = new Set([]);
-window.KIDNAME = "HANA"; window.FLAG_JP = 1;
+window.KIDNAME = "REN"; window.FLAG_JP = 1;
 X.ext = 3000; OUTDOOR.ext = 1;
 const GS = 30;
 const BX = (set, x, y, z) => V(X[set] + x, y, z);
@@ -647,8 +647,8 @@ const j = (t) => t + 0.15;
   const f0 = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { return f0.call(this, TR[t] ?? t, ...a); }; }
 const yas = addCh(makeChar({ skin: "#f2c9a0", hair: "long", hairColor: "#141414", lashes: true, shirtColor: "#ff8fb1", sleeves: "short", pants: "#3f6fb8", shoes: "#ffffff", seed: 931 }));
 yas.free = true;
-const caio = addCh(makeChar({ skin: "#f0c49a", hair: "pigtails", hairColor: "#141414", lashes: true, shirtColor: "#e84393", sleeves: "short", pants: "#2c3e50", shoes: "#fff", seed: 932 }));
-const avo = addCh(makeChar({ skin: "#e8b88e", hair: "bun", hairColor: "#e8e8e8", glasses: true, lashes: true, shirtColor: "#6c5ce7", sleeves: "long", pants: "#34495e", shoes: "#5a3a2a", seed: 933 }));
+const caio = addCh(makeChar({ skin: "#f0c49a", hair: "spiky", hairColor: "#141414", shirtColor: "#2e86de", sleeves: "long", pants: "#2c3e50", shoes: "#fff", seed: 942 }));
+const avo = addCh(makeChar({ skin: "#e8b88e", hair: "short", hairColor: "#e8e8e8", glasses: true, shirtColor: "#8a5232", sleeves: "long", pants: "#34495e", shoes: "#5a3a2a", seed: 943 }));
 const pref = addCh(makeChar({ skin: "#f0c49a", hair: "slick", hairColor: "#222", shirtColor: "#2c3e50", sleeves: "long", pants: "#2c3e50", shoes: "#111", seed: 934 }));
 const prefC = addCh(makeChar({ skin: "#f0c49a", hair: "slick", hairColor: "#222", shirtColor: "#f0c49a", sleeves: "short", pants: "#f0c49a", shoes: "#111", seed: 934 }));
 const p1 = addCh(makeChar({ skin: "#f2c9a0", hair: "long", hairColor: "#3a2414", lashes: true, shirtColor: "#e84393", pants: "#2c3e50", shoes: "#fff", seed: 935 }));
@@ -774,211 +774,277 @@ function yasStand(x = 0, z = 0, ry = 0) { put(yas, "ext", x, 0, z, ry, GS); }
 function yasSit(k, ry = 0) { const seatTop = 1.1 * GS; const y = lerp(0, seatTop + (0.47 - 2) * GS, k); put(yas, "ext", 0, y, -0.4 * GS * k, ry, GS); yas.legs[0].rotation.x = yas.legs[1].rotation.x = -Math.PI / 2 * k; REF.sofaG.visible = true; REF.sofaG.position.set(0, 0, -0.5 * GS); REF.sofaG.rotation.y = ry; }
 function shake(cam, amp, t0 = 0) { return (u) => { const m = cam(u); const k = amp; m.pos.add(V(Math.sin(u * 97 + t0) * k, Math.sin(u * 131 + 1 + t0) * k, 0)); return m; }; }
 function wobble(t, k = 1) { TOWNB.forEach((g, i) => { g.rotation.z = Math.sin(t * 9 + i * 0.8) * 0.07 * k; g.scale.y = 1 + Math.sin(t * 9 + i * 0.8 + 1.2) * 0.08 * k; }); }
-
-// ---------- kites (凧) ----------
-function kiteTex(kanji, col, bg = "#fffaf0") { return cvTex(256, 320, (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = col; g.lineWidth = 22; g.strokeRect(11, 11, w - 22, h - 22);
-  g.fillStyle = col; g.beginPath(); g.arc(w / 2, h * 0.52, 96, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "900 130px 'IPAGothic','WenQuanYi Zen Hei',sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(kanji, w / 2, h * 0.54); }); }
-function mkKite(w, h, kanji, col) { const g = new THREE.Group(); const p = mesh(new THREE.PlaneGeometry(w, h), sm("#fff", { map: kiteTex(kanji, col), side: THREE.DoubleSide, roughness: 0.8 }), false); g.add(p);
-  const bam = sm("#c8a060"); for (const [a, b] of [[[-w / 2, -h / 2], [w / 2, h / 2]], [[w / 2, -h / 2], [-w / 2, h / 2]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const s = mesh(new THREE.BoxGeometry(L, w * 0.012, w * 0.012), bam, false); s.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]); s.position.z = -w * 0.01; g.add(s); }
-  const tails = []; for (const sx of [-0.3, 0.3]) { const tl = new THREE.Group(); tl.position.set(sx * w, -h / 2, 0); g.add(tl); let par = tl; for (let i = 0; i < 6; i++) { const seg = new THREE.Group(); seg.position.y = i ? -h * 0.13 : 0; par.add(seg); const r = mesh(new THREE.PlaneGeometry(w * 0.08, h * 0.13), sm(i % 2 ? col : "#ffffff", { side: THREE.DoubleSide }), false); r.position.y = -h * 0.065; seg.add(r); par = seg; tails.push(seg); } }
-  g.userData.tails = tails; return g; }
-function kflap(K, t, k = 1) { K.userData.tails.forEach((s, i) => { s.rotation.z = Math.sin(t * 6 + i * 0.9) * 0.25 * k; }); }
-const KITE = prop(mkKite(16, 22, "風", "#d62828"));
-const KSM = [["凧", "#d62828"], ["空", "#1d4ed8"], ["夢", "#16a34a"]].map(([k, c_]) => prop(mkKite(1.4, 1.8, k, c_)));
-const FEST = Array.from({ length: 14 }, (_, i) => prop(mkKite(4 + (i % 3), 5.2 + (i % 3) * 1.2, ["祭", "凧", "空", "夢", "福", "風", "桜"][i % 7], ["#d62828", "#1d4ed8", "#16a34a", "#9333ea", "#ea580c", "#0891b2", "#db2777"][i % 7])));
-const LINEM = sm("#f5f5f5");
-const LINES = Array.from({ length: 3 }, () => prop(mesh(new THREE.CylinderGeometry(1, 1, 1, 6), LINEM, false)));
-function line(i, A, B, r = 0.07) { const L = LINES[i]; L.visible = true; const d = B.clone().sub(A); L.scale.set(r, d.length(), r); L.position.copy(A).add(B).multiplyScalar(0.5); L.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); }
-// the giant kite: k=0 lying on the street, k=1 high in the sky over the town
-const KLIE = V(0, 0.15, -46), KSKY = V(0, 56, -22);
-function kite(k, t, wob = 1) { KITE.visible = true; const e = eio(clamp(k, 0, 1)); const p = KLIE.clone().lerp(KSKY, e); KITE.position.set(X.town + p.x + Math.sin(t * 1.3) * 0.6 * e * wob, p.y + Math.sin(t * 1.7) * 0.5 * e * wob, p.z);
-  KITE.rotation.set(lerp(-Math.PI / 2, -0.35, e) + Math.sin(t * 2.1) * 0.04 * wob, 0, Math.sin(t * 1.1) * 0.08 * e * wob); kflap(KITE, t, 0.3 + e); return KITE; }
-const kiteNose = () => { KITE.updateMatrixWorld(true); return V(0, -9, 0).applyMatrix4(KITE.matrixWorld); };
-const TTOP = () => V(X.town + 0.6, TOPY + 0.6, TZ + 3.2);
-function festival(t) { FEST.forEach((K, i) => { K.visible = true; const a = i * 2.4; K.position.set(X.town + Math.cos(a) * (8 + (i % 5) * 3), 22 + (i % 4) * 7 + Math.sin(t * 1.4 + i) * 0.8, -10 - (i % 7) * 9 + Math.sin(t + i) * 0.6); K.rotation.set(-0.25, Math.sin(i) * 0.4, Math.sin(t * 1.2 + i) * 0.15); kflap(K, t + i, 1); }); }
-// ---------- sweet potatoes + feast ----------
-function mkImo(n = 1) { const g = new THREE.Group(); const skin = sm("#8e3b6c", { roughness: 0.6 }), inner = sm("#f6c445", { roughness: 0.5 });
-  for (let i = 0; i < n; i++) { const p = new THREE.Group(); const b = mesh(new THREE.SphereGeometry(0.5, 20, 14), skin); b.scale.set(2.0, 0.85, 0.85); p.add(b); const cut = mesh(new THREE.CircleGeometry(0.4, 18), inner, false); cut.position.x = 0.98; cut.rotation.y = Math.PI / 2; p.add(cut);
-    p.position.set((i % 3 - 1) * 0.35, 0.45 + Math.floor(i / 3) * 0.5, (i % 2 ? 0.3 : -0.3)); p.rotation.y = i * 0.7; g.add(p); } return g; }
-function mkFeast() { const g = new THREE.Group(); const pl = mesh(new THREE.CylinderGeometry(1.2, 1.0, 0.18, 30), sm("#ffffff")); pl.position.y = 0.09; g.add(pl);
-  const im = mkImo(4); im.scale.setScalar(0.55); im.position.set(-0.35, 0.12, 0); g.add(im);
-  for (let i = 0; i < 4; i++) { const e = mesh(new THREE.SphereGeometry(0.2, 14, 10), sm("#fbf7ee")); e.scale.set(1, 1.3, 1); e.position.set(0.45 + (i % 2) * 0.3, 0.38, -0.3 + Math.floor(i / 2) * 0.45); g.add(e); }
-  const nb = rbm(0.6, 0.22, 0.5, sm("#f2efe6"), 0.03); nb.position.set(0.1, 0.3, 0.75); g.add(nb); for (let i = 0; i < 10; i++) { const b = mesh(new THREE.SphereGeometry(0.07, 6, 5), sm("#9a6a2a")); b.position.set(-0.1 + (i % 5) * 0.1, 0.43, 0.65 + Math.floor(i / 5) * 0.15); g.add(b); }
+// ===================== KETSULAND: the snowy onsen town =====================
+X.snow = 4400; OUTDOOR.snow = 1;
+for (const ch of CH) ch.free = true;
+const ren = caio, jii = avo, RENS = 0.78;
+const SB = (x, y, z) => V(X.snow + x, y, z);
+const snowCam = (p0, l0, p1, l1) => C("snow", p0, l0, p1, l1);
+// ---- particles ----
+const flakeM = new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false });
+const FLAKES = Array.from({ length: 110 }, () => prop(new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), flakeM)));
+function snowfall(set, t, cx, cy, cz, span = 26, h = 22, sz = 1) { FLAKES.forEach((f, i) => { f.visible = true; const y = cy + h - ((t * 3 + i * 1.37) % h); f.position.set(X[set] + cx + ((i * 13.37) % span) - span / 2 + Math.sin(t + i) * 0.6, y, cz + ((i * 7.91) % span) - span / 2); f.scale.setScalar(sz); }); }
+const petalM = sm("#ffb7d0", { side: THREE.DoubleSide, roughness: 0.6 });
+const PETALS = Array.from({ length: 70 }, () => prop(mesh(new THREE.PlaneGeometry(0.28, 0.2), petalM, false)));
+function petals(t, cx, cz, span = 24, h = 18) { PETALS.forEach((p, i) => { p.visible = true; const y = h - ((t * 2 + i * 1.11) % h); p.position.set(X.snow + cx + ((i * 11.3) % span) - span / 2 + Math.sin(t * 1.5 + i) * 1.2, y, cz + ((i * 5.7) % span) - span / 2); p.rotation.set(t * 2 + i, t * 3 + i, i); }); }
+const steamM = new THREE.MeshStandardMaterial({ color: "#ffffff", transparent: true, opacity: 0.26, depthWrite: false, roughness: 1 });
+const STEAM = Array.from({ length: 46 }, () => prop(mesh(new THREE.SphereGeometry(1, 10, 8), steamM, false)));
+let steamN = 0; RESETS.push(() => { steamN = 0; });
+function steam(cx, cz, t, n = 8, r = 3, h = 8, s = 1) { for (let k = 0; k < n && steamN < STEAM.length; k++) { const p = STEAM[steamN++]; p.visible = true; const ph = ((t * 0.35 + k / n) % 1); const a = k * 2.4; p.position.set(X.snow + cx + Math.cos(a) * r * 0.5 + Math.sin(t + k) * 0.4, 0.6 + ph * h, cz + Math.sin(a) * r * 0.5); p.scale.setScalar((0.6 + ph * 1.6) * s); } }
+// ---- penguin ----
+function mkPenguin() { const g = new THREE.Group(); const b = mesh(new THREE.SphereGeometry(0.7, 18, 14), sm("#1c1c24")); b.scale.set(1, 1.35, 0.95); b.position.y = 0.95; g.add(b);
+  const bel = mesh(new THREE.SphereGeometry(0.6, 18, 14), sm("#ffffff")); bel.scale.set(0.85, 1.2, 0.6); bel.position.set(0, 0.9, 0.32); g.add(bel);
+  const hd = mesh(new THREE.SphereGeometry(0.48, 16, 12), sm("#1c1c24")); hd.position.y = 2.05; g.add(hd);
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.1, 8, 6), sm("#ffffff")); e.position.set(s * 0.18, 2.12, 0.4); g.add(e); const p_ = mesh(new THREE.SphereGeometry(0.05, 6, 5), sm("#111")); p_.position.set(s * 0.18, 2.12, 0.49); g.add(p_);
+    const f = rbm(0.3, 0.08, 0.4, sm("#ff9a1f"), 0.03); f.position.set(s * 0.25, 0.04, 0.25); g.add(f); const w = mesh(new THREE.SphereGeometry(0.3, 10, 8), sm("#1c1c24")); w.scale.set(0.3, 1.2, 0.8); w.position.set(s * 0.7, 1.05, 0); w.rotation.z = s * 0.25; g.add(w); g.userData["w" + s] = w; }
+  const bk = mesh(new THREE.ConeGeometry(0.12, 0.35, 8), sm("#ff9a1f")); bk.rotation.x = Math.PI / 2; bk.position.set(0, 1.96, 0.55); g.add(bk);
   return g; }
-const IMOG = prop(mkImo(1)), FEASTG = prop(mkFeast());
-// ---------- the metro train ----------
+const PENG = prop(mkPenguin());
+function penguin(x, y, z, ry, t, s = 1.2) { PENG.visible = true; PENG.position.set(X.snow + x, y + Math.abs(Math.sin(t * 6)) * 0.05, z); PENG.rotation.set(0, ry, Math.sin(t * 6) * 0.08); PENG.scale.setScalar(s); PENG.userData["w1"].rotation.z = 0.25 + Math.sin(t * 8) * 0.3; PENG.userData["w-1"].rotation.z = -0.25 - Math.sin(t * 8) * 0.3; }
+// ---- ice ----
+const iceM = sm("#bfefff", { transparent: true, opacity: 0.55, roughness: 0.05, metalness: 0.1, emissive: "#4fb4d8", emissiveIntensity: 0.25 });
+const ICEB = Array.from({ length: 12 }, () => prop(mesh(new THREE.BoxGeometry(1, 1, 1), iceM, false)));
+let SNOWB = [];
+function freeze(k) { if (k <= 0.001) return; SNOWB.forEach((b, i) => { const I = ICEB[i]; if (!I) return; I.visible = true; const h = b.h * k + 1; I.scale.set(14, h, 14); I.position.set(X.snow + b.x, h / 2, b.z - Math.sign(b.x) * 0); }); ICEG.visible = true; ICEG.position.set(X.snow, 0.06, -30); ICEG.material.opacity = 0.6 * k; }
+const ICEG = prop(mesh(new THREE.PlaneGeometry(40, 160), sm("#c9f3ff", { transparent: true, opacity: 0.6, roughness: 0.02, metalness: 0.2 }), false)); ICEG.rotation.x = -Math.PI / 2;
+const ICICLES = Array.from({ length: 40 }, () => prop(mesh(new THREE.ConeGeometry(0.22, 1.6, 6), iceM, false)));
+function icicles(k) { if (k <= 0.01) return; let n = 0; SNOWB.forEach((b) => { for (let j = 0; j < 3 && n < ICICLES.length; j++) { const I = ICICLES[n++]; I.visible = true; I.rotation.set(Math.PI, 0, 0); I.scale.set(1, k * (1 + (j % 2)), 1); I.position.set(X.snow + b.x - Math.sign(b.x) * 6.7, 5.4 - 0.8 * k, b.z - 4 + j * 4); } }); }
+const ICECUBE = prop(mesh(new THREE.BoxGeometry(1, 1, 1), sm("#c9f3ff", { transparent: true, opacity: 0.5, roughness: 0.02, emissive: "#5ac8e8", emissiveIntensity: 0.2 }), false));
+// ---- train with icicles ----
 const TRAIN = prop(new THREE.Group());
 { const b = rbm(3.4, 3.6, 16, sm("#f3f4f6", { metalness: 0.3, roughness: 0.4 }), 0.4); b.position.y = 1.8; TRAIN.add(b); const st = rbm(3.5, 0.5, 16.1, sm("#16a34a"), 0.05); st.position.y = 1.2; TRAIN.add(st);
   for (let z = -6; z <= 6; z += 2.4) for (const sx of [-1.72, 1.72]) { const wdw = rbm(0.05, 1.1, 1.6, sm("#1f2937", { metalness: 0.4, roughness: 0.2 }), 0.02); wdw.position.set(sx, 2.5, z); TRAIN.add(wdw); }
-  const sg = mesh(new THREE.PlaneGeometry(3, 0.8), sm("#fff", { map: signT("地下鉄", "#16a34a", "#ffffff") }), false); sg.position.set(0, 3.1, 8.03); TRAIN.add(sg); }
-RESETS.push(() => { KITE.rotation.set(0, 0, 0); TRAIN.rotation.set(0, 0, 0); });
-const HANAS = 0.78;
-const hana = caio;
-// ===== HOOK — 40 million people live inside Sakura (same visual hook) =====
+  const sg = mesh(new THREE.PlaneGeometry(3, 0.8), sm("#fff", { map: signT("電車", "#16a34a", "#ffffff") }), false); sg.position.set(0, 3.1, 8.03); TRAIN.add(sg);
+  const IC = new THREE.Group(); TRAIN.add(IC); TRAIN.userData.ic = IC; for (let z = -7.5; z <= 7.5; z += 0.9) for (const sx of [-1.75, 1.75]) { const c_ = mesh(new THREE.ConeGeometry(0.16, 0.8 + ((z * 7) % 3 + 3) % 3 * 0.35, 6), iceM, false); c_.rotation.x = Math.PI; c_.position.set(sx, 3.2, z); IC.add(c_); }
+  const cap = rbm(3.6, 0.4, 16.2, sm("#ffffff", { roughness: 0.9 }), 0.15); cap.position.y = 3.75; IC.add(cap); }
+// ---- ramen bowl ----
+const RAMEN = prop(new THREE.Group());
+{ const bw = mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), sm("#c0392b", { side: THREE.DoubleSide, roughness: 0.3 })); bw.rotation.x = 0; bw.position.y = 1; RAMEN.add(bw);
+  const soup = mesh(new THREE.CircleGeometry(0.95, 28), sm("#e8b060", { roughness: 0.3 }), false); soup.rotation.x = -Math.PI / 2; soup.position.y = 0.95; RAMEN.add(soup);
+  for (let i = 0; i < 14; i++) { const n_ = mesh(new THREE.TorusGeometry(0.18 + (i % 4) * 0.12, 0.025, 5, 16), sm("#f6d76a"), false); n_.rotation.x = Math.PI / 2; n_.position.set(Math.sin(i) * 0.2, 0.97, Math.cos(i) * 0.2); RAMEN.add(n_); }
+  const eg = mesh(new THREE.SphereGeometry(0.22, 12, 10), sm("#fff8e8")); eg.scale.set(1, 0.6, 1); eg.position.set(0.4, 1.0, 0.1); RAMEN.add(eg); const yo = mesh(new THREE.CircleGeometry(0.12, 12), sm("#ff9f1f"), false); yo.rotation.x = -Math.PI / 2; yo.position.set(0.4, 1.14, 0.1); RAMEN.add(yo);
+  const nr = rbm(0.5, 0.06, 0.6, sm("#e8e2d0"), 0.02); nr.position.set(-0.4, 1.0, -0.2); RAMEN.add(nr);
+  const IC = mesh(new THREE.BoxGeometry(2.3, 1.4, 2.3), sm("#c9f3ff", { transparent: true, opacity: 0.55, roughness: 0.02, emissive: "#5ac8e8", emissiveIntensity: 0.25 }), false); IC.position.y = 0.9; RAMEN.add(IC); RAMEN.userData.ic = IC; }
+// ---- hammers ----
+function mkHammer() { const g = new THREE.Group(); const h = mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.6, 8), sm("#8a5a2a")); h.position.y = -1.0; g.add(h); const hd = rbm(1.1, 0.6, 0.6, sm("#555", { metalness: 0.6, roughness: 0.3 }), 0.08); hd.position.y = -2.3; g.add(hd); return g; }
+const HAM = [prop(mkHammer()), prop(mkHammer())];
+function holdHammer(ch, i, H) { ch.root.updateMatrixWorld(true); H.visible = true; ch.arms[1].getWorldQuaternion(H.quaternion); H.position.copy(handPos(ch, 1)); H.scale.setScalar(ch.scale); }
+// ---- geyser ----
+const GEY = prop(mesh(new THREE.CylinderGeometry(1.2, 1.8, 1, 20, 1, true), sm("#bfe9ff", { transparent: true, opacity: 0.7, roughness: 0.05, emissive: "#6ac8f0", emissiveIntensity: 0.3, side: THREE.DoubleSide }), false));
+const PLUGZ = -66;
+// ---- winter overlay for the outside world ----
+const SNOWG = prop(mesh(new THREE.PlaneGeometry(900, 900), sm("#f4f8ff", { roughness: 0.9 }), false)); SNOWG.rotation.x = -Math.PI / 2;
+function winter() { SNOWG.visible = true; SNOWG.position.set(X.ext, 0.25, 0); }
+const SNOWMAN = prop(new THREE.Group());
+{ const w = sm("#ffffff", { roughness: 0.85 }); [[1.0, 1.0], [0.72, 2.5], [0.5, 3.55]].forEach(([r, y]) => { const s_ = mesh(new THREE.SphereGeometry(r, 20, 14), w); s_.position.y = y; SNOWMAN.add(s_); });
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.06, 8, 6), sm("#111")); e.position.set(s * 0.17, 3.68, 0.45); SNOWMAN.add(e); } const n_ = mesh(new THREE.ConeGeometry(0.08, 0.5, 8), sm("#ff7a1f")); n_.rotation.x = Math.PI / 2; n_.position.set(0, 3.55, 0.65); SNOWMAN.add(n_);
+  const sc = mesh(new THREE.TorusGeometry(0.5, 0.1, 8, 20), sm("#e53935")); sc.rotation.x = Math.PI / 2; sc.position.y = 3.1; SNOWMAN.add(sc); }
+const yuiSitY = (k) => lerp(0, (0.47 - 2) * GS + 0.3 * GS, k);
+function yuiSit(k, x = 0, z = 0, ry = 0) { put(yas, "ext", x, yuiSitY(k), z, ry, GS); yas.legs[0].rotation.x = yas.legs[1].rotation.x = -Math.PI / 2 * k; }
+// scarf + bobble hat for Yui in winter
+{ const G = new THREE.Group(); const hat = mesh(new THREE.SphereGeometry(0.62, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), sm("#e53935", { roughness: 0.9 })); hat.position.y = 0.98; hat.scale.set(1.05, 1, 1.05); G.add(hat); const pom = mesh(new THREE.SphereGeometry(0.17, 10, 8), sm("#ffffff")); pom.position.y = 1.6; G.add(pom); addExtra(yas, "beanie", G); }
+// ---------- build the snow set ----------
+const _BS1 = buildSets;
+buildSets = async function () {
+  await _BS1();
+  const S = addSet("snow", X.snow); addSky(S);
+  const snT = cvTex(256, 256, (g, w, h) => { g.fillStyle = "#f2f7ff"; g.fillRect(0, 0, w, h); let s = 4; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); for (let i = 0; i < 900; i++) { g.fillStyle = r() > 0.5 ? "rgba(255,255,255,0.8)" : "rgba(150,180,220,0.18)"; g.fillRect(r() * w, r() * h, 3, 3); } }, [60, 60]);
+  const gr = mesh(new THREE.PlaneGeometry(420, 420), sm("#fff", { map: snT, roughness: 0.9 }), false); gr.rotation.x = -Math.PI / 2; S.add(gr);
+  const road = mesh(new THREE.PlaneGeometry(9, 130), sm("#d8e2ee", { roughness: 0.7 }), false); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.03, -30); S.add(road);
+  const cols = [["#f4e3c4", "ラーメン", "#7a3b1f", "#c0392b", "#2f6b8a"], ["#f7d0d8", "温泉", "#1f7a4a", "#2fa86a", "#7a4d9e"], ["#cfe3f7", "郵便局", "#1f3f7a", "#e02424", "#3f5f9e"], ["#f4ead8", "学校", "#1f4fd1", "#1f4fd1", "#1f4fd1"], ["#fff3c4", "市役所", "#1f3f9a", "#f3c623", "#1f3f9a"], ["#e6dcf4", "旅館", "#3a2a6a", "#6a4ab0", "#6b3f8a"]];
+  const snowM = sm("#ffffff", { roughness: 0.9 });
+  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) { const c_ = cols[(i + (side > 0 ? 3 : 0)) % cols.length], h = 16 + ((i * 7 + (side > 0 ? 1 : 0)) % 3) * 2.5, z = 14 - i * 13.2;
+    building(S, { x: side * 11, z, ry: side < 0 ? Math.PI / 2 : -Math.PI / 2, w: 13, h, col: c_[0], label: c_[1], shop: c_[2], awn: c_[3], shut: c_[4] });
+    const tri = new THREE.Shape(); tri.moveTo(-6.6, 0); tri.lineTo(0, 5.5); tri.lineTo(6.6, 0); tri.lineTo(-6.6, 0);
+    const cap = mesh(new THREE.ExtrudeGeometry(tri, { depth: 13.8, bevelEnabled: false }), snowM); cap.position.set(side * 17, h + 0.12, z - 6.9); S.add(cap);
+    SNOWB.push({ x: side * 17, z, h }); }
+  // lantern strings
+  const lanM = sm("#e53935", { emissive: "#ff3a2a", emissiveIntensity: 0.5 });
+  for (let k = 0; k < 6; k++) { const z = 8 - k * 12; cable(S, [-10, 9, z], [10, 9, z], 0.03); for (let i = 0; i < 7; i++) { const l = mesh(new THREE.SphereGeometry(0.42, 12, 10), lanM); l.scale.set(1, 1.25, 1); l.position.set(-7.5 + i * 2.5, 8.3, z); S.add(l); } }
+  // central onsen pool
+  const rockM = sm("#7f8790", { roughness: 0.9, flatShading: true }), hotM = sm("#5fd3d8", { roughness: 0.1, emissive: "#1f8a9a", emissiveIntensity: 0.35 });
+  function pool(x, z, r) { for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; const rk = mesh(new THREE.DodecahedronGeometry(0.75 * r / 4, 0), rockM); rk.position.set(x + Math.cos(a) * r, 0.35, z + Math.sin(a) * r); rk.rotation.set(i, i * 2, 0); S.add(rk); }
+    const w = mesh(new THREE.CircleGeometry(r, 32), hotM, false); w.rotation.x = -Math.PI / 2; w.position.set(x, 0.45, z); S.add(w); }
+  pool(0, -22, 4.2); pool(-3.2, -48, 2.6); pool(3.4, -36, 2.4);
+  // ramen yatai
+  { const Y = new THREE.Group(); Y.position.set(-3.6, 0, 3); Y.rotation.y = 0.5; S.add(Y); const wood = sm("#a8763e");
+    const b = rbm(3.6, 1.8, 1.8, wood, 0.08); b.position.y = 0.9; Y.add(b); const rf = rbm(4.2, 0.25, 2.4, sm("#5a3a22"), 0.05); rf.position.y = 3.6; Y.add(rf);
+    for (const x of [-1.7, 1.7]) { const p = rbm(0.15, 1.8, 0.15, wood, 0.02); p.position.set(x, 2.7, 0.8); Y.add(p); }
+    const nT = cvTex(256, 64, (g, w, h) => { g.fillStyle = "#c0392b"; g.fillRect(0, 0, w, h); g.fillStyle = "#fff"; g.font = "bold 40px 'IPAGothic','WenQuanYi Zen Hei',sans-serif"; g.textAlign = "center"; g.fillText("ら ー め ん", w / 2, 46); });
+    const nr = mesh(new THREE.PlaneGeometry(3.6, 0.9), sm("#fff", { map: nT, side: THREE.DoubleSide }), false); nr.position.set(0, 3.05, 0.95); Y.add(nr);
+    const lan = mesh(new THREE.SphereGeometry(0.35, 12, 10), lanM); lan.scale.set(1, 1.3, 1); lan.position.set(1.9, 2.9, 1.0); Y.add(lan); }
+  // snowy trees
+  for (let i = 0; i < 18; i++) { const x = (i % 2 ? 1 : -1) * (30 + (i * 7) % 20), z = 20 - i * 7; const tk = mesh(new THREE.CylinderGeometry(0.4, 0.5, 3, 6), sm("#6a4a2a")); tk.position.set(x, 1.5, z); S.add(tk);
+    for (let k = 0; k < 3; k++) { const c_ = mesh(new THREE.ConeGeometry(3 - k * 0.8, 3.2, 8), sm(k === 2 ? "#ffffff" : "#2f6b4a")); c_.position.set(x, 4 + k * 2, z); S.add(c_); } }
+  // back rows + snowy hills
+  for (const side of [-1, 1]) for (let i = 0; i < 9; i++) { const h = 14 + (i % 3) * 3; const b = mesh(new THREE.BoxGeometry(12, h, 12), sm(["#f4e3c4", "#cfe3f7", "#f7d0d8", "#fff3b0"][i % 4])); b.position.set(side * 26, h / 2, 16 - i * 13); S.add(b); const r = mesh(new THREE.ConeGeometry(9, 5, 4), snowM); r.position.set(side * 26, h + 2.5, 16 - i * 13); r.rotation.y = Math.PI / 4; S.add(r); }
+  for (let i = 0; i < 8; i++) { const h = mesh(new THREE.SphereGeometry(40, 20, 12), sm("#eef4ff", { roughness: 0.95 }), false); h.scale.set(1.6, 0.45, 1); h.position.set(-160 + i * 45, -6, -190); S.add(h); }
+  // the Dragon Bath (龍の湯) at the end of the street
+  { const D = new THREE.Group(); D.position.set(0, 0, -84); S.add(D); const wood = sm("#8a5232", { roughness: 0.7 });
+    const body = rbm(34, 14, 14, wood, 0.2); body.position.set(0, 7, -7); D.add(body);
+    const roof = mesh(new THREE.CylinderGeometry(0.1, 1, 1, 4, 1), sm("#3a3f4a")); roof.scale.set(28, 8, 12); roof.rotation.y = Math.PI / 4; roof.position.set(0, 18, -7); D.add(roof);
+    const rs = mesh(new THREE.BoxGeometry(36, 1.2, 16), snowM); rs.position.set(0, 14.6, -7); D.add(rs);
+    const nT = cvTex(512, 160, (g, w, h) => { g.fillStyle = "#b71c1c"; g.fillRect(0, 0, w, h); g.strokeStyle = "#f3c623"; g.lineWidth = 10; g.strokeRect(8, 8, w - 16, h - 16); g.fillStyle = "#fff"; g.font = "bold 110px 'IPAGothic','WenQuanYi Zen Hei',sans-serif"; g.textAlign = "center"; g.fillText("龍の湯", w / 2, 122); });
+    const sg = mesh(new THREE.PlaneGeometry(14, 4.4), sm("#fff", { map: nT }), false); sg.position.set(0, 11, 0.05); D.add(sg);
+    const nr = mesh(new THREE.PlaneGeometry(8, 3), sm("#1f3f9a", { side: THREE.DoubleSide }), false); nr.position.set(0, 5.5, 0.08); D.add(nr);
+    const door = rbm(7, 5.5, 0.3, sm("#2a1a10"), 0.05); door.position.set(0, 2.75, 0.02); D.add(door);
+    // dragon on the roof
+    const dg = sm("#2ea65a", { roughness: 0.5 }); for (let i = 0; i < 14; i++) { const s_ = mesh(new THREE.SphereGeometry(1.1 - i * 0.04, 12, 10), dg); s_.position.set(-13 + i * 2, 21 + Math.sin(i * 0.9) * 1.6, -7); D.add(s_); }
+    const hd = mesh(new THREE.SphereGeometry(1.6, 14, 12), dg); hd.scale.set(1.3, 1, 1); hd.position.set(15.5, 23.5, -6); D.add(hd);
+    for (const s of [-1, 1]) { const hr = mesh(new THREE.ConeGeometry(0.3, 1.6, 8), sm("#f3c623")); hr.position.set(15, 25.3, -6 + s * 0.7); hr.rotation.z = 0.4; D.add(hr); const e = mesh(new THREE.SphereGeometry(0.25, 8, 6), sm("#ffd23f", { emissive: "#ffb000", emissiveIntensity: 0.6 })); e.position.set(16.8, 24, -6 + s * 0.7); D.add(e); }
+    // the big plug (栓) in a stone basin in front
+    const bas = rbm(9, 1.6, 6, sm("#9aa0a8", { roughness: 0.9 }), 0.2); bas.position.set(0, 0.8, PLUGZ + 84); D.add(bas);
+    const pl = mesh(new THREE.CylinderGeometry(1.8, 1.8, 0.9, 24), sm("#6a4a2a")); pl.position.set(0, 2.05, PLUGZ + 84); D.add(pl);
+    const hnd = rbm(0.4, 1.2, 2.6, sm("#444", { metalness: 0.6 }), 0.1); hnd.position.set(0, 2.9, PLUGZ + 84); D.add(hnd); }
+};
+const insideS = () => { SETS.snow.userData.sky.material.map = DOME.day; };
+// ===================== SHOTS =====================
+function crowd(t, list) { list.forEach(([p, x, z, ry, fn], i) => { put(p, "snow", x, 0, z, ry); idle(p, t + i); if (fn) fn(p, i); }); }
+// ===== HOOK — identical visual hook =====
 S(0, "ext", "day", 50, C("ext", [70, 150, -330], [0, 70, 0], [0, 46, -78], [0, 45, -24]), (lt) => {
   extCommon(); yasStand(); yas.extras.butt.visible = true; idle(yas, lt, 0.3); trafficRoad(lt, 0.06);
-  return [BP(BX("ext", 0, 62, -26), "🏙️ 40,000,000人", j(0.16), { kind: "gold", size: 50, life: j(2.95) - j(0.16) })];
+  return [BP(BX("ext", 0, 62, -26), "🏙️ 40,000,000人", j(0.16), { kind: "gold", size: 50, life: j(2.85) - j(0.16) })];
 });
-S(j(3.0), "ext", "day", 62, C("ext", [0, -303, -125], [0, -303, 0], [0, -303, 95], [0, -303, 200]), (lt) => { extCommon(); trafficTunnel(lt); return []; });
-S(j(3.85), "town", "day", 50, C("town", [0, 62, 46], [0, 6, -40], [0, 40, 26], [0, 7, -48]), (lt) => {
-  inside("day"); tower(0); const t0 = j(3.85);
-  PEOPLE.forEach((p, i) => { put(p, "town", -3 + i * 1.6, 0, 6 - i * 9, i % 2 ? Math.PI : 0); walk(p, lt + i, 0.9); p.root.position.z += (i % 2 ? -1 : 1) * lt * 1.6; });
-  return [BP(BX("town", 0, 30, -20), "オシリポリス", 0.2, { kind: "gold", size: 72, life: j(5.2) - t0 - 0.2 }),
-    BP(BX("town", -11, 22, -10), "🏢 ビル 2,000本", j(5.28) - t0, { size: 40 }), BP(BX("town", 11, 24, -40), "🏬 デパート ×3", j(6.0) - t0, { size: 40 })];
+S(j(2.88), "ext", "day", 62, C("ext", [0, -303, -125], [0, -303, 0], [0, -303, 95], [0, -303, 200]), (lt) => { extCommon(); trafficTunnel(lt); return []; });
+// the snowy onsen town
+S(j(3.78), "snow", "day", 50, snowCam([0, 60, 46], [0, 4, -40], [0, 38, 24], [0, 5, -50]), (lt) => {
+  insideS(); const t0 = j(3.78); steam(0, -22, lt, 8, 4, 10, 1.4); steam(-3.2, -48, lt, 5, 3, 8); steam(3.4, -36, lt, 5, 3, 8); snowfall("snow", lt, 0, 0, -20, 40, 30, 1.6);
+  PEOPLE.forEach((p, i) => { put(p, "snow", -3 + i * 1.6, 0, 8 - i * 7, i % 2 ? Math.PI : 0); walk(p, lt + i, 0.9); p.root.position.z += (i % 2 ? -1 : 1) * lt * 1.6; });
+  return [BP(SB(0, 28, -20), "ケツランド", 0.2, { kind: "gold", size: 72, life: j(4.48) - t0 - 0.1 }),
+    BP(SB(0, 14, -22), "♨️ 温泉 ×100", j(4.48) - t0, { size: 42 }), BP(SB(-6, 16, 2), "🍜 ラーメン屋 ×500", j(5.52) - t0, { size: 40 })];
 });
-S(j(6.95), "ext", "day", 58, C("ext", [2, -303, -70], [0, -304, 60], [1, -303, -40], [0, -304, 60]), (lt) => {
-  extCommon(); trafficTunnel(lt * 0.7); TRAIN.visible = true; TRAIN.position.set(X.ext - 2.2, -306.9, -10 + lt * 9); TRAIN.scale.setScalar(1);
-  return [BP(BX("ext", 0, -299, 0), "🚇 出口は？？", j(7.6) - j(6.95), { kind: "red", size: 50 })];
+S(j(6.8), "snow", "day", 40, snowCam([2.5, 3.2, -11], [0, 1.8, -17.5], [2, 3.0, -12.5], [0, 1.8, -17.5]), (lt) => {
+  insideS(); const t0 = j(6.8); steam(0, -22, lt, 8, 4, 10, 1.2); snowfall("snow", lt, 0, 0, -16, 14, 10);
+  penguin(0, 0, -17.2, 0.2, lt); PENG.rotation.y = lt > j(7.6) - t0 ? 0.2 + Math.sin(lt * 3) * 0.3 : 0.2;
+  return [BP(SB(0, 4.6, -17.2), "🐧 …なぜか？", j(7.6) - t0, { size: 44 })];
 });
-// she sits → night
-S(j(9.3), "ext", "day", 46, C("ext", [120, 120, 240], [0, 70, 0], [105, 112, 215], [0, 66, 0]), (lt) => {
-  extCommon(); const t0 = j(9.3); const k = eio(clamp((lt - (j(10.24) - t0) + 0.1) / 0.6, 0, 1)); yasSit(k); yas.face(k > 0.9 ? { eyes: "happy", mouth: "smile" } : SMILE);
-  return [B(yas, "🛋️ ふぅ〜", j(9.84) - t0, { size: 40 })];
+// she takes a bath → spring
+S(j(8.72), "snow", "day", 46, snowCam([1.5, 6, 16], [0, 5, 0], [1.2, 5.6, 14.5], [0, 5.2, 0]), (lt) => {
+  insideS(); const t0 = j(8.72); const spring = lt > j(10.08) - t0 - 0.2; if (spring) petals(lt, 0, 2, 18, 14); else snowfall("snow", lt, 0, 0, 2, 18, 14);
+  crowd(lt, [[p1, -2.6, 0.5, 0.3], [p2, 0, -1.4, 0], [p4, 2.6, 0.8, -0.3]]); [p1, p2, p4].forEach((p) => { p.face(spring ? { eyes: "happy", mouth: "grin" } : { eyes: "open", mouth: "flat" }); if (spring) p.arms[1].rotation.set(-2.6, 0, -0.4); });
+  return [BP(SB(0, 10.5, -4), "🛁 ユイのお風呂", 0.25, { size: 42, life: j(10.08) - t0 - 0.4 }), BP(SB(0, 10.5, -4), "🌸 春！", j(10.08) - t0, { kind: "gold", size: 56 })];
 });
-S(j(10.75), "town", "night", 48, C("town", [1.5, 6.0, 16], [0, 4.0, 0], [1.2, 5.6, 14.5], [0, 4.0, 0]), (lt) => {
-  inside("night"); tower(0);
-  [[p1, -2.6, 0.5, 0.3], [p2, 0, -1.4, 0], [p4, 2.6, 0.8, -0.3]].forEach(([p, x, z, ry]) => { put(p, "town", x, 0, z, ry); idle(p, lt); p.face({ eyes: "wide", mouth: "o" }); p.neck.rotation.x = -0.5; p.arms[1].rotation.set(-2.2, 0, -0.2); });
-  return [BP(BX("town", 0, 11, -6), "🌙 夜！", j(11.84) - j(10.75), { kind: "gold", size: 56 })];
+// she eats ice cream → snow
+S(j(11.2), "snow", "day", 46, snowCam([1.0, 5.4, 15], [0, 4.6, 0], [0.6, 5.2, 13.5], [0, 4.8, 0]), (lt) => {
+  insideS(); const t0 = j(11.2); const sn = lt > j(12.32) - t0 - 0.2; if (sn) snowfall("snow", lt, 0, 0, 2, 18, 14, 2.2);
+  crowd(lt, [[p3, -2.8, 0.6, 0.35], [p5, 0, -1.2, 0], [p1, 2.8, 0.4, -0.35]]); [p3, p5, p1].forEach((p) => { p.face(sn ? { eyes: "wide", mouth: "o" } : SMILE); p.neck.rotation.x = sn ? -0.4 : 0; });
+  return [BP(SB(0, 10.5, -4), "🍦 アイス", 0.25, { size: 44, life: j(12.32) - t0 - 0.4 }), BP(SB(0, 10.5, -4), "❄️ 雪！", j(12.32) - t0, { kind: "gold", size: 56 })];
 });
-// jump rope → jelly buildings
-S(j(12.8), "town", "day", 52, shake(C("town", [3, 9, 22], [0, 7, -16], [2, 8.5, 19], [0, 7, -16]), 0.25), (lt) => {
-  inside("day"); const jump = Math.abs(Math.sin(lt * 5)); wobble(lt, 0.6 + jump * 0.6); tower(0); TOWER.rotation.z = Math.sin(lt * 9) * 0.04;
-  [[p2, -2.4, 2, 0.5], [p3, 1.8, 0, -0.4], [p5, 0, 4, 0]].forEach(([p, x, z, ry], i) => { put(p, "town", x + Math.sin(lt * 9 + i) * 0.4, jump * 0.6, z, ry); p.root.rotation.z = Math.sin(lt * 9 + i * 2) * 0.25; p.arms[0].rotation.set(-0.3, 0, 1.4 + Math.sin(lt * 9) * 0.3); p.arms[1].rotation.set(-0.3, 0, -1.4 - Math.sin(lt * 9) * 0.3); p.face({ eyes: "wide", mouth: "wobble" }); });
-  return [BP(BX("town", 0, 15, -10), "🪢 縄跳び中…", 0.3, { size: 42, life: j(15.0) - j(12.8) - 0.4 }), BP(BX("town", 0, 15, -10), "🍮 ぷるぷる！", j(15.0) - j(12.8), { kind: "gold", size: 52 })];
+// winter: she sits in the snow for hours
+S(j(13.3), "ext", "day", 46, C("ext", [120, 120, 240], [0, 70, 0], [105, 112, 215], [0, 62, 0]), (lt) => {
+  extCommon(); winter(); const t0 = j(13.3); yas.extras.beanie.visible = true; snowfall("ext", lt * 6, 60, 40, 120, 200, 160, 14);
+  const k = eio(clamp((lt - (j(16.03) - t0) + 0.1) / 0.6, 0, 1)); yuiSit(k); yas.face(k > 0.9 ? { eyes: "happy", mouth: "smile" } : SMILE); idle(yas, lt, 0.3);
+  return [BP(headC(yas).add(V(0, 14, 0)), "⛄ 冬", j(14.99) - t0, { kind: "red", size: 52, life: j(16.0) - j(14.99) }), BP(headC(yas).add(V(0, 14, 0)), "🪑 雪の上に…", j(16.03) - t0, { size: 44, life: j(17.5) - j(16.03) }), BP(headC(yas).add(V(0, 14, 0)), "⏰ 何時間も", j(17.56) - t0, { kind: "gold", size: 48 })];
 });
-TOWER.rotation.z = 0; RESETS.push(() => { TOWER.rotation.set(0, 0, 0); });
-// saturday sweet potato
-S(j(15.9), "ext", "day", 44, C("ext", [70, 125, 300], [0, 105, 0], [58, 122, 262], [0, 108, 0]), (lt) => {
-  extCommon(); yasStand(); const t0 = j(15.9); holdPot(yas, IMOG, 1.6, -0.75, 0.5); IMOG.scale.multiplyScalar(0.9);
-  const eat = lt > j(19.6) - t0; yas.neck.rotation.x = eat ? 0.25 + Math.sin(lt * 10) * 0.08 : 0; yas.face(eat ? { eyes: "happy", mouth: Math.sin(lt * 14) > 0 ? "open" : "smile" } : SMILE);
-  return [BP(headC(yas).add(V(0, 10, 0)), "📅 土曜日", j(17.28) - t0, { kind: "red", size: 48 }), BP(IMOG.position.clone().add(V(0, 26, 0)), "🍠 焼き芋", j(19.04) - t0, { kind: "gold", size: 48 })];
+// ===== Ren & grandpa =====
+S(j(18.3), "snow", "day", 40, snowCam([1.0, 4.8, -8.5], [0.2, 3.0, -19.5], [0.8, 4.6, -9.8], [0.2, 3.0, -19.5]), (lt) => {
+  insideS(); const t0 = j(18.3); steam(0, -22, lt, 5, 4, 8, 0.8);
+  put(ren, "snow", -1.6, 0, -17.6, 0.2, RENS); idle(ren, lt); ren.face(SMILE); if (lt < j(19.1) - t0) wave(ren, lt);
+  put(jii, "snow", 1.8, 0, -18.4, -0.3); idle(jii, lt); jii.face(JOY); if (lt > j(19.15) - t0) jii.arms[1].rotation.set(-2.4, 0, -0.3);
+  return [B(ren, "レン 👋", j(18.7) - t0, { kind: "green", size: 40, life: j(19.15) - j(18.7) }), B(jii, "👴 おじいちゃん ♨️ 温泉の番人", j(19.15) - t0, { kind: "gold", size: 32 })];
 });
-// sunday: the wind is coming
-S(j(20.0), "town", "morning", 48, C("town", [1.0, 5.4, 15], [0, 4.6, 0], [0.6, 5.2, 13.5], [0, 4.8, 0]), (lt) => {
-  inside("day"); tower(0); const t0 = j(20.0);
-  [[p1, -2.8, 0.6, 0.35], [p3, 0, -1.2, 0], [p5, 2.8, 0.4, -0.35]].forEach(([p, x, z, ry]) => { put(p, "town", x, 0, z, ry); idle(p, lt); p.face({ eyes: "wide", mouth: "wobble", brows: "sad" }); if (lt > j(21.52) - t0 - 0.2) { p.arms[1].rotation.set(-2.5, 0, -0.9); p.face({ eyes: "squint", mouth: "wobble" }); } else p.neck.rotation.x = -0.4; });
-  return [BP(BX("town", 0, 10.5, -4), "📅 日曜日の朝", 0.25, { kind: "red", size: 46, life: j(21.52) - t0 - 0.4 }), BP(BX("town", 0, 10.5, -4), "💨 … 😨", j(21.52) - t0, { size: 54 })];
+S(j(20.8), "snow", "day", 44, snowCam([0.5, 5.8, -4.5], [0.3, 3.0, -18], [0.3, 5.6, -6], [0.3, 3.0, -18]), (lt) => {
+  insideS(); const t0 = j(20.8); const sad = lt > j(24.75) - t0;
+  put(jii, "snow", 3.0, 0, -18.6, -0.5); idle(jii, lt); jii.face(sad ? SAD : FLAT); jii.neck.rotation.x = sad ? 0.3 : 0;
+  put(ren, "snow", 1.5, 0, -17.2, -0.4, RENS); idle(ren, lt); ren.face(sad ? ANGRY : FLAT);
+  [[p1, -3.2, -16.6, 0.6], [p3, -1.4, -15, 0.5], [p5, -2.6, -18.6, 0.7]].forEach(([p, x, z, ry], i) => { put(p, "snow", x, 0, z, ry); laugh(p, lt, i); if (i === 1) point(p, 1); else if (i === 2) p.arms[1].rotation.set(-2.5, 0, -0.9); });
+  return [BP(SB(-2.4, 6.6, -16), "😂😂", j(21.3) - t0, { size: 46, life: j(22.5) - j(21.3) }), B(p3, "レン、温泉なんてもう古いよ！誰も来ないよ！😂", j(22.5) - t0, { size: 28 })];
 });
-// ===== Hana & grandma =====
-function kiteStand(t) { KSM.forEach((K, i) => { K.visible = true; K.position.set(X.town + 3.0 + i * 1.6, 2.6 + (i % 2) * 0.5, -3.2); K.rotation.set(0, -0.3, Math.sin(t * 1.5 + i) * 0.05); kflap(K, t + i, 0.5); }); }
-S(j(22.3), "town", "day", 40, C("town", [0.8, 4.6, 12.5], [0.3, 3.2, 0], [0.6, 4.4, 11.2], [0.3, 3.2, 0]), (lt) => {
-  inside("day"); const t0 = j(22.3); kiteStand(lt);
-  put(hana, "town", -1.0, 0, 0.8, 0.15, HANAS); idle(hana, lt); hana.face(SMILE); if (lt < j(23.1) - t0) wave(hana, lt);
-  put(avo, "town", 1.6, 0, -0.6, -0.3); idle(avo, lt); avo.face(JOY); if (lt > j(23.12) - t0) { avo.arms[1].rotation.set(-2.4, 0, -0.3); }
-  return [B(hana, "ハナ 👋", j(22.72) - t0, { kind: "green", size: 40, life: j(23.12) - j(22.72) }), B(avo, "👵 おばあちゃん 🪁 凧職人", j(23.12) - t0, { kind: "gold", size: 34 })];
+// January morning: Yui builds a snowman, sitting for 3 hours
+S(j(25.8), "ext", "morning", 44, C("ext", [-80, 80, 210], [10, 40, 0], [-70, 74, 186], [10, 38, 0]), (lt) => {
+  extCommon(); winter(); const t0 = j(25.8); yas.extras.beanie.visible = true; snowfall("ext", lt * 6, -20, 40, 110, 200, 160, 14);
+  const k = eio(clamp((lt - 0.3) / 0.8, 0, 1)); yuiSit(k, -14, 0, 0.5); yas.face({ eyes: "happy", mouth: "smile" });
+  const b = clamp((lt - (j(27.38) - t0)) / 2.2, 0.15, 1); SNOWMAN.visible = true; SNOWMAN.position.set(X.ext + 22, 0, 20); SNOWMAN.scale.setScalar(GS * 0.6 * b); SNOWMAN.rotation.y = -0.4;
+  yas.arms[0].rotation.set(-1.2 + Math.sin(lt * 5) * 0.3, 0, 0.3); yas.arms[1].rotation.set(-1.2 - Math.sin(lt * 5) * 0.3, 0, -0.3);
+  return [BP(BX("ext", 0, 150, 0), "📅 1月の朝", 0.2, { kind: "red", size: 48, life: j(27.38) - t0 - 0.3 }), BP(BX("ext", 0, 150, 0), "⛄ 雪だるま作り", j(27.38) - t0, { size: 44, life: j(29.14) - j(27.38) }), BP(BX("ext", 0, 150, 0), "⏰ 3時間…", j(29.14) - t0, { kind: "gold", size: 52 })];
 });
-S(j(24.85), "town", "day", 46, C("town", [5, 5.4, 12], [1.6, 3.0, -2], [4.2, 5.0, 10.5], [1.6, 3.0, -2]), (lt) => {
-  inside("day"); kiteStand(lt); put(avo, "town", 1.4, 0, -1.4, 0.3); idle(avo, lt); avo.face({ eyes: "open", mouth: "smile" }); avo.arms[1].rotation.set(-1.4, 0, -0.2);
-  [[p2, -4 + lt * 2.0, 1.4], [p4, -6 + lt * 2.0, 3.0]].forEach(([p, x, z]) => { put(p, "town", x, 0, z, Math.PI / 2); walk(p, lt); p.face(GRUMPY); p.arms[1].rotation.set(-2.5, 0, -0.9); });
-  return [BP(BX("town", 0, 8.5, 0), "🚫💨 風？ いやだ！", 0.6, { kind: "red", size: 42 })];
+// the town freezes
+S(j(31.4), "snow", "morning", 50, snowCam([0, 22, 30], [0, 6, -30], [0, 20, 26], [0, 6, -34]), (lt, d) => {
+  insideS(); const t0 = j(31.4); const k = clamp(lt / 0.9, 0, 1); freeze(k); icicles(k); snowfall("snow", lt, 0, 0, 0, 40, 26, 1.6);
+  return [BP(SB(0, 16, -20), "🥶 凍った！", 0.3, { kind: "red", size: 58 })];
 });
-S(j(27.25), "town", "day", 44, C("town", [0.5, 5.4, 16.5], [0.3, 3.2, -0.5], [0.3, 5.2, 15], [0.3, 3.2, -0.5]), (lt) => {
-  inside("day"); const t0 = j(27.25); kiteStand(lt); const sad = lt > j(30.1) - t0;
-  put(avo, "town", 3.2, 0, -0.8, -0.5); idle(avo, lt); avo.face(sad ? SAD : FLAT); avo.neck.rotation.x = sad ? 0.3 : 0;
-  put(hana, "town", 1.6, 0, 0.6, -0.4, HANAS); idle(hana, lt); hana.face(sad ? ANGRY : FLAT);
-  [[p1, -3.2, 0.4, 0.6], [p3, -1.4, 2.2, 0.5], [p5, -2.6, -1.8, 0.7]].forEach(([p, x, z, ry], i) => { put(p, "town", x, 0, z, ry); laugh(p, lt, i); if (i === 1) point(p, 1); else if (i === 2) p.arms[1].rotation.set(-2.5, 0, -0.9); });
-  return [BP(BX("town", -2.4, 7.4, 0), "😂😂", j(27.69) - t0, { size: 46, life: j(28.25) - j(27.69) }), B(p3, "チヨさん、凧はくさい風でしか飛ばないよ！🤢", j(28.25) - t0, { size: 30 })];
+S(j(32.58), "snow", "morning", 46, snowCam([4, 6, 8], [-10, 9, -6], [3, 6.5, 6], [-10, 10, -8]), (lt) => {
+  insideS(); freeze(1); icicles(1); snowfall("snow", lt, -4, 0, 0, 24, 18);
+  return [BP(SB(-9, 13, -4), "🏢 → 🧊", 0.15, { kind: "gold", size: 54 })];
 });
-// the giant kite that never flew
-S(j(31.35), "town", "day", 50, C("town", [9, 24, -16], [0, 0, -44], [7, 28, -12], [0, 0, -46]), (lt) => {
-  inside("day"); tower(0); kite(0, lt); const t0 = j(31.35);
-  put(avo, "town", -3.0, 0, -32, Math.PI); idle(avo, lt); avo.neck.rotation.x = 0.3; avo.face(lt > j(34.89) - t0 ? SAD : { eyes: "open", mouth: "smile" });
-  put(hana, "town", -1.2, 0, -31.5, Math.PI - 0.2, HANAS); idle(hana, lt); hana.neck.rotation.x = 0.3;
-  return [BP(BX("town", 0, 10, -44), "⚽ サッカー場サイズ", j(33.37) - t0, { kind: "gold", size: 42, life: j(34.89) - j(33.37) }), BP(BX("town", 0, 10, -44), "❌ 一度も飛んでない", j(34.89) - t0, { kind: "red", size: 46 })];
+S(j(33.6), "snow", "morning", 48, snowCam([7, 4, -2], [0, 2.4, -14], [6, 4.2, -4], [0, 2.4, -14]), (lt) => {
+  insideS(); freeze(1); TRAIN.visible = true; TRAIN.position.set(X.snow, 0, -14); TRAIN.rotation.set(0, 0.6, 0); TRAIN.scale.setScalar(1); TRAIN.userData.ic.visible = true;
+  return [BP(SB(0, 6.5, -14), "🚃 → つらら", 0.15, { kind: "gold", size: 52 })];
 });
-// ===== the birthday feast =====
-S(j(36.5), "ext", "day", 44, C("ext", [-70, 125, 300], [0, 108, 0], [-58, 122, 262], [0, 110, 0]), (lt) => {
-  extCommon(); yasStand(); yas.extras.party.visible = true; const t0 = j(36.5); holdPot(yas, FEASTG, 1.7, -0.75, 0.5);
-  const eat = lt > j(40.8) - t0, done = lt > j(41.7) - t0 + 0.4;
-  yas.neck.rotation.x = eat && !done ? 0.3 + Math.sin(lt * 12) * 0.1 : 0; yas.face(done ? { eyes: "happy", mouth: "grin" } : eat ? { eyes: "closed", mouth: Math.sin(lt * 16) > 0 ? "open" : "smile" } : JOY);
-  const top = FEASTG.position.clone().add(V(0, 28, 0));
-  return [BP(headC(yas).add(V(0, 14, 0)), "🎂 サクラの誕生日", j(37.12) - t0, { kind: "gold", size: 40, life: j(38.3) - j(37.12) }), BP(top, "🍠 + 🥚 + 納豆", j(38.32) - t0, { kind: "red", size: 44, life: j(41.68) - j(38.32) }), BP(top, "😋 ひとりで全部！", j(41.68) - t0, { kind: "gold", size: 46 })];
+S(j(34.74), "snow", "morning", 40, snowCam([0, 3.4, 4.6], [0, 1.4, 0], [0, 3.1, 4.0], [0, 1.4, 0]), (lt) => {
+  insideS(); RAMEN.visible = true; RAMEN.position.set(X.snow, 0.0, 0); RAMEN.scale.setScalar(1.2); RAMEN.rotation.set(0, lt * 0.3, 0); RAMEN.userData.ic.visible = lt > 0.35; snowfall("snow", lt, 0, 0, 0, 8, 6, 0.6);
+  return [BP(SB(0, 3.0, 0), "🍜 → 🧊", 0.35, { kind: "gold", size: 52 })];
 });
-// sunday 6am — the ground shakes
-S(j(42.5), "town", "morning", 50, LZ(() => { const base = C("town", [1.5, 6, 17], [0, 4, 0], [1.2, 5.6, 15.5], [0, 4, 0]); return (u) => { const m = base(u); const k = u > 0.6 ? 0.45 : 0.03; m.pos.add(V(Math.sin(u * 211) * k, Math.sin(u * 173) * k, 0)); return m; }; }), (lt) => {
-  inside("day"); tower(0); const t0 = j(42.5), q = lt > j(44.16) - t0;
-  [[p2, -2.6, 0.6, 0.3], [p4, 0, -1.0, 0], [avo, 2.8, 0.6, -0.3]].forEach(([p, x, z, ry], i) => { put(p, "town", x, 0, z, ry); idle(p, lt); if (q) { p.root.rotation.z = Math.sin(lt * 30 + i) * 0.15; p.arms[0].rotation.set(-0.3, 0, 1.3); p.arms[1].rotation.set(-0.3, 0, -1.3); p.face({ eyes: "wide", mouth: "o" }); } else p.face({ eyes: "closed", mouth: "flat" }); });
-  return [BP(BX("town", 0, 10.5, -4), "🕕 日曜 6:00", 0.2, { kind: "red", size: 48, life: j(44.16) - t0 - 0.3 }), BP(BX("town", 0, 10.5, -4), "⚠️ ゆれてる！", j(44.16) - t0 - 0.1, { kind: "red", size: 52 })];
+// the mayor trapped in ice in his underpants
+S(j(36.0), "snow", "morning", 44, snowCam([1.2, 5.0, 10.5], [0, 3.8, 0], [1.0, 4.8, 9.4], [0, 3.8, 0]), (lt) => {
+  insideS(); const t0 = j(36.0); freeze(1); snowfall("snow", lt, 0, 0, 2, 14, 10);
+  put(prefC, "snow", 0, 0, 0, 0.1); prefC.extras.cueca.visible = true; prefC.extras.hat.visible = true; prefC.face({ eyes: "wide", mouth: "o" }); prefC.arms[0].rotation.set(-0.3, 0, 0.9); prefC.arms[1].rotation.set(-0.3, 0, -0.9);
+  ICECUBE.visible = true; ICECUBE.position.set(X.snow, 2.6, 0); ICECUBE.scale.set(4, 5.4, 3); ICECUBE.rotation.set(0, 0.1, 0);
+  return [BP(SB(0, 6.4, 0), "🎩 市長", 0.2, { kind: "red", size: 44, life: j(37.62) - t0 - 0.3 }), BP(SB(0, 6.4, 0), "🩲🧊", j(37.62) - t0, { size: 60 })];
 });
-// typhoon
-S(j(45.15), "town", "morning", 54, shake(C("town", [4, 9, 24], [0, 7, -8], [3, 8, 21], [0, 7, -8]), 0.3), (lt) => {
-  inside("day"); tower(0); vortex(lt, 0, -6, 1.2); wind(lt, 0, 2, 40, 30, 14);
-  [[p1, 0], [p3, 1], [p5, 2], [hana, 3]].forEach(([p, i]) => { const a = lt * 3 + i * 1.6, r = 4 + i * 1.5; put(p, "town", Math.cos(a) * r, 2 + i * 1.8 + Math.sin(lt * 4 + i) * 0.8, -6 + Math.sin(a) * r, a, p === hana ? HANAS : 1); p.root.rotation.z = lt * 4 + i; p.arms[0].rotation.set(-2.8, 0, 0.6); p.arms[1].rotation.set(-2.8, 0, -0.6); p.face({ eyes: "wide", mouth: "open" }); });
-  return [BP(BX("town", 0, 16, -6), "🌀 台風 300 km/h", j(45.5) - j(45.15), { kind: "red", size: 52 })];
+// the idea
+S(j(39.36), "snow", "morning", 40, F(ren, { d: 7, d1: 6.2, yaw: 0.35, dy: 0.1, ly: -1.2 }), (lt) => {
+  insideS(); const t0 = j(39.36); freeze(1); snowfall("snow", lt, 0, 0, 2, 14, 10);
+  put(ren, "snow", 0, 0, 2, 0.4, RENS); idle(ren, lt); ren.face(lt > j(39.8) - t0 ? { eyes: "wide", mouth: "o" } : { eyes: "squint", mouth: "flat" });
+  return [BP(headC(ren).add(V(0, 1.4, 0)), "💡", j(39.8) - t0, { size: 64 })];
 });
-S(j(46.83), "town", "morning", 50, C("town", [3, 5, 14], [0, 8, -20], [3, 6, 13], [0, 16, -22]), (lt, d) => {
-  inside("day"); wind(lt, 0, -14, 45, 30, 20); const k = clamp(lt / d, 0, 1);
-  TRAIN.visible = true; TRAIN.scale.setScalar(1); TRAIN.position.set(X.town + Math.sin(lt * 3) * 2, 1 + k * k * 22, -24 - k * 6); TRAIN.rotation.set(k * 0.8, 0.4 + lt * 2.4, k * 0.5);
-  return [BP(BX("town", 0, 6, -14), "🚇💨 飛んだ！", 0.15, { kind: "gold", size: 52 })];
+// the Dragon Bath, its plug frozen
+S(j(40.72), "snow", "morning", 48, snowCam([4, 6, -42], [0, 12, -84], [3, 5, -50], [0, 9, -84]), (lt) => {
+  insideS(); const t0 = j(40.72); freeze(1); ICECUBE.visible = true; ICECUBE.position.set(X.snow, 1.8, PLUGZ); ICECUBE.scale.set(5.4, 3.6, 5.4);
+  put(ren, "snow", -5.6, 0, -58, Math.PI + 0.3, RENS); put(jii, "snow", -3.4, 0, -58.6, Math.PI + 0.3); [ren, jii].forEach((p) => { idle(p, lt); p.neck.rotation.x = -0.3; });
+  return [BP(SB(0, 22, -84), "🐉 龍の湯", j(42.74) - t0, { kind: "gold", size: 56, life: j(43.9) - j(42.74) }), BP(SB(0, 7, PLUGZ), "🧊 栓が凍った…", j(43.94) - t0, { kind: "red", size: 46 })];
 });
-S(j(47.95), "town", "morning", 46, C("town", [-2.5, 4.6, 17], [0, 2.6, -4], [-2.0, 4.2, 15], [0, 2.6, 1]), (lt) => {
-  inside("day"); wind(lt, 0, 0, 45, 30, 8); const t0 = j(47.95);
-  put(prefC, "town", 0.4, 1.0, -10 + lt * 5.0, 0); prefC.extras.cueca.visible = true; prefC.hips.rotation.x = lt * 9; prefC.hips.position.y = 2.6; prefC.arms[0].rotation.set(-2.6, 0, 0.5); prefC.arms[1].rotation.set(-2.2, 0, -0.7); prefC.face({ eyes: "wide", mouth: "open" });
-  return [BP(BX("town", 0, 7.5, -2), "🎩 市長", 0.2, { kind: "red", size: 44, life: j(48.56) - t0 - 0.3 }), B(prefC, "🩲😱", j(48.56) - t0 - 0.1, { size: 56, low: true })];
+// two hammers: KAN! KAN! BAAN!
+S(j(45.3), "snow", "morning", 44, snowCam([5, 10, PLUGZ - 12], [0, 2.8, PLUGZ + 2.6], [4.6, 9.6, PLUGZ - 11.4], [0, 2.8, PLUGZ + 2.6]), (lt) => {
+  insideS(); const t0 = j(45.3); const hits = [j(46.74), j(47.14), j(47.46)].map((x) => x - t0); const broke = lt > hits[2] + 0.05;
+  if (!broke) { ICECUBE.visible = true; ICECUBE.position.set(X.snow, 1.8, PLUGZ); ICECUBE.scale.set(5.4, 3.6, 5.4); }
+  const sw = (lt2) => { let m = 1; for (const h of hits) { const d = lt2 - h; if (d > -0.25 && d < 0.1) m = Math.min(m, Math.abs(d) / 0.25); } return m; };
+  put(ren, "snow", -2.4, 0, PLUGZ + 3.4, Math.PI - 0.5, RENS); put(jii, "snow", 2.4, 0, PLUGZ + 3.4, Math.PI + 0.5);
+  [ren, jii].forEach((p, i) => { idle(p, lt); const m = sw(lt + i * 0.03); p.arms[1].rotation.set(-0.7 - 2.3 * m, 0, -0.1); p.face({ eyes: "squint", mouth: "open", brows: "angry" }); holdHammer(p, i, HAM[i]); });
+  const res = [BP(SB(0, 7, PLUGZ), "🔨🔨 二人で！", 0.2, { kind: "gold", size: 46, life: hits[0] - 0.3 })];
+  ["カン！", "カン！", "バーン！"].forEach((s, i) => res.push(BP(SB(i === 1 ? 2 : i === 2 ? 0 : -2, 6 + i, PLUGZ), s, hits[i], { kind: i === 2 ? "red" : "", size: 50 + i * 10, life: i === 2 ? 2 : hits[i + 1] - hits[i] })));
+  if (broke) steam(0, PLUGZ, lt, 8, 3, 8, 1.3);
+  return res;
 });
-// ===== the idea =====
-S(j(50.35), "town", "morning", 40, F(hana, { d: 7, d1: 6.2, yaw: 0.35, dy: 0.1, ly: -1.2 }), (lt) => {
-  inside("day"); wind(lt, 0, -14, 40, 20, 6); const t0 = j(50.35);
-  put(hana, "town", 0, 0, 2, 0.4, HANAS); idle(hana, lt); hana.root.rotation.z = Math.sin(lt * 5) * 0.04; hana.face(lt > j(50.88) - t0 ? { eyes: "wide", mouth: "o" } : { eyes: "squint", mouth: "flat" });
-  if (lt > j(53.9) - t0) { hana.face({ eyes: "happy", mouth: "grin" }); point(hana, 1); hana.arms[1].rotation.set(-2.7, 0, -0.3); }
-  return [BP(headC(hana).add(V(0, 1.4, 0)), "💡", j(50.88) - t0, { size: 64, life: j(53.6) - j(50.88) }), B(hana, "🪁 風と一緒に飛ぶ！", j(53.9) - t0, { kind: "gold", size: 40 })];
+// the hot water bursts out
+S(j(48.0), "snow", "morning", 50, snowCam([8, 6, -44], [0, 12, PLUGZ], [9, 7, -40], [0, 16, PLUGZ]), (lt) => {
+  insideS(); const t0 = j(48.0); freeze(1); const h = Math.min(30, lt * 40); GEY.visible = true; GEY.position.set(X.snow, h / 2, PLUGZ); GEY.scale.set(1, h, 1); steam(0, PLUGZ, lt, 8, 5, 26, 1.1);
+  [[ren, -3, -58, RENS], [jii, 3, -58.6, 1]].forEach(([p, x, z, s]) => { put(p, "snow", x, 0, z, Math.PI, s); cheer(p, lt, x); p.neck.rotation.x = -0.6; p.face(JOY); });
+  return [BP(SB(0, 20, PLUGZ), "♨️ 噴き出した！", 0.15, { kind: "gold", size: 52 })];
 });
-// tie the kite to the tower — it doesn't rise
-S(j(55.4), "town", "morning", 48, C("town", [3, 17, -22], [0, 2, -58], [2, 18, -24], [0, 2, -60]), (lt) => {
-  inside("day"); tower(0); wind(lt, 0, -40, 40, 30, 14); const t0 = j(55.4); const fail = lt > j(58.57) - t0;
-  const K = kite(0, lt); K.rotation.x = -Math.PI / 2 + (fail ? Math.abs(Math.sin(lt * 4)) * 0.06 : 0);
-  put(hana, "town", 2.6, 0, -66, Math.PI - 0.4, HANAS); idle(hana, lt);
-  if (!fail) { hana.arms[0].rotation.set(-1.3, 0, 0.3); hana.arms[1].rotation.set(-1.3 + Math.sin(lt * 10) * 0.2, 0, -0.3); hana.face({ eyes: "squint", mouth: "flat" }); } else { hana.face(SAD); hana.neck.rotation.x = 0.3; }
-  line(0, V(X.town + 2.4, 1.2, TZ + 2.4), kiteNose());
-  return [BP(BX("town", 0, 10, -50), "🪢 塔にむすんだ！", j(56.81) - t0, { kind: "green", size: 42, life: j(58.5) - j(56.81) }), BP(BX("town", 0, 10, -50), "😣 上がらない…", j(58.57) - t0, { kind: "red", size: 46 })];
+// steam spreads, the ice melts
+S(j(48.9), "snow", "morning", 52, snowCam([0, 30, 36], [0, 6, -34], [0, 26, 30], [0, 6, -38]), (lt, d) => {
+  insideS(); const t0 = j(48.9); const k = 1 - clamp((lt - (j(50.58) - t0) + 0.6) / (d - 0.4), 0, 1); freeze(k); icicles(k);
+  steam(0, -60, lt, 10, 10, 18, 3); steam(0, -30, lt, 10, 16, 14, 3); steam(0, 0, lt, 10, 16, 12, 3);
+  return [BP(SB(0, 20, -24), "🌫️ 湯気が広がる", 0.2, { size: 44, life: j(50.58) - t0 - 0.3 }), BP(SB(0, 20, -24), "💧 とけていく…", j(50.58) - t0, { kind: "green", size: 48 })];
 });
-// grandma runs with her
-S(j(59.4), "town", "morning", 48, C("town", [7, 4.5, -10], [0, 3, -32], [6, 4.5, -11], [0, 3.5, -30]), (lt, d) => {
-  inside("day"); wind(lt, 0, -24, 40, 30, 12); const t0 = j(59.4); const tp = j(61.21) - t0; const z = -36 + lt * 4.2;
-  const K = kite(lt > tp ? (lt - tp) / (d - tp) * 0.12 : 0, lt);
-  put(hana, "town", 1.0, 0, z, 0, HANAS); walk(hana, lt, 1.8); hana.arms[0].rotation.set(-1.5, 0, 0.2); hana.arms[1].rotation.set(-1.5, 0, -0.2); hana.face({ eyes: "squint", mouth: "open", brows: "angry" });
-  const ga = lt > j(59.9) - t0; put(avo, "town", -1.0, 0, ga ? z + 0.6 : z + 6, ga ? 0 : Math.PI, 0.95); if (ga) { walk(avo, lt + 0.3, 1.8); avo.arms[0].rotation.set(-1.5, 0, 0.2); avo.arms[1].rotation.set(-1.5, 0, -0.2); avo.face({ eyes: "squint", mouth: "grin" }); } else { idle(avo, lt); avo.face(JOY); }
-  hana.root.updateMatrixWorld(true); line(0, handPos(hana, 0), kiteNose(), 0.05);
-  return [BP(BX("town", 0, 9, -24), "💪 二人で！", tp, { kind: "gold", size: 52 })];
+// the mayor comes out all warm: "ごめんなさい"
+S(j(51.7), "snow", "day", 42, snowCam([0.2, 4.8, 9.5], [0.3, 3.2, -0.4], [0.2, 4.6, 8.4], [0.3, 3.2, -0.4]), (lt) => {
+  insideS(); const t0 = j(51.7);
+  put(prefC, "snow", 1.6, 0, -0.6, -0.4); prefC.extras.cueca.visible = true; prefC.extras.hat.visible = true; idle(prefC, lt);
+  const sorry = lt > j(53.76) - t0; prefC.face(sorry ? { eyes: "closed", mouth: "smile", brows: "sad" } : { eyes: "happy", mouth: "smile" }); if (sorry) prefC.neck.rotation.x = 0.45;
+  put(ren, "snow", -1.6, 0, 0.6, 0.4, RENS); idle(ren, lt); ren.face(sorry ? JOY : SMILE);
+  return [B(prefC, "☺️ ぽかぽか", j(52.26) - t0, { size: 42, life: j(53.7) - j(52.26) }), B(prefC, "レンくん、ごめんなさい 🙇", j(53.76) - t0, { kind: "gold", size: 36 })];
 });
-// it rises
-S(j(62.3), "town", "morning", 56, C("town", [8, 6, 16], [0, 18, -34], [8, 8, 14], [0, 44, -26]), (lt, d) => {
-  inside("day"); tower(0); wind(lt, 0, -20, 45, 30, 40); const t0 = j(62.3); kite(0.12 + 0.88 * (lt / d), lt);
-  line(0, TTOP(), kiteNose());
-  [[hana, 1.2, -6, HANAS], [avo, -0.6, -6.6, 0.95]].forEach(([p, x, z, s]) => { put(p, "town", x, 0, z, Math.PI, s); cheer(p, lt, x); p.neck.rotation.x = -0.6; p.face(JOY); });
-  return [BP(BX("town", 0, 12, -14), "🪁 上がった！", j(62.9) - t0, { kind: "gold", size: 52 })];
+// ===== today: the best onsen town in the world =====
+function bathers(lt) { [[p1, -1.6, -20.6, 0.6], [p2, 1.8, -21, -0.5], [p4, 0.2, -24.2, 0.1], [prefC, -2.2, -23.6, 1.2]].forEach(([p, x, z, ry], i) => { put(p, "snow", x, -1.2, z, ry); p.legs[0].rotation.x = p.legs[1].rotation.x = -Math.PI / 2; p.face({ eyes: "happy", mouth: "smile" }); p.arms[0].rotation.set(-0.3, 0, 0.6); p.arms[1].rotation.set(-0.3, 0, -0.6); if (p === prefC) prefC.extras.hat.visible = true; }); }
+S(j(55.0), "snow", "day", 48, snowCam([3, 9, -4], [0, 2, -22], [2, 8, -7], [0, 2, -22]), (lt) => {
+  insideS(); const t0 = j(55.0); steam(-3.2, -48, lt, 5, 3, 8); steam(3.4, -36, lt, 5, 3, 8); bathers(lt);
+  penguin(2.6, -0.4, -23.4, -0.6, lt, 1.1);
+  return [BP(SB(0, 10, -22), "♨️ 世界一の温泉の街", j(55.52) - t0, { kind: "gold", size: 42, life: j(57.84) - j(55.52) }), BP(SB(2.6, 5, -23.4), "🐧 毎日入浴中", j(57.84) - t0, { kind: "green", size: 46 })];
 });
-// it holds the whole city
-S(j(64.4), "town", "morning", 52, C("town", [40, 48, 62], [0, 30, -36], [36, 46, 56], [0, 32, -38]), (lt) => {
-  inside("day"); tower(0); wind(lt, 0, -10, 45, 30, 40); const t0 = j(64.4); kite(1, lt); line(0, TTOP(), kiteNose());
-  wobble(Math.max(0, 1 - lt / 1.0) * 2, Math.max(0, 1 - lt / 1.0));
-  return [BP(BX("town", 0, 42, -30), "🏙️ 街ごとセーフ！", j(65.1) - t0, { kind: "green", size: 50 })];
-});
-// the mayor hangs from the line: "ごめんなさい"
-S(j(66.15), "town", "morning", 46, C("town", [10, TOPY + 3.5, -57], [0.5, TOPY + 2, -65], [9, TOPY + 3.5, -57.5], [0.5, TOPY + 2, -65]), (lt) => {
-  inside("day"); tower(0); kite(1, lt, 0.3); const A = TTOP(), Bk = kiteNose(); line(0, A, Bk); const t0 = j(66.15);
-  const P = A.clone().lerp(Bk, 0.12); put(prefC, "town", P.x - X.town, P.y - 2.75, P.z, Math.PI / 2 - 0.5); prefC.extras.cueca.visible = true; prefC.arms[0].rotation.set(-3.0, 0, 0.1); prefC.arms[1].rotation.set(-3.0, 0, -0.1); prefC.root.rotation.z = Math.sin(lt * 2) * 0.08; prefC.legs[0].rotation.x = Math.sin(lt * 3) * 0.3; prefC.legs[1].rotation.x = -Math.sin(lt * 3) * 0.3;
-  const sorry = lt > j(69.74) - t0; prefC.face(sorry ? { eyes: "closed", mouth: "smile", brows: "sad" } : { eyes: "wide", mouth: "wobble" }); if (sorry) prefC.neck.rotation.x = 0.4;
-  put(avo, "town", 0.8, TOPY + 0.25, TZ + 1.0, 0.9); idle(avo, lt); avo.face(sorry ? JOY : FLAT); put(hana, "town", -0.8, TOPY + 0.25, TZ + 1.8, 1.1, HANAS); idle(hana, lt); hana.face(sorry ? JOY : SMILE);
-  return [B(prefC, "👀…", j(67.66) - t0, { size: 40, life: j(69.7) - j(67.66) }), B(prefC, "ごめんなさい 🙇", j(69.74) - t0, { kind: "gold", size: 40 })];
-});
-// ===== today: the kite festival =====
-S(j(70.5), "town", "day", 50, C("town", [3, 5, 22], [0, 16, -20], [2, 5.5, 18], [0, 20, -24]), (lt) => {
-  inside("day"); tower(0); festival(lt); kite(1, lt); line(0, TTOP(), kiteNose()); const t0 = j(70.5);
-  PEOPLE.forEach((p, i) => { put(p, "town", -3 + i * 1.5, 0, 6 - i * 2.6, Math.PI); cheer(p, lt, i); p.neck.rotation.x = -0.5; p.face(JOY); });
-  return [BP(BX("town", 0, 14, -6), "🪁 世界一の凧祭り", j(71.9) - t0, { kind: "gold", size: 46, life: j(73.58) - j(71.9) }), BP(BX("town", 0, 14, -6), "📅 毎週日曜日", j(73.58) - t0, { kind: "green", size: 48 })];
-});
-S(j(74.65), "ext", "day", 40, C("ext", [40, 148, 200], [0, 138, 0], [34, 146, 180], [0, 140, 0]), (lt) => {
-  extCommon(); yasStand(); const t0 = j(74.65); idle(yas, lt, 0.4); yas.face(lt > j(76.4) - t0 ? { eyes: "happy", mouth: "smile" } : { eyes: "closed", mouth: "smile" });
+S(j(59.36), "ext", "day", 40, C("ext", [40, 148, 200], [0, 138, 0], [34, 146, 180], [0, 140, 0]), (lt) => {
+  extCommon(); yasStand(); const t0 = j(59.36); idle(yas, lt, 0.4); yas.extras.beanie.visible = true; yas.face(lt > j(60.6) - t0 ? { eyes: "happy", mouth: "smile" } : { eyes: "closed", mouth: "smile" });
   yas.arms[1].rotation.set(-0.6, 0, -0.55); yas.neck.rotation.z = Math.sin(lt * 2) * 0.05;
-  return [B(yas, "ゆで卵のせいだよ 😇", j(76.5) - t0, { size: 42 })];
+  return [B(yas, "ちょっと寒かっただけ 😇", j(60.16) - t0, { size: 40 })];
 });
 // ===== CTA =====
-S(j(77.55), "town", "day", 48, C("town", [13, TOPY + 5, TZ + 4], [1.5, TOPY + 4, TZ + 0.5], [11.5, TOPY + 4.8, TZ + 3.6], [1.5, TOPY + 4, TZ + 0.5]), (lt) => {
-  inside("day"); tower(0); kite(1, lt); line(0, TTOP(), kiteNose()); const t0 = j(77.55);
-  put(hana, "town", 1.8, TOPY + 0.25, TZ + 1.6, Math.PI / 2 - 0.2, HANAS); laugh(hana, lt); put(avo, "town", 1.6, TOPY + 0.25, TZ - 0.8, Math.PI / 2 - 0.1); idle(avo, lt); avo.face(JOY);
-  if (lt > j(78.26) - t0) { wave(hana, lt); wave(avo, lt, -1); }
-  return [BP(BX("town", 1.6, TOPY + 1.2, TZ + 0.5), "チャンネル登録 🔔", j(78.26) - t0, { kind: "red", size: 54 }), BP(BX("town", 1.6, TOPY + 7, TZ + 0.5), "😂", 0.2, { size: 56, life: j(78.26) - t0 - 0.3 })];
+S(j(61.36), "snow", "day", 44, snowCam([0.6, 4.4, -12.6], [0, 1.8, -21], [0.4, 4.2, -13.6], [0, 1.8, -21]), (lt) => {
+  insideS(); const t0 = j(61.36);
+  [[ren, -1.4, -20.4, 0.2, RENS], [jii, 1.4, -21, -0.2, 1]].forEach(([p, x, z, ry, s]) => { put(p, "snow", x, -1.1 * s, z, ry, s); p.legs[0].rotation.x = p.legs[1].rotation.x = -Math.PI / 2; p.face(JOY); });
+  penguin(0, -0.3, -23.2, 0, lt, 1.0);
+  if (lt > 0.25) { wave(ren, lt); wave(jii, lt, -1); }
+  return [BP(SB(0, 5.2, -21), "チャンネル登録 🔔", 0.25, { kind: "red", size: 54 })];
 });
 // ---------------- captions + bubbles ----------------
 const groups = [];
