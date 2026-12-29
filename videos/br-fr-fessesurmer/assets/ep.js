@@ -675,7 +675,7 @@ const SHOP = prop(new THREE.Group());
 { const b = rbm(16, 11, 10, sm("#f8c7d8"), 0.2); b.position.y = 5.5; SHOP.add(b); const rf = rbm(16.6, 0.6, 10.6, sm("#e84393"), 0.1); rf.position.y = 11.2; SHOP.add(rf);
   const sg = mesh(new THREE.PlaneGeometry(11, 2), sm("#fff", { map: signT("SHOPPING", "#e84393", "#ffffff") }), false); sg.position.set(0, 9.2, 5.06); SHOP.add(sg);
   const gl = mesh(new THREE.PlaneGeometry(12, 6), glassDay, false); gl.position.set(0, 3.2, 5.04); SHOP.add(gl);
-  const shT = cvTex(256, 128, (g, w, h) => { g.fillStyle = "#a9b0b8"; g.fillRect(0, 0, w, h); g.fillStyle = "#8a9098"; for (let y = 0; y < h; y += 10) g.fillRect(0, y, w, 3); g.fillStyle = "#c0392b"; g.fillRect(w / 2 - 70, h / 2 - 22, 140, 44); g.fillStyle = "#fff"; g.font = "bold 28px sans-serif"; g.textAlign = "center"; g.fillText("FECHADO", w / 2, h / 2 + 10); });
+  const shT = cvTex(256, 128, (g, w, h) => { g.fillStyle = "#a9b0b8"; g.fillRect(0, 0, w, h); g.fillStyle = "#8a9098"; for (let y = 0; y < h; y += 10) g.fillRect(0, y, w, 3); g.fillStyle = "#c0392b"; g.fillRect(w / 2 - 70, h / 2 - 22, 140, 44); g.fillStyle = "#fff"; g.font = "bold 28px sans-serif"; g.textAlign = "center"; g.fillText("FERMÉ", w / 2, h / 2 + 10); });
   const shut = mesh(new THREE.BoxGeometry(12.4, 6.4, 0.2), sm("#fff", { map: shT, metalness: 0.3 })); shut.position.set(0, 9.6, 5.2); SHOP.add(shut); SHOP.userData.shut = shut; }
 function shop(x, y, z, closeK = 0) { SHOP.visible = true; SHOP.position.set(X.town + x, y, z); SHOP.rotation.set(0, 0, 0); const k_ = clamp(closeK, 0, 1); SHOP.userData.shut.scale.y = Math.max(k_, 0.001); SHOP.userData.shut.position.y = 6.4 - 3.2 * k_; }
 // ---------- debris + wind ----------
@@ -785,7 +785,7 @@ function mkBottleBoat() { const g = new THREE.Group(); const bg = new THREE.Caps
   for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const b = mesh(bg, bottleM[(i + row) % 3], false); b.rotation.x = Math.PI / 2; b.position.set(s * (0.9 + row * 0.42), 0.3 + row * 0.12, -3.6 + i * 0.9); g.add(b); }
   const d = rbm(2.4, 0.18, 7.6, sm("#c8a06a"), 0.05); d.position.y = 0.7; g.add(d);
   const m = mesh(new THREE.CylinderGeometry(0.08, 0.1, 6, 8), sm("#8a5a2a")); m.position.set(0, 3.7, 0.6); g.add(m);
-  const sT = cvTex(256, 256, (c_, w, h) => { c_.fillStyle = "#fff"; c_.fillRect(0, 0, w, h); c_.fillStyle = "#16a34a"; c_.fillRect(0, h * 0.78, w, h * 0.22); c_.fillStyle = "#1f4fd1"; c_.font = "bold 64px sans-serif"; c_.textAlign = "center"; c_.fillText("DAVI", w * 0.42, h * 0.55); c_.font = "48px sans-serif"; c_.fillText("♻️", w * 0.42, h * 0.3); });
+  const sT = cvTex(256, 256, (c_, w, h) => { c_.fillStyle = "#fff"; c_.fillRect(0, 0, w, h); c_.fillStyle = "#16a34a"; c_.fillRect(0, h * 0.78, w, h * 0.22); c_.fillStyle = "#1f4fd1"; c_.font = "bold 64px sans-serif"; c_.textAlign = "center"; c_.fillText("LUCAS", w * 0.42, h * 0.55); c_.font = "48px sans-serif"; c_.fillText("♻️", w * 0.42, h * 0.3); });
   const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(0, 5); sh.lineTo(3, 0); sh.lineTo(0, 0);
   const sg = new THREE.ShapeGeometry(sh); { const uv = sg.attributes.uv, p = sg.attributes.position; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 3, p.getY(i) / 5); }
   const sl = mesh(sg, sm("#fff", { map: sT, side: THREE.DoubleSide }), false); sl.position.set(0.1, 1.0, 0.6); sl.rotation.y = -Math.PI / 2; g.add(sl);
@@ -911,15 +911,15 @@ S(c("quand", 2) - 0.1, "bay", "day", 50, shake(bayCam([0, 7, -16], [0, 6, -70], 
 });
 // summer
 S(c("mais", 1) - 0.1, "ext", "day", 44, C("ext", [70, 125, 300], [0, 105, 0], [58, 122, 262], [0, 108, 0]), (lt) => {
-  extCommon(); yasStand(); const t0 = c("mais", 1) - 0.1; idle(yas, lt, 0.4); const sum = lt > c("lete", 1) - t0 - 0.1; yas.extras.shades.visible = sum; yas.face(sum ? { eyes: "open", mouth: "smirk" } : SMILE);
+  extCommon(); yasStand(); const t0 = c("mais", 1) - 0.1; idle(yas, lt, 0.4); const sum = lt > c("l'ete", 1) - t0 - 0.1; yas.extras.shades.visible = sum; yas.face(sum ? { eyes: "open", mouth: "smirk" } : SMILE);
   if (sum) { yas.arms[1].rotation.set(-0.4, 0, -0.5); }
-  return [BP(headC(yas).add(V(0, 14, 0)), "☀️ L'ÉTÉ", c("lete", 1) - t0, { kind: "gold", size: 54 })];
+  return [BP(headC(yas).add(V(0, 14, 0)), "☀️ L'ÉTÉ", c("l'ete", 1) - t0, { kind: "gold", size: 54 })];
 });
 // she sits in the sea (outside world beach)
 function yasBeach(y, z, legs, ry = 0) { put(yas, "beach", 0, y, z, ry, GS); yas.legs[0].rotation.x = yas.legs[1].rotation.x = -Math.PI / 2 * legs; }
 const SITY = (0.47 - 2) * GS + 0.12 * GS;
-S(c("lete", 2) - 0.1, "beach", "day", 50, C("beach", [80, 40, 150], [0, 52, -150], [66, 36, 128], [0, 48, -150]), (lt) => {
-  extCommon(); const t0 = c("lete", 2) - 0.1; yas.extras.shades.visible = true; const ts = c("sassoit", 1) - t0; const k = eio(clamp((lt - ts + 0.2) / 0.6, 0, 1));
+S(c("l'ete", 2) - 0.1, "beach", "day", 50, C("beach", [80, 40, 150], [0, 52, -150], [66, 36, 128], [0, 48, -150]), (lt) => {
+  extCommon(); const t0 = c("l'ete", 2) - 0.1; yas.extras.shades.visible = true; const ts = c("s'assoit", 1) - t0; const k = eio(clamp((lt - ts + 0.2) / 0.6, 0, 1));
   yasBeach(lerp(0, SITY, k), -150, k); yas.face(k > 0.9 ? { eyes: "happy", mouth: "grin" } : { eyes: "open", mouth: "smile" }); if (k < 0.1) walk(yas, lt, 0.5);
   splash("beach", 0, 0, -150, (lt - ts - 0.2) / 1.2, 2.2);
   return [BP(headC(yas).add(V(0, 24, 0)), "🏖️ plage", c("plage", 2) - t0, { size: 46, life: ts - (c("plage", 2) - t0) }), BP(headC(yas).add(V(0, 24, 0)), "🌊 assise dans la mer !", ts, { kind: "gold", size: 50 })];
@@ -940,7 +940,7 @@ S(c("a", 4) - 0.1, "bay", "day", 44, bayCam([15, 5.2, -35], [14.5, 3.4, -19], [1
   [[p1, 15.5, -21.5, Math.PI + 0.6], [p3, 17.5, -20, Math.PI + 0.5], [p5, 16.5, -23, Math.PI + 0.7]].forEach(([p, x, z, ry], i) => { put(p, "bay", x, 0, z, ry, 0.82); laugh(p, lt, i); if (i === 1) point(p, 1); else if (i === 2) p.arms[1].rotation.set(-2.5, 0, -0.9); });
   return [BP(BB(15, 6.2, -21), "😂😂", c("tout", 1) - t0, { size: 46, life: c("lucas", 2) - c("tout", 1) }), B(p3, "Lucas, un bateau à Fesse-sur-Mer ? Ici y a jamais d'eau ! 😂", c("lucas", 2) - t0, { size: 30 })];
 });
-S(c("jusqua", 1) - 0.1, "bay", "day", 40, F(davi, { d: 6.6, d1: 5.8, yaw: -0.3, dy: 0.1, ly: -1.0 }), (lt) => {
+S(c("jusqu'a", 1) - 0.1, "bay", "day", 40, F(davi, { d: 6.6, d1: 5.8, yaw: -0.3, dy: 0.1, ly: -1.0 }), (lt) => {
   insideB(); davis(davi, -28.6, -25, 0.3); idle(davi, lt); davi.face({ eyes: "squint", mouth: "flat", brows: "angry" }); davi.neck.rotation.x = -0.15;
   return [B(davi, "📅 … samedi", 0.25, { kind: "red", size: 44 })];
 });
@@ -960,7 +960,7 @@ S(c("a", 8) - 0.1, "bay", "day", 46, bayCam([18, 4.5, -34], [36, 24, -80], [21, 
   return [BP(BB(36, 40, -80), "🕒 15:00", 0.15, { kind: "red", size: 48, life: c("allume", 1) - t0 - 0.3 }), BP(BB(36, 40, -80), "🚨 allumé tout seul !", c("allume", 1) - t0, { kind: "gold", size: 44 })];
 });
 // water through the tunnel
-S(c("leau", 1) - 0.1, "ext", "day", 62, C("ext", [0, -303, 60], [0, -304, -40], [0, -303, 52], [0, -304, -40]), (lt) => {
+S(c("l'eau", 1) - 0.1, "ext", "day", 62, C("ext", [0, -303, 60], [0, -304, -40], [0, -303, 52], [0, -304, -40]), (lt) => {
   extCommon(); trafficTunnel(lt + 2); WALLW.visible = true; WALLW.position.set(X.ext, -304, -140 + lt * 120 - 100);
   return [BP(BX("ext", 0, -297, 10), "🌊 L'EAU !", 0.2, { kind: "red", size: 54 })];
 });
@@ -990,8 +990,8 @@ S(c("et", 4) - 0.1, "bay", "day", 44, bayCam([-3, 9, -31], [-4.5, 6.6, -19], [1,
   return [BP(BB(x, h + 5.4, -19), "🎩 le maire", c("maire", 1) - t0, { kind: "red", size: 44, life: c("bouee", 1) - c("maire", 1) }), BP(BB(x, h + 5.4, -19), "🦆 bouée canard !", c("bouee", 1) - t0, { kind: "gold", size: 46 })];
 });
 // Davi runs to the port
-S(c("jai", 1) - 0.1, "bay", "day", 48, LZ(() => (u) => { const h_ = headC(davi); return { pos: h_.clone().add(V(8, 2.2, 3)), look: h_.clone().add(V(-0.5, -1.0, -2.5)) }; }), (lt) => {
-  insideB(); const t0 = c("jai", 1) - 0.1; flood(0.9);
+S(c("j'ai", 1) - 0.1, "bay", "day", 48, LZ(() => (u) => { const h_ = headC(davi); return { pos: h_.clone().add(V(8, 2.2, 3)), look: h_.clone().add(V(-0.5, -1.0, -2.5)) }; }), (lt) => {
+  insideB(); const t0 = c("j'ai", 1) - 0.1; flood(0.9);
   const z = Math.max(-62, -32 - lt * 9); davis(davi, -30, -32 - Math.min(lt, 3.3) * 9.2 * 0 + 0 + (z + 32), Math.PI); davi.root.position.y = 1.45; if (z > -62) walk(davi, lt, 1.9); else { idle(davi, lt); davi.arms[1].rotation.set(-2.7, 0, -0.3); } davi.face({ eyes: "squint", mouth: "open", brows: "angry" });
   boatAt(-25.4, 0.9, -66, 0, 1.6, lt);
   return [BP(BB(-30, 6, -46), "⚓ port", c("port", 2) - t0, { size: 42, life: c("mille", 1) - c("port", 2) }), BP(BB(-25.4, 9, -66), "♻️ 1 000 bouteilles", c("mille", 1) - t0, { kind: "gold", size: 44 })];
@@ -1015,10 +1015,10 @@ S(c("mon", 3) - 0.1, "bay", "day", 46, bayCam([-20, 9, -36], [-26, 6, -21], [-12
 S(c("on", 1) - 0.1, "bay", "day", 50, bayCam([12, 13, -42], [4, 6, -21], [10, 12.5, -40], [4, 6, -21]), (lt) => {
   insideB(); const t0 = c("on", 1) - 0.1; const h = 6; flood(h); farol(true, lt); boatAt(4, h, -21, Math.PI / 2, 1.6, lt);
   putOn(davi, 0, 2.4, 0, LARS); davi.face(JOY); putOn(pai, 0, -2.6, 0); pai.face(JOY);
-  const on = [[p1, -0.6, 0.6, "escola"], [p3, 0.6, 0.6, "escola"], [p4, -0.6, -0.8, "padaria"], [p5, 0.6, -0.8, "padaria"]];
-  on.forEach(([p, x, z, w]) => { if (lt > c(w, w === "escola" ? 2 : 1) - t0) { putOn(p, x, z, Math.PI / 2, 0.85); cheer(p, lt, x); p.face(JOY); } });
+  const on = [[p1, -0.6, 0.6, "l'ecole"], [p3, 0.6, 0.6, "l'ecole"], [p4, -0.6, -0.8, "boulangerie"], [p5, 0.6, -0.8, "boulangerie"]];
+  on.forEach(([p, x, z, w]) => { if (lt > c(w, w === "l'ecole" ? 2 : 1) - t0) { putOn(p, x, z, Math.PI / 2, 0.85); cheer(p, lt, x); p.face(JOY); } });
   if (lt > c("maire", 2) - t0) { const up = clamp((lt - (c("maire", 2) - t0)) / 0.8, 0, 1); putOn(pref, 0, 1.2, -Math.PI / 2); pref.root.position.y -= (1 - up) * 2.5; pref.root.position.z -= (1 - up) * 2; pref.extras.hat.visible = true; pref.face({ eyes: "wide", mouth: "o" }); pref.arms[0].rotation.set(-2.6, 0, 0.3); pref.arms[1].rotation.set(-2.6, 0, -0.3); }
-  return [BP(BB(14, 20, -12), "🏫 ✅", c("lecole", 2) - t0, { kind: "green", size: 46 }), BP(BB(-14, 20, -12), "🥖 ✅", c("boulangerie", 1) - t0, { kind: "green", size: 46 }), BP(BB(4, 12, -21), "🎩 ✅", c("maire", 2) - t0, { kind: "gold", size: 46 })];
+  return [BP(BB(14, 20, -12), "🏫 ✅", c("l'ecole", 2) - t0, { kind: "green", size: 46 }), BP(BB(-14, 20, -12), "🥖 ✅", c("boulangerie", 1) - t0, { kind: "green", size: 46 }), BP(BB(4, 12, -21), "🎩 ✅", c("maire", 2) - t0, { kind: "gold", size: 46 })];
 });
 // the wet mayor apologizes
 S(c("il", 5) - 0.1, "bay", "day", 40, LZ(() => F(pref, { d: 5.6, d1: 5.0, yaw: 0.5, dy: 0.15, ly: -1.1 })), (lt) => {
@@ -1029,8 +1029,8 @@ S(c("il", 5) - 0.1, "bay", "day", 40, LZ(() => F(pref, { d: 5.6, d1: 5.0, yaw: 0
   return [B(pref, "💧💧", 0.3, { size: 40, life: c("pardon", 1) - t0 - 0.4 }), B(pref, "Pardon, Lucas 🙇", c("pardon", 1) - t0, { kind: "gold", size: 42 })];
 });
 // ===== today: gondolas, water taxis, the regatta =====
-S(c("aujourdhui", 1) - 0.1, "bay", "day", 48, bayCam([9, 6.5, -36], [0, 2.4, -18], [7, 6.2, -33], [0, 2.4, -18]), (lt) => {
-  insideB(); const t0 = c("aujourdhui", 1) - 0.1; flood(1.4);
+S(c("aujourd'hui", 1) - 0.1, "bay", "day", 48, bayCam([9, 6.5, -36], [0, 2.4, -18], [7, 6.2, -33], [0, 2.4, -18]), (lt) => {
+  insideB(); const t0 = c("aujourd'hui", 1) - 0.1; flood(1.4);
   GONDS.forEach((g, i) => { g.visible = true; g.position.set(X.bay - 10 + i * 9 + lt * 1.5 * (i % 2 ? -1 : 1), 1.3 + Math.sin(lt * 2 + i) * 0.08, -16 - (i % 2) * 6); g.rotation.set(0, Math.PI / 2, 0); });
   [[p1, 0], [p4, 1], [p2, 2]].forEach(([p, i]) => { const g = GONDS[i]; put(p, "bay", g.position.x - X.bay, 1.25, g.position.z, Math.PI / 2 + (i % 2 ? Math.PI : 0)); idle(p, lt); p.face(JOY); p.arms[1].rotation.set(-1.0 + Math.sin(lt * 2 + i) * 0.3, 0, -0.2); });
   TAXI.visible = true; TAXI.position.set(X.bay + 10 - lt * 3, 1.0, -10.5); TAXI.rotation.set(0, -Math.PI / 2, Math.sin(lt * 2) * 0.03);
@@ -1042,9 +1042,9 @@ S(c("plus", 1) - 0.15, "bay", "day", 50, bayCam([-6, 30, -18], [6, 0, -80], [-3,
   return [BP(BB(4, 18, -76), "⛵ PLUS GRANDE RÉGATE DU MONDE", c("regate", 1) - t0, { kind: "gold", size: 42 })];
 });
 S(c("et", 10) - 0.1, "ext", "day", 40, C("ext", [40, 148, 200], [0, 138, 0], [34, 146, 180], [0, 140, 0]), (lt) => {
-  extCommon(); yasStand(); const t0 = c("et", 10) - 0.1; idle(yas, lt, 0.4); yas.extras.shades.visible = lt < c("elle", 3) - t0; yas.face(lt > c("cetait", 1) - t0 ? { eyes: "happy", mouth: "smile" } : { eyes: "closed", mouth: "smile" });
+  extCommon(); yasStand(); const t0 = c("et", 10) - 0.1; idle(yas, lt, 0.4); yas.extras.shades.visible = lt < c("elle", 3) - t0; yas.face(lt > c("c'etait", 1) - t0 ? { eyes: "happy", mouth: "smile" } : { eyes: "closed", mouth: "smile" });
   yas.arms[1].rotation.set(-0.6, 0, -0.55); yas.neck.rotation.z = Math.sin(lt * 2) * 0.05;
-  return [B(yas, "🤔 Et Chloé ?", 0.2, { size: 40, life: c("cetait", 1) - t0 - 0.4 }), B(yas, "C'était juste un petit plongeon 😇", c("cetait", 1) - t0, { size: 40 })];
+  return [B(yas, "🤔 Et Chloé ?", 0.2, { size: 40, life: c("c'etait", 1) - t0 - 0.4 }), B(yas, "C'était juste un petit plongeon 😇", c("c'etait", 1) - t0, { size: 40 })];
 });
 // ===== CTA =====
 S(c("abonnetoi", 1) - 0.1, "bay", "day", 46, bayCam([12, 6.5, -64], [26, 3.5, -74], [13.5, 6.2, -65], [26, 3.5, -74]), (lt) => {
