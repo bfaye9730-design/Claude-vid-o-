@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "historyId": "22d125f1-eb88-4283-bf19-947a2b3300fc",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/22d125f1-eb88-4283-bf19-947a2b3300fc/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "91ba591a59ed0b60bc151a85b706018cf76a051ca41f15ca3f4e63244b378882",
+      "content": "/root/.cache/hyperframes/history/22d125f1-eb88-4283-bf19-947a2b3300fc/blobs/91/91ba591a59ed0b60bc151a85b706018cf76a051ca41f15ca3f4e63244b378882"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/22d125f1-eb88-4283-bf19-947a2b3300fc/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "f1850125a8fd69d7194e13cc34bf01c58f175657a47d7499af5a57534889fd6b",
+      "content": "/root/.cache/hyperframes/history/22d125f1-eb88-4283-bf19-947a2b3300fc/blobs/f1/f1850125a8fd69d7194e13cc34bf01c58f175657a47d7499af5a57534889fd6b"
+    },
+    "assets/NotoSansJP.ttf": {
+      "hash": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+      "content": "/root/.cache/hyperframes/history/22d125f1-eb88-4283-bf19-947a2b3300fc/blobs/c2/c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "a20edba7-8926-4a35-92aa-27f4eb04df70-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "a20edba7-8926-4a35-92aa-27f4eb04df70-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-jp-oshiripolis/cover/916/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798520233213,
+        "contentHash": "9f5867843b333590bac1debd3d33128b6b39d77af62d49e7d93bd8c1a3a9f6fe",
+        "revision": null,
+        "inputFingerprint": "977ceb772948d1886da418a64c40f23b72f9f3049ca56be88bd04beba123aea3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
