@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "historyId": "37748902-5e39-4642-b475-b5430221ea8b",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/Montserrat.ttf": {
+      "hash": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "content": "/root/.cache/hyperframes/history/37748902-5e39-4642-b475-b5430221ea8b/blobs/0f/0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    "assets/bg.png": {
+      "hash": "eb478c34586aa65c7c41124c2bc390db08e8c80151b52b8ca73d0eea8cae6219",
+      "content": "/root/.cache/hyperframes/history/37748902-5e39-4642-b475-b5430221ea8b/blobs/eb/eb478c34586aa65c7c41124c2bc390db08e8c80151b52b8ca73d0eea8cae6219"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/37748902-5e39-4642-b475-b5430221ea8b/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "index.html": {
+      "hash": "37b2439b5b0be6d345c568c7c32ecd26e6c63770e69ca4281ccd51a40b7d9e91",
+      "content": "/root/.cache/hyperframes/history/37748902-5e39-4642-b475-b5430221ea8b/blobs/37/37b2439b5b0be6d345c568c7c32ecd26e6c63770e69ca4281ccd51a40b7d9e91"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "54490334-4df5-4af6-82ad-323a502237ea-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "54490334-4df5-4af6-82ad-323a502237ea-0",
+        "image": "/home/user/Claude-vid-o-/videos/br-noite-sem-fim/cover/34/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1440,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798679260864,
+        "contentHash": "a1447393dd029f4e2b28e2222ba20e80baaaeca8f5a4965bb0057484c92b2a90",
+        "revision": null,
+        "inputFingerprint": "8eba8990ba828bbe0e4e04046fcb94c3681373b0a5a69ee3ce1c5148517fb341",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
