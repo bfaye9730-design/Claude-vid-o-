@@ -6,6 +6,14 @@ const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const view = $('#view');
 const PAYS = [['Français-France', 'French from France', 'fr'], ['Portugais-Brésil', 'Brazilian Portuguese', 'pt'], ['Espagnol-Mexique', 'Mexican Spanish', 'es'], ['Espagnol-Espagne', 'Spanish from Spain', 'es'], ['Anglais-États-Unis', 'American English', 'en'], ['Anglais-Angleterre', 'British English', 'en']];
+const SERVICES = {
+  claude: { nom: 'Claude', role: 'Écrit l’histoire et analyse ta vidéo de référence.', url: 'https://platform.claude.com', debut: 'sk-ant-' },
+  openai: { nom: 'ChatGPT', role: 'Crée les images et écoute les paroles de ta vidéo de référence.', url: 'https://platform.openai.com/api-keys', debut: 'sk-' },
+  grok: { nom: 'Grok', role: 'Crée les vidéos à partir des images.', url: 'https://console.x.ai', debut: 'xai-' },
+};
+let cles = {};
+try { cles = JSON.parse(localStorage.getItem('pulpe-cles')) || {}; } catch { /* stockage indisponible */ }
+const headers = (k = cles) => Object.fromEntries(Object.entries(k).map(([n, v]) => [`x-cle-${n}`, v]));
 let etat = {}, P = null, have = new Set(), urls = new Map();
 
 /* ---------- Petits outils ---------- */
@@ -17,9 +25,9 @@ function confirmBox(title, text, yes) {
   d.returnValue = 'non'; d.showModal();
   return new Promise((ok) => d.addEventListener('close', () => ok(d.returnValue === 'oui'), { once: true }));
 }
-async function api(method, url, body, raw) {
+async function api(method, url, body, raw, k) {
   let r;
-  try { r = await fetch(url, { method, headers: body && !raw ? { 'content-type': 'application/json' } : {}, body: raw ? body : body && JSON.stringify(body) }); } catch { const e = new Error('Pas de connexion au serveur.'); e.offline = true; throw e; }
+  try { r = await fetch(url, { method, headers: { ...headers(k), ...(body && !raw ? { 'content-type': 'application/json' } : {}) }, body: raw ? body : body && JSON.stringify(body) }); } catch { const e = new Error('Pas de connexion au serveur.'); e.offline = true; throw e; }
   if (!r.ok) {
     const d = await r.json().catch(() => ({}));
     if (r.status === 401 && !url.endsWith('connexion')) { etat.connecte = false; route(); }
@@ -312,7 +320,7 @@ async function grab(file) {
 /* ---------- Accueil, connexion ---------- */
 async function home() {
   const list = (await store.allProjects()).sort((a, b) => b.at - a.at);
-  view.innerHTML = `<section class="hero"><h1>Tes mini-séries de fruits, de l'idée à l'épisode</h1><p>Claude écrit, ChatGPT dessine, Grok anime.</p><button class="go" id="new">Nouvel épisode</button></section><div class="stack">${list.length ? '<h2>Mes épisodes</h2>' : ''}
+  view.innerHTML = `<section class="hero"><h1>Tes mini-séries de fruits, de l'idée à l'épisode</h1><p>Claude écrit, ChatGPT dessine, Grok anime.</p><button class="go" id="new">Nouvel épisode</button></section><div class="stack">${Object.keys(SERVICES).every((k) => etat[k]) ? '' : `<div class="auto"><b>Mode démo${Object.keys(SERVICES).some((k) => etat[k]) ? ' pour une partie' : ''}</b><p>${esc(Object.keys(SERVICES).filter((k) => !etat[k]).map((k) => SERVICES[k].nom).join(', '))} : pas encore connecté. Connecte tout pour créer de vrais épisodes.</p><div><a class="btn" style="text-decoration:none" href="#connexions">Connecter mes comptes</a></div></div>`}${list.length ? '<h2>Mes épisodes</h2>' : ''}
   ${list.map((p) => `<div class="row" style="flex-wrap:nowrap"><button class="proj" data-open="${p.id}"><i></i><span><b>${esc(p.story?.title || 'Histoire en cours')}</b>Épisode ${p.episode}, ${esc(p.locale)}</span></button><button data-del="${p.id}" style="flex:none;padding:10px 12px;font-size:14px">Supprimer</button></div>`).join('')}
   <p class="mute">Tes épisodes sont gardés sur cet appareil. Enregistre tes vidéos dans tes photos dès qu'elles sont prêtes.</p></div>`;
   $('#new').onclick = () => (location.hash = 'nouveau');
@@ -322,9 +330,32 @@ function login() {
   view.innerHTML = `<form class="stack" style="max-width:380px;margin:10vh auto"><h1>Connexion</h1><label>Mot de passe de l'application<input type="password" id="pw" autocomplete="current-password" required></label><button class="go">Entrer</button><p class="err" id="pe"></p></form>`;
   $('form', view).onsubmit = async (e) => { e.preventDefault(); try { await api('POST', '/api/connexion', { motDePasse: $('#pw').value }); await boot(); } catch (x) { $('#pe').textContent = x.message; } };
 }
+/* ---------- Connexions : Claude, ChatGPT, Grok ---------- */
+function connexions() {
+  P = null;
+  view.innerHTML = `<div class="stack"><h1>Connexions</h1><p>Connecte les trois services avec une clé API. La clé se crée sur leur site et se paie à l'utilisation, à part de ton abonnement.</p></div>
+  ${Object.entries(SERVICES).map(([k, x]) => { const on = etat[k], fixe = !cles[k] && etat.serveur?.includes(k); return `<section class="scene" data-service="${k}"><div class="row" style="justify-content:space-between"><h2>${x.nom}</h2><b class="${on ? 'ok' : 'mute'}">${on ? 'Connecté' : 'Pas connecté'}</b></div><p>${x.role}</p>
+  ${fixe ? '<p class="mute">Cette clé est réglée dans Render.</p>' : on ? '<div><button data-off>Déconnecter</button></div>' : `<p><a href="${x.url}" target="_blank" rel="noopener">Créer ma clé ${x.nom}</a></p><form class="stack"><label>Colle ta clé ici<input type="password" id="cle-${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${x.debut}…" required></label><p class="err" hidden></p><div><button class="go">Connecter ${x.nom}</button></div></form>`}</section>`; }).join('')}
+  <div class="stack"><p class="mute">Tes clés sont gardées seulement sur cet appareil. Elles passent par ton serveur pour créer les images et les vidéos, sans y être enregistrées. N'utilise pas cet écran sur le téléphone de quelqu'un d'autre et n'envoie jamais tes clés à personne.</p><p class="mute">Sans connexion, l'application marche en mode démo, avec de fausses images.</p><div><a class="btn" style="text-decoration:none" href="#">Retour à l'accueil</a></div></div>`;
+  for (const s of view.querySelectorAll('[data-service]')) {
+    const k = s.dataset.service, nom = SERVICES[k].nom;
+    const keep = async () => { try { localStorage.setItem('pulpe-cles', JSON.stringify(cles)); } catch { say('Cet appareil ne peut pas garder la clé.'); } await boot(); };
+    const f = $('form', s), off = $('[data-off]', s);
+    if (off) off.onclick = async () => { if (await confirmBox(`Déconnecter ${nom} ?`, 'La clé sera effacée de cet appareil.', 'Déconnecter')) { delete cles[k]; await keep(); } };
+    if (f) f.onsubmit = async (e) => {
+      e.preventDefault();
+      const b = $('button', f), err = $('.err', f), key = $('input', f).value.replace(/\s+/g, '');
+      err.hidden = true;
+      if (!/^[\x21-\x7e]{10,400}$/.test(key) || !key.startsWith(SERVICES[k].debut)) { err.textContent = `Une clé ${nom} commence par « ${SERVICES[k].debut} ». Recopie-la en entier.`; err.hidden = false; return; }
+      b.disabled = true; b.textContent = 'Vérification…';
+      try { await api('POST', `/api/cles/${k}`, {}, false, { ...cles, [k]: key }); cles[k] = key; await keep(); say(`${nom} est connecté`); } catch (x) { err.textContent = x.message; err.hidden = false; b.disabled = false; b.textContent = `Connecter ${nom}`; }
+    };
+  }
+}
 function route() {
   chatRun++;
   if (!etat.connecte) return login();
+  if (location.hash === '#connexions') return connexions();
   if (etat.bloque) { view.innerHTML = '<div class="stack"><h1>Encore une étape</h1><p>Tes clés sont en place, mais il manque un mot de passe. Sans lui, n’importe qui pourrait dépenser ton crédit.</p><p>Dans Render, ouvre ton service, puis Environment, et ajoute <b>APP_PASSWORD</b> avec le mot de passe de ton choix.</p></div>'; return; }
   const h = location.hash.slice(1);
   if (h === 'nouveau') return chat();
@@ -387,8 +418,8 @@ addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 
 async function boot() {
   try { etat = await (await api('GET', '/api/etat')).json(); } catch { view.innerHTML = '<div class="stack"><h2>Le serveur se réveille</h2><p>Sur l’offre gratuite de Render, cela prend environ une minute.</p></div>'; setTimeout(boot, 5000); return; }
-  const real = [etat.claude || etat.openai, etat.openai, etat.grok].filter(Boolean).length;
-  $('#mode').textContent = real === 0 ? 'Mode démo' : real < 3 ? `Démo : ${[!(etat.claude || etat.openai) && 'histoire', !etat.openai && 'images', !etat.grok && 'vidéos'].filter(Boolean).join(', ')}` : '';
+  const n = Object.keys(SERVICES).filter((k) => etat[k]).length;
+  $('#mode').textContent = n === 3 ? 'Connexions' : n ? `Connexions ${n}/3` : 'Connexions (démo)';
   route();
 }
 boot();

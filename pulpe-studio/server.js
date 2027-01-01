@@ -1,12 +1,14 @@
 // Pulpe Studio : sert l'application et parle à Claude (histoire), OpenAI (images) et xAI (vidéos Grok).
-// Les clés restent ici. Les projets, images et vidéos sont gardés dans le navigateur de l'utilisateur.
+// Les clés viennent de l'écran Connexions (gardées dans le navigateur, envoyées à chaque demande) ou des
+// réglages du serveur. Elles ne sont jamais enregistrées ni affichées ici. Les projets, images et vidéos sont gardés dans le navigateur de l'utilisateur.
 import http from 'node:http';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { pipeline } from 'node:stream/promises';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
@@ -15,11 +17,12 @@ import { ideasPrompt, ideasSchema, versionPrompt, versionSchema, storyPrompt, st
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const env = process.env;
-const OPENAI_KEY = (env.OPENAI_API_KEY || '').trim();
-const CLAUDE_KEY = (env.ANTHROPIC_API_KEY || '').trim();
-const XAI_KEY = (env.XAI_API_KEY || '').trim();
+const SERVER_KEYS = { claude: (env.ANTHROPIC_API_KEY || '').trim(), openai: (env.OPENAI_API_KEY || '').trim(), grok: (env.XAI_API_KEY || '').trim() };
+const HAS_SERVER_KEYS = Object.values(SERVER_KEYS).some(Boolean);
+const store = new AsyncLocalStorage(); // clés de la demande en cours
+const keys = () => store.getStore();
+const anyKey = () => Object.values(keys()).some(Boolean);
 const PASSWORD = env.APP_PASSWORD || '';
-const ANY_KEY = !!(OPENAI_KEY || XAI_KEY || CLAUDE_KEY);
 const CLAUDE_MODEL = env.CLAUDE_MODEL || 'claude-opus-5-6';
 const TEXT_MODEL = env.TEXT_MODEL || 'gpt-6.1-terra'; // seulement sans clé Claude
 const IMAGE_MODEL = env.IMAGE_MODEL || 'gpt-image-2.6-flare';
@@ -30,6 +33,12 @@ const XAI_URL = env.XAI_BASE_URL || 'https://api.x.ai/v1';
 const LIMITS = { text: Number(env.MAX_TEXTES_JOUR || 40), image: Number(env.MAX_IMAGES_JOUR || 120), video: Number(env.MAX_VIDEOS_JOUR || 20) };
 const MB = 1024 * 1024;
 
+// Les clés du serveur ne servent que si un mot de passe protège l'application.
+const keysOf = (req) => Object.fromEntries(Object.keys(SERVER_KEYS).map((k) => {
+  const own = String(req.headers[`x-cle-${k}`] || '').trim();
+  return [k, /^[\x21-\x7e]{10,400}$/.test(own) ? own : PASSWORD ? SERVER_KEYS[k] : ''];
+}));
+
 class Fail extends Error { constructor(status, message) { super(message); this.status = status; } }
 
 /* ---------- Mot de passe ---------- */
@@ -39,12 +48,14 @@ let tries = [];
 const isIn = (req) => !PASSWORD || same((/(?:^|;\s*)pulpe=([a-f0-9]+)/.exec(req.headers.cookie || '') || [])[1] || '', sign('session'));
 
 /* ---------- Limite par jour ---------- */
-let day = '', used = {};
-function spend(kind) {
+let day = '', used = new Map();
+function spend(kind, key) {
+  if (!key) return; // démo : gratuit
   const today = new Date().toISOString().slice(0, 10);
-  if (day !== today) { day = today; used = { text: 0, image: 0, video: 0 }; }
-  if (used[kind] >= LIMITS[kind]) throw new Fail(429, `Limite du jour atteinte (${LIMITS[kind]}). Tu peux la changer dans les réglages de Render.`);
-  used[kind]++;
+  if (day !== today) { day = today; used = new Map(); }
+  const who = `${kind}:${createHash('sha256').update(key).digest('hex')}`, n = used.get(who) || 0;
+  if (n >= LIMITS[kind]) throw new Fail(429, `Limite du jour atteinte (${LIMITS[kind]}). Tu peux la changer dans les réglages de Render.`);
+  used.set(who, n + 1);
 }
 
 /* ---------- Tâches en mémoire (texte et images) ---------- */
@@ -78,7 +89,7 @@ async function call(name, url, key, body) {
   if (!res.ok) {
     const detail = String(typeof data.error === 'string' ? data.error : data.error?.message || '').slice(0, 300);
     const why = {
-      401: 'la clé API est refusée. Vérifie-la dans Render.',
+      401: 'la clé est refusée. Vérifie-la dans Connexions.',
       402: 'il faut ajouter du crédit sur ton compte API.',
       403: 'ton compte n’a pas accès à ce service, ou il manque du crédit.',
       404: 'modèle introuvable. Vérifie son nom dans Render.',
@@ -89,12 +100,11 @@ async function call(name, url, key, body) {
   return data;
 }
 
-const claude = CLAUDE_KEY ? new Anthropic({ apiKey: CLAUDE_KEY }) : null;
 async function askClaude({ system, user, frames = [] }, schema) {
   const images = frames.map((f) => ({ type: 'image', source: { type: 'base64', media_type: f.slice(5, f.indexOf(';')), data: f.slice(f.indexOf(',') + 1) } }));
   let m;
   try {
-    m = await claude.beta.messages.stream({
+    m = await new Anthropic({ apiKey: keys().claude }).beta.messages.stream({
       model: CLAUDE_MODEL, max_tokens: 64000, system,
       messages: [{ role: 'user', content: [...images, { type: 'text', text: user }] }],
       output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
@@ -103,7 +113,7 @@ async function askClaude({ system, user, frames = [] }, schema) {
     }).finalMessage();
   } catch (e) {
     console.error('Claude :', e.message);
-    if (e instanceof Anthropic.AuthenticationError) throw new Fail(502, 'Claude : la clé API est refusée. Vérifie-la dans Render.');
+    if (e instanceof Anthropic.AuthenticationError) throw new Fail(502, 'Claude : la clé est refusée. Vérifie-la dans Connexions.');
     if (e instanceof Anthropic.PermissionDeniedError || /credit/i.test(e.message)) throw new Fail(502, 'Claude : ajoute du crédit sur ton compte API Claude.');
     if (e instanceof Anthropic.RateLimitError) throw new Fail(502, 'Claude : trop de demandes en même temps. Attends une minute.');
     if (e instanceof Anthropic.APIConnectionError) throw new Fail(504, 'Claude ne répond pas. Réessaie.');
@@ -116,7 +126,7 @@ async function askClaude({ system, user, frames = [] }, schema) {
 }
 
 async function askOpenAI({ system, user, frames = [] }, name, schema) {
-  const data = await call('OpenAI', `${OPENAI_URL}/responses`, OPENAI_KEY, {
+  const data = await call('OpenAI', `${OPENAI_URL}/responses`, keys().openai, {
     model: TEXT_MODEL, instructions: system, store: false,
     input: [{ role: 'user', content: [...frames.map((image_url) => ({ type: 'input_image', image_url, detail: 'auto' })), { type: 'input_text', text: user }] }],
     reasoning: { effort: 'low' }, max_output_tokens: 48000,
@@ -127,11 +137,11 @@ async function askOpenAI({ system, user, frames = [] }, name, schema) {
   if (data.status === 'incomplete') throw new Fail(502, "L'histoire était trop longue et a été coupée. Essaie avec moins de scènes.");
   try { return JSON.parse(parts.filter((p) => p.type === 'output_text').map((p) => p.text).join('')); } catch { throw new Fail(502, "La réponse d'OpenAI est illisible. Réessaie."); }
 }
-const askText = (p, name, schema) => (claude ? askClaude(p, schema) : askOpenAI(p, name, schema));
+const askText = (p, name, schema) => (keys().claude ? askClaude(p, schema) : askOpenAI(p, name, schema));
 
 // Extrait le son de la vidéo de référence et le transcrit.
 async function transcribe(buf) {
-  if (!OPENAI_KEY) return '';
+  if (!keys().openai) return '';
   const dir = await fsp.mkdtemp(path.join(os.tmpdir(), 'pulpe-ref-'));
   try {
     await fsp.writeFile(path.join(dir, 'ref'), buf);
@@ -141,7 +151,7 @@ async function transcribe(buf) {
     form.append('file', new Blob([await fsp.readFile(path.join(dir, 'son.mp3'))], { type: 'audio/mpeg' }), 'son.mp3');
     form.append('model', env.TRANSCRIBE_MODEL || 'gpt-transcribe');
     form.append('response_format', 'json');
-    const r = await fetch(`${OPENAI_URL}/audio/transcriptions`, { method: 'POST', headers: { authorization: `Bearer ${OPENAI_KEY}` }, body: form, signal: AbortSignal.timeout(180e3) });
+    const r = await fetch(`${OPENAI_URL}/audio/transcriptions`, { method: 'POST', headers: { authorization: `Bearer ${keys().openai}` }, body: form, signal: AbortSignal.timeout(180e3) });
     if (!r.ok) { console.error('Transcription :', r.status, (await r.text()).slice(0, 300)); return ''; }
     return String((await r.json()).text || '').slice(0, 20000);
   } catch (e) { console.error('Transcription :', e.message); return ''; } finally { await fsp.rm(dir, { recursive: true, force: true }); }
@@ -157,7 +167,7 @@ async function makeText(b) {
     history: Array.isArray(b.history) ? b.history.slice(-10) : [],
     times: Array.isArray(b.times) ? b.times.slice(0, 24).map(Number) : [], transcript: clean(b.transcript, 20000),
   };
-  if (!claude && !OPENAI_KEY) {
+  if (!keys().claude && !keys().openai) {
     const demo = await readDemo();
     const example = { title: demo.title, pitch: `${demo.summary} (Exemple du mode démo.)` };
     if (b.task === 'ideas') return { json: { ideas: [example] } };
@@ -182,7 +192,7 @@ async function makeText(b) {
 const SIZES = { portrait: '720x1280', landscape: '1536x1024' };
 async function makeImage(b) {
   const size = SIZES[b.size] || SIZES.portrait;
-  if (!OPENAI_KEY) {
+  if (!keys().openai) {
     const [w, h] = size.split('x');
     const label = clean(b.label, 40).replace(/[<>&"']/g, ' ');
     const hue = [...label].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
@@ -190,8 +200,8 @@ async function makeImage(b) {
   }
   const base = { model: IMAGE_MODEL, prompt: b.prompt, size, quality: IMAGE_QUALITY, output_format: 'jpeg', output_compression: 88 };
   const data = b.refs.length
-    ? await call('OpenAI', `${OPENAI_URL}/images/edits`, OPENAI_KEY, { ...base, images: b.refs.map((image_url) => ({ image_url })) })
-    : await call('OpenAI', `${OPENAI_URL}/images/generations`, OPENAI_KEY, base);
+    ? await call('OpenAI', `${OPENAI_URL}/images/edits`, keys().openai, { ...base, images: b.refs.map((image_url) => ({ image_url })) })
+    : await call('OpenAI', `${OPENAI_URL}/images/generations`, keys().openai, base);
   const b64 = data.data?.[0]?.b64_json;
   if (!b64) throw new Fail(502, "OpenAI n'a pas renvoyé d'image. Réessaie.");
   return { type: 'image/jpeg', buf: Buffer.from(b64, 'base64') };
@@ -200,7 +210,7 @@ async function makeImage(b) {
 async function startVideo(b) {
   const [first, ...rest] = b.frames;
   const step = b.duration / b.frames.length;
-  const data = await call('Grok', `${XAI_URL}/videos/generations`, XAI_KEY, {
+  const data = await call('Grok', `${XAI_URL}/videos/generations`, keys().grok, {
     model: VIDEO_MODEL, prompt: b.prompt, duration: b.duration, aspect_ratio: '9:16', resolution: b.resolution,
     image: { url: first },
     ...(rest.length ? { keyframes: rest.map((url, i) => ({ image: { url }, timestamp_s: step * (i + 1) })) } : {}),
@@ -211,7 +221,7 @@ async function startVideo(b) {
 }
 
 async function videoState(id) {
-  const d = await call('Grok', `${XAI_URL}/videos/${encodeURIComponent(id.slice(2))}`, XAI_KEY);
+  const d = await call('Grok', `${XAI_URL}/videos/${encodeURIComponent(id.slice(2))}`, keys().grok);
   if (d.status === 'failed') return { status: 'failed', error: `Grok n'a pas réussi la vidéo.${d.error?.message ? ` Détail : ${String(d.error.message).slice(0, 300)}` : ''}` };
   if (d.status === 'expired') return { status: 'failed', error: 'Cette vidéo a expiré chez Grok. Il faut la refaire.' };
   if (d.video?.respect_moderation === false) return { status: 'failed', error: 'Grok a bloqué cette vidéo (filtre de sécurité). Change un peu le texte.' };
@@ -223,7 +233,7 @@ async function videoState(id) {
 const clean = (v, max) => String(v ?? '').slice(0, max).trim();
 const pictures = (v, max) => {
   if (!Array.isArray(v) || v.length > max) throw new Fail(400, "Trop d'images dans la demande.");
-  const re = ANY_KEY ? /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/ : /^data:image\//;
+  const re = anyKey() ? /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/ : /^data:image\//;
   for (const x of v) if (typeof x !== 'string' || !re.test(x)) throw new Fail(400, 'Une image de référence a un mauvais format. Refais-la ou importe un fichier JPEG ou PNG.');
   return v;
 };
@@ -274,7 +284,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 async function api(req, res, url) {
   const route = `${req.method} ${url.pathname}`;
   if (route === 'GET /api/etat') {
-    return send(res, 200, { connecte: isIn(req), motDePasse: !!PASSWORD, claude: !!CLAUDE_KEY, openai: !!OPENAI_KEY, grok: !!XAI_KEY, bloque: !PASSWORD && ANY_KEY });
+    return send(res, 200, { connecte: isIn(req), motDePasse: !!PASSWORD, claude: !!keys().claude, openai: !!keys().openai, grok: !!keys().grok, serveur: PASSWORD ? Object.keys(SERVER_KEYS).filter((k) => SERVER_KEYS[k]) : [], bloque: !PASSWORD && HAS_SERVER_KEYS });
   }
   if (route === 'POST /api/connexion') {
     const now = Date.now(); tries = tries.filter((t) => now - t < 15 * 60e3);
@@ -285,30 +295,42 @@ async function api(req, res, url) {
     return send(res, 200, { ok: true }, { 'set-cookie': `pulpe=${sign('session')}; Path=/; HttpOnly; SameSite=Strict; Max-Age=7776000${secure}` });
   }
   if (!isIn(req)) throw new Fail(401, 'Connecte-toi d’abord.');
-  // Sans mot de passe, n'importe qui pourrait dépenser le crédit : on bloque tout.
-  if (!PASSWORD && ANY_KEY) throw new Fail(403, 'Ajoute APP_PASSWORD dans Render pour protéger tes clés, puis recharge la page.');
+
+  // Vérifie une clé avec une demande gratuite (liste des modèles).
+  const v = /^POST \/api\/cles\/(claude|openai|grok)$/.exec(route);
+  if (v) {
+    const key = keys()[v[1]];
+    if (!key) throw new Fail(400, 'Cette clé ne ressemble pas à une clé API. Recopie-la en entier.');
+    if (v[1] === 'claude') {
+      try { await new Anthropic({ apiKey: key, timeout: 30e3 }).models.list({ limit: 1 }); } catch (e) {
+        if (e instanceof Anthropic.AuthenticationError) throw new Fail(400, 'Claude refuse cette clé. Vérifie que tu l’as copiée en entier.');
+        throw new Fail(502, 'Claude ne répond pas bien. Réessaie dans une minute.');
+      }
+    } else await call(v[1] === 'grok' ? 'Grok' : 'ChatGPT', `${v[1] === 'grok' ? XAI_URL : OPENAI_URL}/models`, key);
+    return send(res, 200, { ok: true });
+  }
 
   if (route === 'GET /api/modele') return send(res, 200, await readDemo());
 
   if (route === 'PUT /api/reference') {
     const buf = await readBody(req, 120 * MB);
-    spend('text');
+    spend('text', keys().openai);
     return send(res, 202, { id: startJob(async () => ({ json: { transcript: await transcribe(buf) } })) });
   }
   if (route === 'POST /api/taches') {
     const b = await readJson(req, 45 * MB);
-    if (b.kind === 'text') { if (b.task === 'version') b.frames = pictures(b.frames || [], 24); spend('text'); return send(res, 202, { id: startJob(() => makeText(b)) }); }
+    if (b.kind === 'text') { if (b.task === 'version') b.frames = pictures(b.frames || [], 24); spend('text', keys().claude || keys().openai); return send(res, 202, { id: startJob(() => makeText(b)) }); }
     const prompt = clean(b.prompt, 30000);
     if (!prompt) throw new Fail(400, 'Le prompt est vide.');
     if (b.kind === 'image') {
       const job = { prompt, refs: pictures(b.refs || [], 8), size: b.size, label: b.label };
-      spend('image'); return send(res, 202, { id: startJob(() => makeImage(job)) });
+      spend('image', keys().openai); return send(res, 202, { id: startJob(() => makeImage(job)) });
     }
     if (b.kind === 'video') {
       const job = { prompt, frames: pictures(b.frames, 5), refs: pictures(b.refs || [], 7), duration: b.duration === 15 ? 15 : 10, resolution: b.resolution === '480p' ? '480p' : '720p' };
       if (!job.frames.length) throw new Fail(400, "Il faut d'abord les images clés.");
-      if (!XAI_KEY) return send(res, 202, { id: startJob(async () => ({ type: 'video/mp4', buf: await fsp.readFile(path.join(DIR, 'data/demo.mp4')) })) });
-      spend('video'); return send(res, 202, { id: await startVideo(job) });
+      if (!keys().grok) return send(res, 202, { id: startJob(async () => ({ type: 'video/mp4', buf: await fsp.readFile(path.join(DIR, 'data/demo.mp4')) })) });
+      spend('video', keys().grok); return send(res, 202, { id: await startVideo(job) });
     }
     throw new Fail(400, 'Demande inconnue.');
   }
@@ -317,7 +339,7 @@ async function api(req, res, url) {
   if (t && req.method === 'GET') {
     const [, id, file] = t;
     if (id.startsWith('v_')) {
-      if (!XAI_KEY) throw new Fail(404, 'Vidéo introuvable.');
+      if (!keys().grok) throw new Fail(404, 'Vidéo introuvable.');
       const s = await videoState(id);
       if (!file) return send(res, 200, { status: s.status, progress: s.progress, error: s.error });
       if (s.status !== 'done') throw new Fail(409, "La vidéo n'est pas prête.");
@@ -363,7 +385,7 @@ async function page(req, res, url) {
 export const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://local');
-    await (url.pathname.startsWith('/api/') ? api(req, res, url) : page(req, res, url));
+    await (url.pathname.startsWith('/api/') ? store.run(keysOf(req), () => api(req, res, url)) : page(req, res, url));
   } catch (e) {
     if (!(e instanceof Fail)) console.error(e);
     if (res.headersSent) return res.destroy();
@@ -371,4 +393,4 @@ export const server = http.createServer(async (req, res) => {
   }
 });
 const PORT = Number(env.PORT ?? 3000);
-server.listen(PORT, () => console.log(`Pulpe Studio sur le port ${server.address().port}. Histoire : ${claude ? CLAUDE_MODEL : OPENAI_KEY ? TEXT_MODEL : 'démo'}. Images : ${OPENAI_KEY ? IMAGE_MODEL : 'démo'}. Vidéos : ${XAI_KEY ? VIDEO_MODEL : 'démo'}.`));
+server.listen(PORT, () => console.log(`Pulpe Studio sur le port ${server.address().port}.`));

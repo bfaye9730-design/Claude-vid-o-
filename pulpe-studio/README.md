@@ -14,18 +14,15 @@ Sans clé, l'application marche en **mode démo** : gratuit, avec de fausses ima
 2. Remplis : **Root Directory** `pulpe-studio`, **Build Command** `npm install`, **Start Command** `npm start`, **Instance Type** `Free`.
 3. Touche **Deploy**. Render te donne l'adresse de ton application.
 
-## Passer en vrai
+## Connecter Claude, ChatGPT et Grok
 
-Dans Render, ouvre ton service, puis **Environment**, et ajoute :
+1. Ouvre l'application dans Safari, puis **Partager**, puis **Sur l'écran d'accueil**. Ouvre-la ensuite depuis cette icône : Safari peut effacer les données d'un site non utilisé pendant 7 jours, mais pas celles d'une application de l'écran d'accueil.
+2. Touche **Connexions** en haut.
+3. Pour chaque service, crée une clé sur son site, colle-la et touche **Connecter**.
 
-| Nom | Valeur |
-|---|---|
-| `APP_PASSWORD` | Le mot de passe de ton choix (obligatoire avec des clés) |
-| `ANTHROPIC_API_KEY` | Ta clé Claude, créée sur platform.claude.com |
-| `OPENAI_API_KEY` | Ta clé OpenAI, créée sur platform.openai.com |
-| `XAI_API_KEY` | Ta clé Grok, créée sur console.x.ai |
+Les clés sont gardées sur ton appareil seulement. Ne les partage jamais. Mets un petit crédit prépayé sur chaque compte et laisse la recharge automatique désactivée : c'est la meilleure limite de dépense.
 
-Ne partage jamais ces clés. Mets un petit crédit prépayé sur chaque compte et laisse la recharge automatique désactivée : c'est la meilleure limite de dépense.
+Autre possibilité : mettre les clés dans Render (**Environment**) avec `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `XAI_API_KEY`. Dans ce cas, `APP_PASSWORD` est obligatoire.
 
 ## Réglages facultatifs
 
