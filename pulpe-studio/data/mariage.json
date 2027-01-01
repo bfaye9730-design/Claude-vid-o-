@@ -1,0 +1,830 @@
+{
+ "title": "Le mariage de mon ex",
+ "summary": "Marion, serveuse, découvre que le marié du jour est son propre mari. La mariée savait tout et l'a embauchée exprès pour le piéger.",
+ "characters": [
+  {
+   "name": "MARION",
+   "species": "cerise",
+   "species_en": "cherry",
+   "gender": "woman",
+   "role": "L'héroïne, serveuse et vraie épouse de Romain",
+   "sign": "rouge, alliance en collier",
+   "voice_en": "33-year-old woman, warm husky voice, quick pace, Parisian French accent",
+   "look_en": "cherry woman, glossy deep red skin, dark brown low bun held by a wooden pencil, white shirt, black waistcoat, long black apron, gold wedding ring on a neck chain, one yellow sock and one striped sock",
+   "description_en": "Adult humanized cherry woman, 33 years old, medium height, slim, nervous posture. Glossy deep red skin. Round face, large hazel eyes, thin arched eyebrows, right cheek dimple. Hair front: dark brown, two loose strands. Hair back: messy low bun held by a wooden pencil. Two green cherry stems on her head. Outfit front: white shirt, black waistcoat, long black apron, gold wedding ring on a neck chain. Outfit back: crossed straps, apron knot. Black trousers, flat shoes, one yellow sock, one striped sock."
+  },
+  {
+   "name": "ROMAIN",
+   "species": "poire",
+   "species_en": "pear",
+   "gender": "man",
+   "role": "Le mari menteur, marié du jour",
+   "sign": "vert clair, moustache, costume ivoire",
+   "voice_en": "37-year-old man, smooth nasal voice, rushed pace, Parisian French accent",
+   "look_en": "pear man, light green speckled skin, slicked-back chestnut hair, thin moustache, ivory three-piece suit, emerald bow tie, white rose",
+   "description_en": "Adult humanized pear man, 37 years old, tall, narrow shoulders, rounded belly, overconfident posture. Smooth light green skin with tiny brown speckles. Long face, almond-shaped amber eyes, thick eyebrows, pointed nose, thin moustache. Hair front: glossy chestnut hair slicked back. Hair back: short, neat, one rebellious tuft standing up. Short brown pear stem on his head. Outfit front: ivory three-piece suit, emerald bow tie, white rose. Outfit back: single vent, blank price tag hanging from the jacket. Polished brown shoes, gold wedding ring."
+  },
+  {
+   "name": "AURORE",
+   "species": "myrtille",
+   "species_en": "blueberry",
+   "gender": "woman",
+   "role": "La mariée, qui sait tout",
+   "sign": "bleu, queue-de-cheval blonde, sac blanc",
+   "voice_en": "31-year-old woman, soft crystalline voice, slow pace, elegant French accent",
+   "look_en": "blueberry woman, velvety deep blue skin, long platinum blonde ponytail, white satin wedding dress with lace sleeves, white satin handbag, white running shoes",
+   "description_en": "Adult humanized blueberry woman, 31 years old, tall, slender, graceful posture. Velvety deep blue skin with a pale powdery bloom. Oval face, large icy grey eyes, straight eyebrows, delicate nose, plum lips. Hair front: platinum blonde, sleek middle parting. Hair back: long straight ponytail down to the waist. Small blueberry crown on her head like a tiara. Outfit front: long white satin wedding dress, high neckline, long lace sleeves. Outfit back: row of pearl buttons, short train. White satin handbag, white running shoes."
+  },
+  {
+   "name": "DANIELLE",
+   "species": "citron",
+   "species_en": "lemon",
+   "gender": "woman",
+   "role": "La mère de Romain, complice",
+   "sign": "jaune, grosse coiffure argentée, tailleur fuchsia",
+   "voice_en": "64-year-old woman, sharp high voice, clipped pace, bourgeois French accent",
+   "look_en": "tiny lemon woman, bright yellow dimpled skin, huge silver bouffant hair, fuchsia skirt suit, triple pearl necklace, feather brooch, gold opera glasses on her wrist",
+   "description_en": "Adult humanized lemon woman, 64 years old, tiny, round, stiff proud posture. Bright yellow skin with fine dimpled lemon texture. Square face, large green eyes, high pencilled eyebrows, pointed nose, pink lips. Hair front: huge silver bouffant with a curled fringe. Hair back: rounded, stiff, perfectly sprayed. One green lemon leaf on her head. Outfit front: fuchsia skirt suit, triple pearl necklace, giant feather brooch. Outfit back: fitted jacket, pleated skirt. Fuchsia low heels, tiny gold opera glasses hanging from her wrist."
+  },
+  {
+   "name": "GILLES",
+   "species": "orange",
+   "species_en": "orange",
+   "gender": "man",
+   "role": "Le traiteur, patron et ami de Marion",
+   "sign": "orange, barbe rousse, cuillère sur l’oreille",
+   "voice_en": "52-year-old man, deep gravelly voice, relaxed pace, Provençal French accent",
+   "look_en": "orange man, vivid orange peel-textured skin, bald on top, thick curly ginger beard, white chef jacket, navy apron, blue checked neckerchief, wooden spoon behind his ear",
+   "description_en": "Adult humanized orange man, 52 years old, medium height, broad, cheerful posture. Vivid orange skin with fine peel texture. Wide round face, large blue eyes, bushy eyebrows, big round nose, warm smile. Hair front: bald on top, thick curly ginger beard. Hair back: short curly ginger crown. One green orange leaf behind his ear. Outfit front: white chef jacket, navy apron, blue checked neckerchief. Outfit back: apron knot, folded towel at the belt. Grey trousers, white clogs, wooden spoon behind the other ear."
+  }
+ ],
+ "locations": [
+  {
+   "id": "cour",
+   "name": "la cour de la bastide",
+   "description_en": "courtyard of an old Provençal bastide near Gordes, Provence, France. Honey-colored limestone walls, lavender-blue wooden shutters, terracotta roof tiles, pale gravel ground. A wide stone archway with an open oak gate on one side, a round mossy stone fountain in the center, a large old olive tree with warm string lights, terracotta pots of lavender. A long wedding table with white linen, olive branches, almond calissons, crystal glasses and unlabeled bottles of pale rosé wine, natural rattan chairs. A small wooden serving trolley carrying a tall caramel croquembouche stands next to the table. Late afternoon, clear sky, soft golden sunlight coming from the left.",
+   "short_en": "courtyard of an old Provençal bastide near Gordes, France, honey-colored limestone, lavender-blue shutters, mossy stone fountain, olive tree with string lights, white wedding table, croquembouche on a wooden trolley, golden late afternoon sun from the left",
+   "panels_en": [
+    "wide shot, straight angle, eye-level camera, seen from the stone archway. The trolley with the croquembouche in the foreground, the long table and the olive tree behind it, large free space in the center for three characters.",
+    "medium shot, slight three-quarter angle, chest-height camera, looking toward the olive tree. String lights and blue shutters in the background, edge of the white table in the foreground, free space for a couple standing side by side.",
+    "medium close shot, opposite angle, eye-level camera, looking back toward the stone archway and the open oak gate. Top of the croquembouche blurred in the foreground, free space for one character in the center.",
+    "close shot, low angle at floor level, camera almost touching the gravel. Trolley wheels and hanging white linen in the foreground, the base of the fountain blurred behind, free gravel space in the center for a falling object."
+   ]
+  },
+  {
+   "id": "cuisine",
+   "name": "la cuisine de la bastide",
+   "description_en": "large country kitchen of an old Provençal bastide near Gordes, Provence, France. Vaulted honey-colored limestone ceiling, hexagonal terracotta floor tiles, blue and yellow hand-painted Provençal wall tiles. A long olive-wood worktable in the center, a cream enamel range cooker with brass handles, hanging copper pans, a deep stone sink under a small window with lavender-blue shutters. A doorway with a wooden bead curtain, and a row of black iron coat hooks beside it holding one brown leather handbag. On the table: baguettes, bowls of green olives, ripe tomatoes, a jar of tapenade, bunches of thyme, a wooden cutting board. Late afternoon, clear sky outside, soft golden sunlight coming from the window on the left.",
+   "short_en": "country kitchen of an old Provençal bastide, vaulted limestone ceiling, hexagonal terracotta tiles, long olive-wood worktable, cream range cooker, copper pans, bead curtain doorway, brown leather handbag on an iron hook, golden window light from the left",
+   "panels_en": [
+    "wide shot, straight angle, eye-level camera, seen from the bead curtain doorway. Wooden beads blurred in the foreground, the long worktable in the middle, range cooker and copper pans behind, free space on both sides of the table for two characters.",
+    "medium shot, opposite angle, chest-height camera, seen from the range cooker toward the bead curtain and the coat hooks. Bowls of olives in the foreground, brown handbag visible in the background, free space for one character behind the table.",
+    "close-up of the wooden cutting board with ripe tomatoes and thyme, high angle, camera just above the table. Golden window light across the wood, copper pan blurred behind, free space for two hands.",
+    "medium close shot, slight low angle, waist-height camera, beside the iron coat hooks. The half-open brown leather handbag in the foreground with the corner of a plain burgundy booklet showing, worktable blurred behind, free space for one character in the background."
+   ]
+  },
+  {
+   "id": "salon",
+   "name": "le salon de la mariée",
+   "description_en": "elegant bridal sitting room on the first floor of an old Provençal bastide near Gordes, Provence, France. Pale sage-green wood-paneled walls, waxed hexagonal terracotta floor tiles, a white stone fireplace with a large gilded mirror above it, tall cream double doors with brass handles. A tall window with lavender-blue shutters and red toile de Jouy curtains, a carved walnut Provençal wardrobe, two cream Louis XV armchairs, a small round marble table holding a cream paper folder tied with a blue ribbon, a vase of sunflowers and a dish of almond calissons. Late afternoon, clear sky outside, soft golden sunlight coming from the window on the left.",
+   "short_en": "bridal sitting room of an old Provençal bastide, sage-green wood panels, white stone fireplace, gilded mirror, cream double doors, cream armchairs, round marble table with a cream folder tied with a blue ribbon, sunflowers, golden window light from the left",
+   "panels_en": [
+    "medium wide shot, eye-level camera placed just outside the room, looking through the half-open cream double doors. Door edge and brass handle large in the foreground, fireplace and armchairs visible through the gap, free space for two characters near the fireplace.",
+    "medium shot, slight low angle, chest-height camera, in front of the white stone fireplace. Armchair back in the foreground, gilded mirror reflecting the empty room behind, free space for two characters side by side.",
+    "close shot, opposite angle, eye-level camera, looking from inside the room toward the narrow gap between the cream double doors. Sunflowers blurred in the foreground, dark corridor behind the gap, free space for one face in the opening.",
+    "close-up of the round marble table, high angle, camera just above it. Cream folder with blue ribbon in the center, calissons beside it, terracotta floor blurred below, free space for one hand."
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "title": "La pièce montée",
+   "summary": "Marion apporte la pièce montée et découvre que le marié est son propre mari.",
+   "location_id": "cour",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "ROMAIN",
+     "position_en": "center-right"
+    },
+    {
+     "name": "AURORE",
+     "position_en": "far right"
+    }
+   ],
+   "props_en": "MARION holds a silver cake server. AURORE carries her white satin handbag.",
+   "shots": [
+    {
+     "characters": [
+      "MARION",
+      "ROMAIN",
+      "AURORE"
+     ],
+     "frame_en": "Wide shot, eye level. On the left, MARION proudly pushes the wooden trolley with the croquembouche, big professional smile, silver cake server in one hand. In the background on the right, ROMAIN and AURORE stand hand in hand with their backs turned.",
+     "action_en": "Tracking shot behind the trolley as MARION pushes it to the table. In the background, the couple begins to turn around.",
+     "speaker": "MARION",
+     "emotion_en": "cheerful and proud",
+     "line": "Et voici la pièce montée !",
+     "transition_en": "hard cut on the turning movement"
+    },
+    {
+     "characters": [
+      "ROMAIN",
+      "AURORE"
+     ],
+     "frame_en": "Medium shot, chest height. ROMAIN, center-right, has just turned around: his smile collapses, eyes wide open with pure terror, a drop of sweat on his forehead. AURORE, far right, holds his arm and smiles, perfectly calm.",
+     "action_en": "Slow push-in. ROMAIN finishes turning, his smile dies, he swallows hard. AURORE blinks slowly and keeps smiling.",
+     "speaker": "ROMAIN",
+     "emotion_en": "terrified whisper",
+     "line": "Oh non…",
+     "transition_en": "whip pan to the left"
+    },
+    {
+     "characters": [
+      "MARION"
+     ],
+     "frame_en": "Medium close shot, eye level, opposite angle toward the stone archway. MARION alone, frozen, mouth half open, tears filling her hazel eyes, one hand gripping the gold ring on her neck chain, the silver cake server slipping from her other hand.",
+     "action_en": "Slow push-in to her face. Short silence, trembling breath, her fingers tighten on the ring and the cake server slips away.",
+     "speaker": "MARION",
+     "emotion_en": "broken whisper",
+     "line": "Romain… mon mari ?",
+     "transition_en": "match cut on the falling cake server"
+    },
+    {
+     "characters": [
+      "MARION",
+      "ROMAIN"
+     ],
+     "frame_en": "Close shot at floor level on the pale gravel. The silver cake server hits the ground in the center, tiny stones flying. On the left, MARION's flat shoes with one yellow sock and one striped sock. On the right, ROMAIN's polished brown shoes stepping back.",
+     "action_en": "Low angle at floor level. The cake server lands with a sharp metallic clang and vibrates. ROMAIN's shoes take one step back, MARION's feet do not move. Silent reaction.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "MARION stands on the left, frozen, both hands empty. ROMAIN stands center-right, one step back, facing her. AURORE stands far right, turned toward the table."
+  },
+  {
+   "title": "Derrière la fontaine",
+   "summary": "Romain entraîne Marion derrière la fontaine pour la faire taire. Sa mère arrive et la traite comme une inconnue.",
+   "location_id": "cour",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "ROMAIN",
+     "position_en": "right"
+    },
+    {
+     "name": "DANIELLE",
+     "position_en": "center"
+    }
+   ],
+   "props_en": "MARION has empty hands. DANIELLE has gold opera glasses hanging from her wrist.",
+   "shots": [
+    {
+     "characters": [
+      "MARION",
+      "ROMAIN"
+     ],
+     "frame_en": "Medium wide shot, eye level, beside the mossy fountain. ROMAIN, on the right, panicked and sweating, pulls MARION by her shirt sleeve behind the falling water, one finger on his lips. MARION, on the left, stumbles, shocked and furious.",
+     "action_en": "Tracking shot. Coming straight from the wedding table, ROMAIN drags MARION by the sleeve behind the fountain, looking over his shoulder.",
+     "speaker": "ROMAIN",
+     "emotion_en": "panicked whisper",
+     "line": "Tais-toi ! Je peux tout expliquer !",
+     "transition_en": "hard cut as she pulls her arm free"
+    },
+    {
+     "characters": [
+      "MARION",
+      "ROMAIN"
+     ],
+     "frame_en": "Over-the-shoulder shot from behind ROMAIN's blurred shoulder on the right. MARION, on the left, in sharp focus, tears her sleeve free, jaw clenched, eyebrows low, eyes burning with anger and tears.",
+     "action_en": "Over-the-shoulder shot. MARION rips her sleeve out of his hand, breathes in through her nose, then speaks through clenched teeth.",
+     "speaker": "MARION",
+     "emotion_en": "furious, low voice",
+     "line": "Tu devais être à Bruxelles !",
+     "transition_en": "foreground wipe with the falling water"
+    },
+    {
+     "characters": [
+      "MARION",
+      "ROMAIN",
+      "DANIELLE"
+     ],
+     "frame_en": "Full shot from above, first-floor height. DANIELLE, tiny, in the center between them, chin high, points sharply toward the kitchen with her opera glasses swinging. MARION on the left stares at her in disbelief. ROMAIN on the right hides behind his mother.",
+     "action_en": "Slow push-in from above. DANIELLE marches between them and points away. ROMAIN looks at the ground. MARION stands motionless.",
+     "speaker": "DANIELLE",
+     "emotion_en": "icy and contemptuous",
+     "line": "Mademoiselle, la cuisine, c'est par là.",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION"
+     ],
+     "frame_en": "Extreme close-up of the wet mossy fountain rim. MARION's glossy deep red hand grips the stone, knuckles tense. In the golden rippling water, the reflection of her devastated face, one tear about to fall.",
+     "action_en": "Tilt down from her tense hand to the water. One tear falls and breaks her reflection into ripples. Silent reaction.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "MARION is on the left with one hand on the fountain rim, head down. DANIELLE stands in the center, arm pointing toward the kitchen. ROMAIN stands on the right behind his mother."
+  },
+  {
+   "title": "Le sac au crochet",
+   "summary": "Marion raconte tout à Gilles et décide de se venger. Son sac ouvert est accroché derrière elle : premier indice caché.",
+   "location_id": "cuisine",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "GILLES",
+     "position_en": "right"
+    }
+   ],
+   "props_en": "GILLES holds a ripe tomato and a small kitchen knife. The brown leather handbag hangs on its hook.",
+   "shots": [
+    {
+     "characters": [
+      "MARION",
+      "GILLES"
+     ],
+     "frame_en": "Wide shot, eye level, seen from the bead curtain. MARION, on the left, slams both palms on the long olive-wood table, out of breath, hair loose. GILLES, on the right, looks up from his tomatoes, knife stopped in the air, worried round eyes.",
+     "action_en": "Handheld shot. MARION bursts in and slams her palms on the table, the olive bowls jump. GILLES looks up.",
+     "speaker": "GILLES",
+     "emotion_en": "worried, warm",
+     "line": "Tu as vu un fantôme ?",
+     "transition_en": "hard cut on her breath"
+    },
+    {
+     "characters": [
+      "MARION"
+     ],
+     "frame_en": "Medium shot, chest height. MARION alone behind the table, red shiny eyes, trembling lips, holding the gold ring on her neck chain. In the background, a brown leather handbag hangs on an iron hook.",
+     "action_en": "Slow push-in. She avoids his eyes, swallows, then looks straight at him after a short silence.",
+     "speaker": "MARION",
+     "emotion_en": "shaking voice",
+     "line": "Le marié, c'est mon mari.",
+     "transition_en": "match cut on the hands"
+    },
+    {
+     "characters": [
+      "GILLES"
+     ],
+     "frame_en": "Close-up of the wooden cutting board from above. GILLES's big orange hand crushes a ripe tomato in shock, juice and seeds splashing on the wood, the small knife lying beside it.",
+     "action_en": "Extreme close-up on the board. GILLES's hand slowly tightens until the tomato bursts. A drop rolls on the wood. Silent reaction.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION"
+     ],
+     "frame_en": "Medium close shot, waist height, beside the coat hooks. The half-open brown leather handbag, with the corner of a plain burgundy booklet showing, is large and slightly blurred in the foreground. MARION stands behind in sharp focus on the left, wiping a tear, cold determined stare.",
+     "action_en": "Rack focus from the open handbag in the foreground to MARION behind. She wipes her tear with the back of her hand and her face hardens.",
+     "speaker": "MARION",
+     "emotion_en": "cold and determined",
+     "line": "Il va me le payer.",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "MARION stands on the left behind the table, staring at the doorway. GILLES stands on the right with tomato juice on his hand. The open brown handbag hangs on its hook."
+  },
+  {
+   "title": "Un verre d'eau",
+   "summary": "Aurore vient demander un verre d'eau et pose d'étranges questions. Elle s'arrête juste à côté du sac de Marion : deuxième indice caché.",
+   "location_id": "cuisine",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "AURORE",
+     "position_en": "right"
+    },
+    {
+     "name": "GILLES",
+     "position_en": "background center"
+    }
+   ],
+   "props_en": "AURORE carries her white satin handbag. The brown leather handbag hangs on its hook.",
+   "shots": [
+    {
+     "characters": [
+      "AURORE"
+     ],
+     "frame_en": "Full shot, low angle at floor level on the terracotta tiles. AURORE steps through the wooden bead curtain, white running shoes visible under her lifted satin wedding dress, white handbag on her arm, soft polite smile.",
+     "action_en": "Tilt up from her white running shoes to her face as she walks through the clicking wooden beads.",
+     "speaker": "AURORE",
+     "emotion_en": "soft and polite",
+     "line": "Un verre d'eau, s'il vous plaît ?",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Medium shot, eye level, near the stone sink. MARION, on the left, hands over a glass of water with a shaking hand, water spilling. AURORE, on the right, takes it without looking at it, her icy grey eyes fixed on the gold ring around MARION's neck.",
+     "action_en": "The camera follows the glass passing from MARION's hand to AURORE's hand. AURORE's gaze stays on the ring.",
+     "speaker": "AURORE",
+     "emotion_en": "gentle, strangely calm",
+     "line": "Jolie alliance… Vous êtes mariée ?",
+     "transition_en": "hard cut on the eyeline"
+    },
+    {
+     "characters": [
+      "MARION",
+      "GILLES"
+     ],
+     "frame_en": "Medium close shot, eye level. MARION in the foreground on the left, jaw clenched, hiding the ring in her fist, forced smile. In the background center, GILLES chokes on an olive, eyes bulging, hand on his chest.",
+     "action_en": "Slow push-in on MARION. She closes her fist over the ring and stays silent for a beat before answering. Behind her, GILLES coughs, then freezes.",
+     "speaker": "MARION",
+     "emotion_en": "bitter, dry",
+     "line": "Plus pour longtemps.",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Medium shot from above the coat hooks. AURORE, on the right, stands beside the open brown leather handbag, her blue fingertips lightly touching the leather, tiny secret smile. Far behind on the left, MARION looks down at the sink and notices nothing.",
+     "action_en": "Slow push-in from above. On her way out, AURORE stops beside the brown handbag, brushes it with her fingertips, smiles faintly and takes her hand away. Silent moment.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "AURORE is on the right beside the bead curtain, glass in hand, facing the exit. MARION is on the left at the sink, looking down. GILLES is in the background center near the range cooker."
+  },
+  {
+   "title": "Derrière la porte",
+   "summary": "Cachée derrière la porte, Marion apprend que Romain et sa mère veulent l'argent d'Aurore.",
+   "location_id": "salon",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left, hidden outside the door"
+    },
+    {
+     "name": "ROMAIN",
+     "position_en": "center"
+    },
+    {
+     "name": "DANIELLE",
+     "position_en": "right"
+    }
+   ],
+   "props_en": "MARION holds a small silver tray of calissons. The cream folder lies on the marble table.",
+   "shots": [
+    {
+     "characters": [
+      "MARION",
+      "ROMAIN",
+      "DANIELLE"
+     ],
+     "frame_en": "Medium wide shot from the dark corridor. MARION, large in the foreground on the left, hides behind the half-open cream door with a small silver tray of calissons, holding her breath. Through the gap, near the fireplace, ROMAIN in the center and DANIELLE on the right, talking like conspirators.",
+     "action_en": "Slow push-in toward the gap. MARION stops walking and presses her back against the door. Inside, DANIELLE leans toward her son.",
+     "speaker": "DANIELLE",
+     "emotion_en": "sharp, conspiratorial",
+     "line": "Ce soir, il faut qu'Aurore signe.",
+     "transition_en": "hard cut through the gap"
+    },
+    {
+     "characters": [
+      "ROMAIN",
+      "DANIELLE"
+     ],
+     "frame_en": "Medium shot, slight low angle, in front of the fireplace. ROMAIN, in the center, adjusts his emerald bow tie with a greedy smirk. DANIELLE, on the right, tiny, rubs her hands, eyes shining. Their backs are reflected in the gilded mirror.",
+     "action_en": "Slow orbit around them. ROMAIN tightens his bow tie and raises one eyebrow. DANIELLE nods with delight.",
+     "speaker": "ROMAIN",
+     "emotion_en": "smug and greedy",
+     "line": "Et demain, son argent est à nous.",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION"
+     ],
+     "frame_en": "Close shot from inside the room toward the narrow gap between the cream doors. Only MARION's deep red face is visible in the opening, one large hazel eye lit by golden light, a tear on her cheek, lips pressed together in rage.",
+     "action_en": "Extreme close-up on her eyes, slow push-in. Her pupils shrink, her jaw tightens, the tear falls. Silent reaction.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": "hard cut on a floor creak"
+    },
+    {
+     "characters": [
+      "DANIELLE"
+     ],
+     "frame_en": "Close-up of the round marble table from above. DANIELLE's yellow hand, tiny gold opera glasses hanging from the wrist, lies flat on the cream folder tied with a blue ribbon, fingers suddenly frozen, a calisson knocked over beside it.",
+     "action_en": "Slow push-in. DANIELLE's fingers tap the folder. The floor creaks outside the door and the fingers stop instantly. Silence.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "DANIELLE is on the right with one hand on the folder, head turned to the door. ROMAIN is in the center, staring at the door. MARION is on the left in the corridor, one step back, tray in her hands."
+  },
+  {
+   "title": "Elle savait tout",
+   "summary": "Aurore enferme Marion avec elle et avoue qu'elle l'a embauchée exprès.",
+   "location_id": "salon",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "AURORE",
+     "position_en": "right"
+    }
+   ],
+   "props_en": "MARION holds a small silver tray of calissons. AURORE carries her white satin handbag.",
+   "shots": [
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Full shot, eye level. AURORE, on the right, pushes the cream double doors shut behind her back and turns the brass key, one finger on her lips, perfectly calm. MARION, on the left, spins around in panic, calissons sliding off her silver tray.",
+     "action_en": "Slow push-in. AURORE locks the door with a loud click. MARION jumps and steps back.",
+     "speaker": "AURORE",
+     "emotion_en": "calm, low voice",
+     "line": "Pas un bruit.",
+     "transition_en": "hard cut on the click of the key"
+    },
+    {
+     "characters": [
+      "AURORE"
+     ],
+     "frame_en": "Medium close shot, eye level, beside the tall window. AURORE alone, half her blue face in golden light, half in shadow, icy grey eyes staring straight ahead, no smile at all.",
+     "action_en": "Slow push-in. AURORE takes one slow step into the light, blinks once, then speaks.",
+     "speaker": "AURORE",
+     "emotion_en": "gentle but firm",
+     "line": "Romain est votre mari, je sais.",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION",
+      "ROMAIN",
+      "AURORE"
+     ],
+     "frame_en": "Extreme close-up of the round marble table from above. AURORE's blue hand slides a small wedding photograph onto the white marble: the photograph shows MARION and ROMAIN smiling. MARION's deep red hand, trembling, reaches for it from the left.",
+     "action_en": "The camera follows the photograph sliding across the marble until MARION's trembling fingers touch it. Silent reaction.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": "match cut on the hands"
+    },
+    {
+     "characters": [
+      "AURORE"
+     ],
+     "frame_en": "Medium close shot, slight low angle, toward the fireplace and the gilded mirror. AURORE in the center, chin raised, a slow mysterious smile, her platinum ponytail reflected in the mirror behind her.",
+     "action_en": "Slow orbit around AURORE. She leaves a short silence, then smiles.",
+     "speaker": "AURORE",
+     "emotion_en": "confident, mysterious",
+     "line": "Je vous ai engagée exprès.",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "MARION is on the left beside the marble table with the photograph in her hand. AURORE is on the right, back to the fireplace, smiling."
+  },
+  {
+   "title": "Le pacte",
+   "summary": "Les deux femmes échangent les papiers du dossier et se serrent la main.",
+   "location_id": "salon",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "AURORE",
+     "position_en": "right"
+    }
+   ],
+   "props_en": "MARION holds the wedding photograph. The cream folder with the blue ribbon lies on the marble table.",
+   "shots": [
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Medium shot, eye level, in front of the round marble table. MARION, on the left, lowers the photograph, stunned. AURORE, on the right, leans over the table toward her, one hand on the cream folder.",
+     "action_en": "Slow push-in between them. MARION lowers the photograph. AURORE leans in like a friend sharing a secret.",
+     "speaker": "AURORE",
+     "emotion_en": "soft, knowing",
+     "line": "Il a vidé votre compte, non ?",
+     "transition_en": "hard cut on the folder"
+    },
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Close-up of the cream folder from slightly above. AURORE's blue hands pull out a stack of blank papers on the right, while MARION's red hands slide a new stack inside from the left, the blue ribbon untied between them.",
+     "action_en": "The camera follows the papers passing from one pair of hands to the other. The blue ribbon is pulled tight again. Silent moment.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Close shot at floor level on the waxed terracotta tiles. On the left, MARION's flat shoes with one yellow sock and one striped sock. On the right, AURORE's white running shoes under her satin dress. Both pairs step toward each other.",
+     "action_en": "Low angle at floor level. Both pairs of shoes take one step forward at the same time and stop face to face. Silent moment.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Medium wide shot, slight high angle, in front of the gilded mirror. MARION, on the left, shakes AURORE's hand firmly, tears gone, a fierce smile. AURORE, on the right, smiles back. The mirror reflects both women.",
+     "action_en": "Slow push-in on the handshake. MARION straightens her back and tightens her grip.",
+     "speaker": "MARION",
+     "emotion_en": "fierce, proud",
+     "line": "Il va tout rendre.",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "MARION is on the left and AURORE on the right, holding hands in front of the mirror. The cream folder is closed on the table."
+  },
+  {
+   "title": "La signature",
+   "summary": "Romain signe le dossier sans le lire, sous le regard ravi de sa mère. Marion sourit derrière lui.",
+   "location_id": "cour",
+   "characters": [
+    {
+     "name": "AURORE",
+     "position_en": "left"
+    },
+    {
+     "name": "ROMAIN",
+     "position_en": "center"
+    },
+    {
+     "name": "DANIELLE",
+     "position_en": "right"
+    },
+    {
+     "name": "MARION",
+     "position_en": "background left"
+    }
+   ],
+   "props_en": "AURORE holds the cream folder. DANIELLE has gold opera glasses on her wrist. MARION holds a tray of rosé glasses.",
+   "shots": [
+    {
+     "characters": [
+      "AURORE",
+      "ROMAIN",
+      "DANIELLE"
+     ],
+     "frame_en": "Medium wide shot, eye level, behind the long wedding table. AURORE, on the left, opens the cream folder with an innocent smile and offers a pen. ROMAIN, in the center, puffs out his chest. DANIELLE, on the right, tiny, leans in greedily.",
+     "action_en": "Slow push-in. AURORE slides the open folder in front of ROMAIN and offers him the pen.",
+     "speaker": "AURORE",
+     "emotion_en": "sweet, innocent",
+     "line": "Une petite signature, mon amour ?",
+     "transition_en": "match cut on the pen"
+    },
+    {
+     "characters": [
+      "ROMAIN"
+     ],
+     "frame_en": "Extreme close-up of the white tablecloth from above. ROMAIN's light green hand, in an ivory sleeve, signs a blurred unreadable document with a big arrogant flourish, a drop of sweat falling beside the pen.",
+     "action_en": "Extreme close-up. The pen scratches loudly across the paper and ends with an arrogant flourish. Silent moment.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "DANIELLE"
+     ],
+     "frame_en": "Medium close shot, slight low angle, near the olive tree. DANIELLE watches through her tiny gold opera glasses, mouth open with greedy delight, pearls shaking, string lights glowing behind her.",
+     "action_en": "Slow push-in. DANIELLE lowers her opera glasses, trembling with joy.",
+     "speaker": "DANIELLE",
+     "emotion_en": "ecstatic whisper",
+     "line": "Enfin riches !",
+     "transition_en": "whip pan to the left"
+    },
+    {
+     "characters": [
+      "ROMAIN",
+      "MARION"
+     ],
+     "frame_en": "Medium shot, eye level, toward the fountain and the stone archway. ROMAIN, large in the foreground center, closes the folder with a triumphant grin. Behind him, in the background left, MARION holds a tray of glasses and smiles coldly.",
+     "action_en": "Rack focus from ROMAIN's triumphant grin to MARION's cold smile behind him.",
+     "speaker": "ROMAIN",
+     "emotion_en": "triumphant",
+     "line": "Voilà, c'est fait !",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "ROMAIN is in the center with the closed folder. AURORE is on the left, DANIELLE on the right. MARION is in the background left with her tray."
+  },
+  {
+   "title": "Devant tout le monde",
+   "summary": "Aurore révèle la vérité devant tous, et Romain s'écroule dans la pièce montée.",
+   "location_id": "cour",
+   "characters": [
+    {
+     "name": "AURORE",
+     "position_en": "center-left"
+    },
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "ROMAIN",
+     "position_en": "center"
+    },
+    {
+     "name": "DANIELLE",
+     "position_en": "right"
+    },
+    {
+     "name": "GILLES",
+     "position_en": "far right"
+    }
+   ],
+   "props_en": "AURORE holds a crystal glass and a spoon. MARION wears her gold ring on her neck chain. The croquembouche stands on its trolley.",
+   "shots": [
+    {
+     "characters": [
+      "AURORE",
+      "MARION",
+      "ROMAIN",
+      "DANIELLE",
+      "GILLES"
+     ],
+     "frame_en": "Wide shot, slight low angle, in front of the wedding table. AURORE, center-left, raises a crystal glass and points at ROMAIN. ROMAIN, in the center, turns pale. MARION stands on the left, head high. DANIELLE, on the right, drops her opera glasses. GILLES, far right, covers his mouth.",
+     "action_en": "Slow push-in. AURORE taps her glass twice, then points at ROMAIN. Everyone freezes.",
+     "speaker": "AURORE",
+     "emotion_en": "loud and clear",
+     "line": "Le marié a déjà une femme !",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION"
+     ],
+     "frame_en": "Close shot, eye level, near the center of the table. MARION pulls the gold wedding ring off her neck chain and holds it up in front of her face, eyes shining with pride, jaw firm.",
+     "action_en": "Slow push-in. MARION snaps the chain, lifts the ring into the golden light and looks straight at ROMAIN.",
+     "speaker": "MARION",
+     "emotion_en": "strong, proud",
+     "line": "Et il vient de tout me rendre.",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "ROMAIN",
+      "DANIELLE"
+     ],
+     "frame_en": "Medium shot, low angle, beside the trolley. ROMAIN, in the center, loses his balance and falls backwards into the tall croquembouche, arms flailing, eyes bulging, caramel puffs flying everywhere. DANIELLE, on the right, screams silently, hands on her cheeks.",
+     "action_en": "Tracking shot. ROMAIN steps back, trips over the trolley and crashes into the croquembouche. Caramel puffs fly everywhere.",
+     "speaker": "ROMAIN",
+     "emotion_en": "childish, terrified scream",
+     "line": "Maman !",
+     "transition_en": "hard cut on the crash"
+    },
+    {
+     "characters": [
+      "AURORE",
+      "MARION",
+      "ROMAIN",
+      "DANIELLE",
+      "GILLES"
+     ],
+     "frame_en": "Very wide shot from roof height. ROMAIN sits on the gravel in the center, covered in cream and caramel puffs. DANIELLE, on the right, faints into the arms of GILLES, far right. MARION and AURORE stand side by side on the left, looking down at him.",
+     "action_en": "Slow push-in from above. One last puff rolls across the gravel. DANIELLE faints, GILLES catches her. MARION and AURORE exchange a look. Silent reaction.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "ROMAIN sits in the center, covered in cream. DANIELLE has fainted in the arms of GILLES on the right. MARION and AURORE stand side by side on the left."
+  },
+  {
+   "title": "À nous deux",
+   "summary": "Les deux femmes trinquent à leur victoire, puis Aurore glisse en secret le passeport de Marion dans son sac blanc.",
+   "location_id": "cuisine",
+   "characters": [
+    {
+     "name": "MARION",
+     "position_en": "left"
+    },
+    {
+     "name": "AURORE",
+     "position_en": "right"
+    }
+   ],
+   "props_en": "Both hold a glass of pale rosé. The open brown leather handbag hangs on its hook. AURORE carries her white satin handbag.",
+   "shots": [
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Medium shot, eye level, in front of the long olive-wood table. MARION, on the left, and AURORE, on the right, raise their glasses of pale rosé side by side, laughing with relief, caramel crumbs on their clothes.",
+     "action_en": "Slow push-in. Both women laugh, breathe out and raise their glasses.",
+     "speaker": "AURORE",
+     "emotion_en": "warm, friendly",
+     "line": "À votre liberté.",
+     "transition_en": "match cut on the glasses"
+    },
+    {
+     "characters": [
+      "MARION",
+      "AURORE"
+     ],
+     "frame_en": "Close-up at table height. MARION's deep red hand on the left and AURORE's velvety blue hand on the right clink two glasses of pale rosé, drops flying in the golden light, copper pans glowing behind.",
+     "action_en": "Extreme close-up. The two glasses touch with a clear ringing sound, a drop runs down the crystal. Silent moment.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": "hard cut"
+    },
+    {
+     "characters": [
+      "MARION"
+     ],
+     "frame_en": "Medium close shot, side angle, beside the small window. MARION alone in the foreground, eyes closed, golden light on her face, shoulders relaxed, a peaceful smile, one tear of relief. The bead curtain is blurred far behind her.",
+     "action_en": "Slow push-in. MARION closes her eyes, breathes out slowly and lets her shoulders drop. Long silence after her words.",
+     "speaker": "MARION",
+     "emotion_en": "relieved whisper",
+     "line": "C'est enfin fini.",
+     "transition_en": "hard cut on a soft leather sound"
+    },
+    {
+     "characters": [
+      "AURORE"
+     ],
+     "frame_en": "Close shot, slight low angle, in front of the bead curtain. AURORE alone, one blue hand pulling a plain burgundy booklet from the open brown leather handbag and sliding it into her white satin handbag, her icy eyes looking sideways, a cold secret smile.",
+     "action_en": "Slow push-in to extreme close-up. AURORE slides the plain burgundy booklet into her white handbag, looks sideways and smiles coldly. The handbag snaps shut with one loud click, then smash cut to black before any reaction.",
+     "speaker": "",
+     "emotion_en": "",
+     "line": "",
+     "transition_en": ""
+    }
+   ],
+   "end_frame_en": "Black screen immediately after the click of the handbag."
+  }
+ ],
+ "cliffhanger_question": "Pourquoi Aurore vole-t-elle le passeport de Marion ?",
+ "secret_answer": "Aurore est recherchée sous une autre identité. Elle n'a jamais voulu se venger de Romain : elle l'a séduit pour approcher Marion et prendre sa place.",
+ "thumbnail": {
+  "title": "C'EST MON MARI !",
+  "characters": [
+   "MARION",
+   "ROMAIN",
+   "AURORE"
+  ],
+  "scene_en": "MARION huge in the foreground, screaming in shock with tears in her eyes, holding her gold wedding ring toward the viewer. Behind her, ROMAIN in his ivory suit, terrified, and AURORE in her white wedding dress with a mysterious smile. Provençal bastide courtyard at golden hour, tall croquembouche collapsing behind them"
+ },
+ "social": {
+  "titles": [
+   "Elle sert le gâteau au mariage de son propre mari | Épisode 1",
+   "La mariée savait tout depuis le début | Épisode 1",
+   "Il ne devait pas signer ce papier | Épisode 1"
+  ],
+  "caption": "Marion venait juste servir le gâteau… et le marié, c'est son mari. Regarde bien la mariée jusqu'à la dernière seconde.",
+  "hashtags": [
+   "#fruits3d",
+   "#miniserie",
+   "#histoire",
+   "#trahison",
+   "#pourtoi"
+  ],
+  "pinned_comment": "Vous avez vu ce qu'Aurore a mis dans son sac ? À votre avis, pourquoi ?"
+ }
+}

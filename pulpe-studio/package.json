@@ -1,0 +1,11 @@
+{
+  "name": "pulpe-studio",
+  "version": "1.0.0",
+  "description": "Application qui crée des mini-séries 3D pour TikTok : images avec OpenAI, vidéos avec Grok.",
+  "type": "module",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ffmpeg-static": "^5.2.0" }
+}
