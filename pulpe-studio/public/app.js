@@ -7,10 +7,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const view = $('#view');
 const PAYS = [['Français-France', 'French from France', 'fr'], ['Portugais-Brésil', 'Brazilian Portuguese', 'pt'], ['Espagnol-Mexique', 'Mexican Spanish', 'es'], ['Espagnol-Espagne', 'Spanish from Spain', 'es'], ['Anglais-États-Unis', 'American English', 'en'], ['Anglais-Angleterre', 'British English', 'en']];
 const SERVICES = {
-  claude: { nom: 'Claude', role: 'Écrit l’histoire et analyse ta vidéo de référence.', url: 'https://platform.claude.com', debut: 'sk-ant-' },
-  openai: { nom: 'ChatGPT', role: 'Crée les images et écoute les paroles de ta vidéo de référence.', url: 'https://platform.openai.com/api-keys', debut: 'sk-' },
+  openai: { nom: 'ChatGPT', role: 'Analyse ta vidéo de référence, écrit l’histoire et crée les images.', url: 'https://platform.openai.com/api-keys', debut: 'sk-' },
   grok: { nom: 'Grok', role: 'Crée les vidéos à partir des images.', url: 'https://console.x.ai', debut: 'xai-' },
+  claude: { nom: 'Claude (facultatif)', role: 'Peut écrire l’histoire à la place de ChatGPT. Tu n’en as pas besoin.', url: 'https://platform.claude.com', debut: 'sk-ant-' },
 };
+const UTILES = ['openai', 'grok']; // Claude est facultatif
 let cles = {};
 try { cles = JSON.parse(localStorage.getItem('pulpe-cles')) || {}; } catch { /* stockage indisponible */ }
 const headers = (k = cles) => Object.fromEntries(Object.entries(k).map(([n, v]) => [`x-cle-${n}`, v]));
@@ -320,7 +321,7 @@ async function grab(file) {
 /* ---------- Accueil, connexion ---------- */
 async function home() {
   const list = (await store.allProjects()).sort((a, b) => b.at - a.at);
-  view.innerHTML = `<section class="hero"><h1>Tes mini-séries de fruits, de l'idée à l'épisode</h1><p>Claude écrit, ChatGPT dessine, Grok anime.</p><button class="go" id="new">Nouvel épisode</button></section><div class="stack">${Object.keys(SERVICES).every((k) => etat[k]) ? '' : `<div class="auto"><b>Mode démo${Object.keys(SERVICES).some((k) => etat[k]) ? ' pour une partie' : ''}</b><p>${esc(Object.keys(SERVICES).filter((k) => !etat[k]).map((k) => SERVICES[k].nom).join(', '))} : pas encore connecté. Connecte tout pour créer de vrais épisodes.</p><div><a class="btn" style="text-decoration:none" href="#connexions">Connecter mes comptes</a></div></div>`}${list.length ? '<h2>Mes épisodes</h2>' : ''}
+  view.innerHTML = `<section class="hero"><h1>Tes mini-séries de fruits, de l'idée à l'épisode</h1><p>ChatGPT écrit et dessine, Grok anime.</p><button class="go" id="new">Nouvel épisode</button></section><div class="stack">${UTILES.every((k) => etat[k]) ? '' : `<div class="auto"><b>Mode démo${UTILES.some((k) => etat[k]) ? ' pour une partie' : ''}</b><p>${esc(UTILES.filter((k) => !etat[k]).map((k) => SERVICES[k].nom).join(', '))} : pas encore connecté. Connecte tout pour créer de vrais épisodes.</p><div><a class="btn" style="text-decoration:none" href="#connexions">Connecter mes comptes</a></div></div>`}${list.length ? '<h2>Mes épisodes</h2>' : ''}
   ${list.map((p) => `<div class="row" style="flex-wrap:nowrap"><button class="proj" data-open="${p.id}"><i></i><span><b>${esc(p.story?.title || 'Histoire en cours')}</b>Épisode ${p.episode}, ${esc(p.locale)}</span></button><button data-del="${p.id}" style="flex:none;padding:10px 12px;font-size:14px">Supprimer</button></div>`).join('')}
   <p class="mute">Tes épisodes sont gardés sur cet appareil. Enregistre tes vidéos dans tes photos dès qu'elles sont prêtes.</p></div>`;
   $('#new').onclick = () => (location.hash = 'nouveau');
@@ -333,7 +334,7 @@ function login() {
 /* ---------- Connexions : Claude, ChatGPT, Grok ---------- */
 function connexions() {
   P = null;
-  view.innerHTML = `<div class="stack"><h1>Connexions</h1><p>Connecte les trois services avec une clé API. La clé se crée sur leur site et se paie à l'utilisation, à part de ton abonnement.</p></div>
+  view.innerHTML = `<div class="stack"><h1>Connexions</h1><p>Connecte ChatGPT et Grok avec une clé API. La clé se crée sur leur site et se paie à l'utilisation, à part de ton abonnement.</p></div>
   ${Object.entries(SERVICES).map(([k, x]) => { const on = etat[k], fixe = !cles[k] && etat.serveur?.includes(k); return `<section class="scene" data-service="${k}"><div class="row" style="justify-content:space-between"><h2>${x.nom}</h2><b class="${on ? 'ok' : 'mute'}">${on ? 'Connecté' : 'Pas connecté'}</b></div><p>${x.role}</p>
   ${fixe ? '<p class="mute">Cette clé est réglée dans Render.</p>' : on ? '<div><button data-off>Déconnecter</button></div>' : `<p><a href="${x.url}" target="_blank" rel="noopener">Créer ma clé ${x.nom}</a></p><form class="stack"><label>Colle ta clé ici<input type="password" id="cle-${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${x.debut}…" required></label><p class="err" hidden></p><div><button class="go">Connecter ${x.nom}</button></div></form>`}</section>`; }).join('')}
   <div class="stack"><p class="mute">Tes clés sont gardées seulement sur cet appareil. Elles passent par ton serveur pour créer les images et les vidéos, sans y être enregistrées. N'utilise pas cet écran sur le téléphone de quelqu'un d'autre et n'envoie jamais tes clés à personne.</p><p class="mute">Sans connexion, l'application marche en mode démo, avec de fausses images.</p><div><a class="btn" style="text-decoration:none" href="#">Retour à l'accueil</a></div></div>`;
@@ -418,8 +419,8 @@ addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 
 async function boot() {
   try { etat = await (await api('GET', '/api/etat')).json(); } catch { view.innerHTML = '<div class="stack"><h2>Le serveur se réveille</h2><p>Sur l’offre gratuite de Render, cela prend environ une minute.</p></div>'; setTimeout(boot, 5000); return; }
-  const n = Object.keys(SERVICES).filter((k) => etat[k]).length;
-  $('#mode').textContent = n === 3 ? 'Connexions' : n ? `Connexions ${n}/3` : 'Connexions (démo)';
+  const n = UTILES.filter((k) => etat[k]).length;
+  $('#mode').textContent = n === 2 ? 'Connexions' : n ? `Connexions ${n}/2` : 'Connexions (démo)';
   route();
 }
 boot();

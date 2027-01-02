@@ -2,9 +2,9 @@
 
 Une application qui crée des mini-séries 3D de fruits pour TikTok.
 
-- **Claude** écrit l'histoire, analyse ta vidéo de référence et prépare la suite (épisode 2, 3…).
-- **ChatGPT (OpenAI)** crée les images et écoute les paroles de la vidéo de référence.
+- **ChatGPT (OpenAI)** analyse ta vidéo de référence, écrit l'histoire, prépare la suite (épisode 2, 3…) et crée les images.
 - **Grok (xAI)** crée les vidéos à partir de ces images.
+- **Claude** est facultatif : s'il est connecté, il écrit l'histoire à la place de ChatGPT.
 
 Sans clé, l'application marche en **mode démo** : gratuit, avec de fausses images et vidéos.
 
@@ -14,7 +14,7 @@ Sans clé, l'application marche en **mode démo** : gratuit, avec de fausses ima
 2. Remplis : **Root Directory** `pulpe-studio`, **Build Command** `npm install`, **Start Command** `npm start`, **Instance Type** `Free`.
 3. Touche **Deploy**. Render te donne l'adresse de ton application.
 
-## Connecter Claude, ChatGPT et Grok
+## Connecter ChatGPT et Grok
 
 1. Ouvre l'application dans Safari, puis **Partager**, puis **Sur l'écran d'accueil**. Ouvre-la ensuite depuis cette icône : Safari peut effacer les données d'un site non utilisé pendant 7 jours, mais pas celles d'une application de l'écran d'accueil.
 2. Touche **Connexions** en haut.
